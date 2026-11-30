@@ -74,7 +74,7 @@ def main():
     for no in sorted(D.NO):
         d.execute('INSERT INTO players(tournament_id, player_no, name, unit)'
                   ' VALUES(?,?,?,?)',
-                  (TID, no, D.NO[no], '郑州大学' if D.NO[no] == '邢腾飞' else ''))
+                  (TID, no, D.NO[no], '郑州轻工业大学' if D.NO[no] == '邢腾飞' else ''))
 
     n = 0
     for rnd in sorted(D.GAMES):
