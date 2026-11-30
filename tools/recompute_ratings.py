@@ -22,6 +22,16 @@ def main(dry=False):
     snap = [dict(r) for r in d.execute('SELECT * FROM ratings')]
     unis = {r['name']: r['university'] or '' for r in snap}
     regions = {r['name']: r['region'] or '' for r in snap}
+    # 还没进过表的新面孔，地区/学校取自 build_players 的覆盖表（一份数据两处用）
+    try:
+        import build_players as bp
+        for name, (reg, uni) in bp.REGION_OVERRIDE.items():
+            if not regions.get(name):
+                regions[name] = reg
+            if not unis.get(name):
+                unis[name] = uni
+    except Exception as e:
+        print('！ 地区覆盖不可用：%s' % e)
 
     rows, as_of = bz.compute_ratings(ms, unis, regions,
                                      exclude_tids=bz.unrated_tids(ts),

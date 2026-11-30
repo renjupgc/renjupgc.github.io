@@ -24,6 +24,7 @@
 
 import datetime
 import html
+import math
 import os
 import re
 import sqlite3
@@ -55,6 +56,15 @@ ADULT_FILE = os.path.join(ROOT, 'data', 'adult_players.txt')
 RATING_W2 = 19.3          # 等级分随时间的波动幅度
 RATING_VIRTUAL = 2        # 首日附加两个虚拟和棋
 RATING_BASE = 2000.0      # 输出基准分
+
+# 种子先验：data/rating_seed.txt 里列出的人，先验中心从 2000 换成人判的实力分。
+# 权重取两个约束里的较小值：一是贝叶斯精度（对局越多，数据的精度越高，种子自动让位），
+# 二是场次退场（满 RATING_SEED_EVENTS 场先验归零）——单个周末的七局棋再怎么全胜，
+# 也只是一场的证据；而「一场就定死、打到第 5 场突然跳一格」又太生硬，
+# 所以按场次线性退场，每多一场先验就软两成，不留断点。
+RATING_SEED_FILE = os.path.join(ROOT, 'data', 'rating_seed.txt')
+RATING_SEED_SD = 80.0     # 种子分的可信度（分）：60 更硬，120 更软
+RATING_SEED_EVENTS = 5    # 打满这么多场，先验完全退场，只认对局
 
 # 久未参赛的衰减：满一年开始，按周衰减，最多累计到 730 天；
 # 只参加过一次比赛的棋手，满半年就开始衰减
@@ -559,6 +569,58 @@ def adult_names():
                 if ln.strip() and not ln.startswith('#')}
 
 
+def seed_priors():
+    """种子先验名单（data/rating_seed.txt）：一行「姓名 先验分」，# 开头是注释。
+
+    用来处理「棋手实际很强、但只打过一场、成绩还没跟上」的情况：把那场比赛的
+    噪声压下去，先验中心按人判的实力分来定。名单之外的人不受影响。
+    """
+    if not os.path.exists(RATING_SEED_FILE):
+        return {}
+    out = {}
+    with open(RATING_SEED_FILE, encoding='utf-8') as f:
+        for ln in f:
+            ln = ln.split('#', 1)[0].strip()
+            if not ln:
+                continue
+            parts = ln.split()
+            if len(parts) < 2:
+                continue
+            try:
+                out[parts[0]] = float(parts[1])
+            except ValueError:
+                continue
+    return out
+
+
+def prior_sd():
+    """默认先验（RATING_VIRTUAL 个虚拟和棋）折算成的标准差，单位与输出同为「分」。"""
+    return 400.0 / math.log(10.0) / math.sqrt(RATING_VIRTUAL * 0.25)
+
+
+def blend_seed(rating, sd, seed, seed_sd=None, events=None):
+    """把 WHR 的解与种子先验做一次经验贝叶斯收缩。
+
+    权重 w 取两处较小值：
+      * 精度比：1/seed_sd² / (1/sd² + 1/seed_sd²)，对局越多 sd 越小，数据自然压过先验；
+      * 场次退场：max(0, 1 - events/RATING_SEED_EVENTS)，满 5 场归零。
+    只留精度比，打过几场的老将会被先验无谓地压住（5 场 39 局的王红波要低 100 分）；
+    只留场次退场，等于每场都把手判的分数当半份证据，太硬。
+    这里不把 WHR 解里的「2000 分先验」反卷积剥掉——sd 大时那一步会把噪声放大，
+    试算里 39 局的王红波会被反推到 2517，比原解还不靠谱。
+    """
+    s0 = prior_sd()
+    s1 = seed_sd or RATING_SEED_SD
+    if sd is None or sd >= s0:
+        w = 1.0                           # 数据还不如默认先验有把握，先信种子
+    else:
+        sp = 1.0 / (s1 * s1)
+        w = sp / (sp + 1.0 / (sd * sd))
+    if events is not None:
+        w = min(w, max(0.0, 1.0 - float(events) / RATING_SEED_EVENTS))
+    return seed * w + rating * (1.0 - w)
+
+
 def compute_ratings(ms, unis, regions, exclude_tids=(), adults=None):
     """用 WHR（Whole-History Rating）算法预先计算每位棋手的等级分。
 
@@ -635,11 +697,16 @@ def compute_ratings(ms, unis, regions, exclude_tids=(), adults=None):
 
     as_of_date = max(g[3] for g in played)
     as_of = as_of_date.isoformat()
+    seeds = seed_priors()
     rows = []
     for name, hist in base.get_ordered_ratings():
         s = stats.get(name, {'games': 0, 'wins': 0, 'draws': 0, 'losses': 0})
         ev = len(events.get(name, ()))
         rating = hist[-1][1] + RATING_BASE
+        # 种子先验：名单上的人先用「人判的实力分」压住，再交给衰减
+        if name in seeds:
+            rating = blend_seed(rating, hist[-1][2] if len(hist[-1]) > 2 else None,
+                                seeds[name], events=ev)
         # 长期未参赛：一般满一年开始衰减，只打过一场比赛的满半年就开始；
         # 按周衰减，最多累计两年。成人（非高校）棋手不衰减。
         if name not in adults:
@@ -757,6 +824,14 @@ def rating_page(rows, as_of, n_tournaments, n_games):
                  '位次——他们的个人主页给出的是「预估名次」，即所有棋手并在一起排序时'
                  '的名义位次。成人棋手的等级分不随时间衰减。</p>'
                  % '、'.join(tail),
+                 '']
+    n_seed = len([x for x in rows if x['name'] in seed_priors()])
+    if n_seed:
+        body += ['        <p class="player-note">其中 %d 位新面孔的首场成绩不足以判断水平'
+                 '（例如省级选拔赛只打一周、失手一两局就定终身），先按「人判的实力分」'
+                 '设一个种子先验，只让那场比赛做修正；打满 %d 场后先验完全退场，'
+                 '此后分数只由对局决定。</p>'
+                 % (n_seed, RATING_SEED_EVENTS),
                  '']
     body += [FOOT.format(back='../zayu.html', home='../index.html')]
 
@@ -1115,7 +1190,9 @@ def detail_page(t, ms, players=(), qmap=None, as_of=''):
         body.append('')
 
     if t['description']:
-        body.append('            <p>%s</p>' % esc(t['description']))
+        # 空行分段：一段一个 <p>，长说明读起来不至于糊成一块
+        for para in [x.strip() for x in t['description'].split('\n\n') if x.strip()]:
+            body.append('            <p>%s</p>' % esc(para))
         body.append('')
 
     if rows:

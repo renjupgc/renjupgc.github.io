@@ -49,6 +49,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+# 种子先验的合成与公示表共用一份实现，免得两侧口径走岔
+import build_zayu as bz  # noqa: E402
+
 DB = os.path.join(ROOT, 'data', 'renju.db')
 OUT = os.path.join(ROOT, 'assets', 'rating-history.js')
 PUBLIC_FILE = os.path.join(ROOT, 'data', 'public_players.txt')
@@ -146,10 +149,21 @@ def fit(games, first):
         rows = base.get_ordered_ratings()
 
     # 历史项是 [天数, 分数, 标准差]；末项即这批对局结束时这个人所处的分数
+    seeds = bz.seed_priors()
+    # 场次退场要用场次数，和公示表同一口径（一场算一场，不看轮次）
+    evs = {}
+    for a, b, _r, _d, tid in games:
+        evs.setdefault(a, set()).add(tid)
+        evs.setdefault(b, set()).add(tid)
     out = {}
     for name, hist in rows:
         if hist:
-            out[name] = hist[-1][1] + RATING_BASE
+            last = hist[-1]
+            v = last[1] + RATING_BASE
+            if name in seeds:
+                v = bz.blend_seed(v, last[2] if len(last) > 2 else None, seeds[name],
+                                  events=len(evs.get(name, ())))
+            out[name] = v
     return out, engine
 
 
