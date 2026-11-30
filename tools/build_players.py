@@ -114,6 +114,11 @@ REGION_OVERRIDE = {
     '马子轩': ('广东省 深圳市', ''),
     '吴青': ('河南省 郑州市', ''),
     '牛继扬': ('河南省 开封市', ''),
+    # 同场出场、此前没有主页的四位河南高校在读学生（学校暂未登记）
+    '刘力玮': ('河南省', ''),
+    '郭子路': ('河南省', ''),
+    '魏钲朔': ('河南省', ''),
+    '张浩': ('河南省', ''),
 }
 
 # 同名不同人：站内按姓名做键，重名的人只能分开命名。
@@ -640,6 +645,11 @@ def page(name, rec, events, games, reports, index, total_players, arts,
                     '上方对局数、胜负与参赛场次都不含轮空与弃权，下方的对局记录则'
                     '全部分局照录。'
                     % (bz.esc(as_of), rec['games'] or 0, n_ev))
+        elif college == 0:
+            note = ('TA 是成人（非高校）棋手，不进 <a href="../rating.html">河南高校'
+                    '爱好者等级分</a> 的榜单，也不占榜上的位次；目前还没有算得出'
+                    '等级分的正式对局，故不列分数与名次。上方对局数、胜负与参赛场次'
+                    '都不含轮空与弃权，下方的对局记录则全部分局照录。')
         else:
             note = ('等级分榜只收达到门槛的高校棋手（河南选手须下满 4 局，外省选手须'
                     '至少 2 场比赛），TA 还没有算得出等级分的正式对局，故不列分数与'
@@ -969,13 +979,15 @@ def main():
     zero = {'games': 0, 'wins': 0, 'draws': 0, 'losses': 0}
     as_of = max((r['as_of'] or '' for r in ratings), default='')
     extra = []
+    adults = bz.adult_names()
     for name in unrated:
         d = tally_.get(name, zero)
         reg, uni = REGION_OVERRIDE.get(name, ('', ''))
         extra.append({'name': name, 'region': reg, 'university': uni,
                       'rating': None, 'games': d['games'], 'wins': d['wins'],
                       'draws': d['draws'], 'losses': d['losses'],
-                      'rank': None, 'as_of': as_of})
+                      'rank': None, 'as_of': as_of,
+                      'college': 0 if name in adults else 1})
     for name in solo:
         extra.append({'name': name, 'region': '', 'university': '',
                       'rating': None, 'games': 0, 'wins': 0, 'draws': 0,
