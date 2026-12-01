@@ -156,14 +156,17 @@ def fit(games, first):
         evs.setdefault(a, set()).add(tid)
         evs.setdefault(b, set()).add(tid)
     out = {}
+    raw = {}
+    sds = {}
     for name, hist in rows:
         if hist:
             last = hist[-1]
-            v = last[1] + RATING_BASE
-            if name in seeds:
-                v = bz.blend_seed(v, last[2] if len(last) > 2 else None, seeds[name],
-                                  events=len(evs.get(name, ())))
-            out[name] = v
+            raw[name] = last[1] + RATING_BASE
+            sds[name] = last[2] if len(last) > 2 else None
+    # 种子先验与传导都在原解上做，与公示表同一套函数：名单上的人钉到人判的分，
+    # 其余人按对局关系连带调整——否则一改种子，末帧就和等级分表对不上了
+    out = bz.seed_propagation(raw, games, seeds, sds,
+                              events={n: len(v) for n, v in evs.items()})
     return out, engine
 
 

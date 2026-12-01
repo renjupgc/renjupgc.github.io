@@ -22,6 +22,7 @@
     对局改写）并重出页面，同时把覆盖结果写回 data/renju.db。
 """
 
+import collections
 import datetime
 import html
 import math
@@ -625,6 +626,80 @@ def blend_seed(rating, sd, seed, seed_sd=None, events=None):
     return max(seed * w + rating * (1.0 - w), rating)
 
 
+def seed_propagation(ratings, games, seeds, sds, events=None,
+                     iters=300, tol=1e-4):
+    """把种子先验当成「已知条件」再解一遍，让影响顺着对局关系传到所有对手。
+
+    只在末尾给名单上的人做一次收缩是不够的：马子轩的先验把他从 2138 抬到 2259，
+    他这 7 局的对手却还停在「他只有 2138」的解上——赢过他的人被少算了，输给他的
+    人被多算了。等级分是联立解出来的，一个人的真价变了，对手的评价就得跟着变。
+
+    做法是把 WHR 的解当作工作点，在其上做一次线性化（高斯—马尔可夫）：
+    每位棋手的分数 R_i 满足 R_i = R_i^WHR + Δ_i，Δ 最小化
+
+        ½ Σ_对局 w_g (Δ_i - Δ_j)²  +  ½ Σ_i q_i Δ_i²
+
+    * w_g = p(1-p)/S²：一局棋能提供多少信息，强弱悬殊的对局几乎不含信息；
+    * q_i = 1/sd_i²：WHR 自己给出的把握程度。打过几十场的人 sd 小、被钉在自己的
+      解上，不会被别人的种子带着跑；只打过一场的人 sd 大，跟着动。
+    名单上的人不参与求解，Δ 直接钉在「种子目标 − WHR 原解」上（blend_seed 的结果，
+    仍然只抬不压）。对局里没有的棋子、和名单上的人没有连通的人，Δ 自然是 0。
+
+    返回新的 {姓名: 分数} 字典；没有种子或种子与解一致时原样返回。
+    """
+    if not seeds:
+        return dict(ratings)
+    unit = 400.0 / math.log(10.0)       # 显示分与模型 logit 之间的换算
+    fixed = {}
+    for name, seed in seeds.items():
+        if name not in ratings:
+            continue
+        r0 = ratings[name]
+        target = blend_seed(r0, sds.get(name), seed, events=(events or {}).get(name))
+        fixed[name] = target - r0
+    if not any(abs(v) > 1e-9 for v in fixed.values()):
+        return dict(ratings)
+
+    weight = collections.defaultdict(float)     # 对角：Σ w_g + q
+    adj = collections.defaultdict(list)         # 邻接：[(对手, w_g), ...]
+    for g in games:
+        a, b, res = g[0], g[1], g[2]
+        ra, rb = ratings.get(a), ratings.get(b)
+        if ra is None or rb is None:
+            continue
+        p = 1.0 / (1.0 + math.exp(-(ra - rb) / unit))
+        w = p * (1.0 - p) / (unit * unit)
+        weight[a] += w
+        weight[b] += w
+        adj[a].append((b, w))
+        adj[b].append((a, w))
+
+    q = {}
+    for name in ratings:
+        sd = sds.get(name)
+        q[name] = 1.0 / ((sd if sd and sd > 1.0 else prior_sd()) ** 2)
+
+    dx = {name: 0.0 for name in ratings}
+    dx.update(fixed)
+    free = [n for n in ratings if n not in fixed]
+    for _ in range(iters):
+        err = 0.0
+        for n in free:
+            den = weight.get(n, 0.0) + q[n]
+            if not den:
+                continue
+            num = 0.0
+            for m, w in adj.get(n, ()):
+                num += w * dx[m]
+            new = num / den
+            if abs(new - dx[n]) > err:
+                err = abs(new - dx[n])
+            dx[n] = new
+        if err < tol:
+            break
+    return {name: r + dx[name] for name, r in ratings.items()}
+
+
 def compute_ratings(ms, unis, regions, exclude_tids=(), adults=None):
     """用 WHR（Whole-History Rating）算法预先计算每位棋手的等级分。
 
@@ -702,15 +777,23 @@ def compute_ratings(ms, unis, regions, exclude_tids=(), adults=None):
     as_of_date = max(g[3] for g in played)
     as_of = as_of_date.isoformat()
     seeds = seed_priors()
-    rows = []
+
+    # 先拿 WHR 原解（分数与不确定度），种子与传导都在原解上做
+    raw = {}
+    sds = {}
     for name, hist in base.get_ordered_ratings():
+        last = hist[-1]
+        raw[name] = last[1] + RATING_BASE
+        sds[name] = last[2] if len(last) > 2 else None
+    # 种子先验：名单上的人钉到人判的实力分，其余人按对局关系连带调整
+    rated = seed_propagation(raw, games, seeds, sds,
+                             events={n: len(v) for n, v in events.items()})
+
+    rows = []
+    for name in raw:
         s = stats.get(name, {'games': 0, 'wins': 0, 'draws': 0, 'losses': 0})
         ev = len(events.get(name, ()))
-        rating = hist[-1][1] + RATING_BASE
-        # 种子先验：名单上的人先用「人判的实力分」压住，再交给衰减
-        if name in seeds:
-            rating = blend_seed(rating, hist[-1][2] if len(hist[-1]) > 2 else None,
-                                seeds[name], events=ev)
+        rating = rated[name]
         # 长期未参赛：一般满一年开始衰减，只打过一场比赛的满半年就开始；
         # 按周衰减，最多累计两年。成人（非高校）棋手不衰减。
         if name not in adults:
