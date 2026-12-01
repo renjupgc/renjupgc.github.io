@@ -1092,7 +1092,8 @@
  *
  * - account.js  只负责右上角登录态，尽早注入（访客不会因此下载 Supabase SDK，
  *               见 assets/supabase-client.js 的说明）；
- * - zayu-cloud.js 各页自己会判断有没有要渲染的区块，保持原有时机；
+ * - zayu-cloud.js 默认不加载：云端快照可能落后于仓库，静态页面才是最新数据；
+ *               只有地址带 ?cloud=1 时才注入，供后台预览；
  * - visit-log.js 纯统计，等 load 之后、浏览器空闲时再加载，不占首屏。
  */
 (function () {
@@ -1112,8 +1113,10 @@
         add('assets/account.js');
     }
 
-    /* 杂豫数据：云端优先，静态页面兜底 */
-    if (!window.__zbxZayuCloudLoaded) {
+    /* 杂豫数据：静态页面为准；只有 ?cloud=1 才加载云端覆盖（后台预览用）。
+       云端快照长期可能落后于仓库，默认加载会让页面几秒后跳回旧数据。 */
+    if (!window.__zbxZayuCloudLoaded &&
+        /(?:^|[?&])cloud=1(?:&|$)/.test(location.search)) {
         window.__zbxZayuCloudLoaded = true;
         add('assets/zayu-cloud.js');
     }
