@@ -19,9 +19,12 @@ sys.path.insert(0, HERE)
 import data_t125_2026hn as D
 
 DB = os.path.join(ROOT, 'data', 'renju.db')
+MANUAL = os.path.join(ROOT, 'data', 'manual.db')
 TID = 125
 DATE = D.DATE
 BYE = '轮空'
+RANK_SOURCE = '赛会名次表'
+RANK_NOTE = '2026 年河南省五子棋公开赛公开组名次表（成绩册公布）'
 
 # 结果码 -> (winner, result)；None 表示未赛
 CODE = {
@@ -38,20 +41,8 @@ RULES = '五手两打'
 TIME_LIMIT = ''
 CHIEF = '赵严'
 
-DESC = '\n\n'.join([
-    '2026 年河南省五子棋公开赛于 2026 年 6 月 27 日在郑州东风路百脑汇商场举行，'
-    '裁判长赵严，编排长张世豪。公开组执行五手两打开局。'
-    '本站按赛会公布的第 1—7 轮编排对阵表与名次表录入。',
-
-    '公开组编号 1—37，实到 34 人（16 号商恩硕、22 号王晨阳、23 号王俊彤列入名次表但未落座），共 7 轮。'
-    '第 1—6 轮胜负由相邻两轮「上轮积分」相减还原，第 7 轮按名次表最终积分核出，逐人自洽。'
-    '第 3 轮 36 号、第 4 轮 3 号、第 7 轮 33 号轮空。',
-
-    '潘冠臣第 4 轮对刘林君（后手）、第 7 轮对任书娴（先手）两局记弃权负，'
-    '按赛会口径判对手胜，成绩表上仍按 0 分显示，这两局不计入等级分。',
-
-    '资料取自赛会编排对阵表与名次表。',
-])
+DESC = ('2026 年河南省五子棋公开赛于 2026 年 6 月 27 日在郑州东风路百脑汇商场举行，'
+        '裁判长赵严，编排长张世豪。公开组执行五手两打开局。')
 
 
 def main():
@@ -94,6 +85,16 @@ def main():
             n += 1
     d.commit()
 
+    # 名次以赛会成绩册为准：直接登记到 event_ranks，页面与个人主页照登，
+    # 不再用本站自己的对手分口径去排（两者对轮空、弃权的折算不同，并列组会差一两档）。
+    m = sqlite3.connect(MANUAL)
+    m.execute('DELETE FROM event_ranks WHERE tournament_id=?', (TID,))
+    m.executemany('INSERT INTO event_ranks(tournament_id, player, rank, source, note)'
+                  ' VALUES(?,?,?,?,?)',
+                  [(TID, n, r, RANK_SOURCE, RANK_NOTE) for n, r in D.RANKS.items()])
+    m.commit()
+    m.close()
+
     ms = [dict(zip(('round', 'player1', 'player2', 'winner'),
                    (r[0], r[1], r[2], r[3])))
           for r in d.execute('SELECT round, player1, player2, winner FROM matches'
@@ -102,7 +103,7 @@ def main():
 
     import build_zayu as bz
     rows, _ = bz.compute(ms)
-    print('t%d 已录入：%d 人、%d 台（含轮空）；第 5 轮未赛不计分' % (TID, len(names), n))
+    print('t%d 已录入：%d 人、%d 台（含轮空）；名次按赛会成绩册登记 %d 人' % (TID, len(names), n, len(D.RANKS)))
     for row in rows[:12]:
         print('  %2d  %-4s %4.1f  对手分 %5.1f' % (row['rank'], row['name'],
                                                  row['score'], row['buch']))
