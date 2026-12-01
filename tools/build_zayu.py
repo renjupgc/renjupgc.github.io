@@ -608,6 +608,10 @@ def blend_seed(rating, sd, seed, seed_sd=None, events=None):
     只留场次退场，等于每场都把手判的分数当半份证据，太硬。
     这里不把 WHR 解里的「2000 分先验」反卷积剥掉——sd 大时那一步会把噪声放大，
     试算里 39 局的王红波会被反推到 2517，比原解还不靠谱。
+
+    **只抬不压**：种子分比数据算出来的低时不做收缩，直接保留数据的分。先验是用
+    来给新人垫起点、防一场失手定终身的，不是用来把已经打出高分的棋手拉下来的；
+    宁可不压，也不要让「人判的实力分」反过来否掉场上的成绩。
     """
     s0 = prior_sd()
     s1 = seed_sd or RATING_SEED_SD
@@ -618,7 +622,7 @@ def blend_seed(rating, sd, seed, seed_sd=None, events=None):
         w = sp / (sp + 1.0 / (sd * sd))
     if events is not None:
         w = min(w, max(0.0, 1.0 - float(events) / RATING_SEED_EVENTS))
-    return seed * w + rating * (1.0 - w)
+    return max(seed * w + rating * (1.0 - w), rating)
 
 
 def compute_ratings(ms, unis, regions, exclude_tids=(), adults=None):
