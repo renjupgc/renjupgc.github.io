@@ -105,7 +105,8 @@ RESULT = {
 
 SYM = {
     'win': '1', 'loss': '0', 'draw': '½',
-    'fwin': '+', 'floss': '−', 'double': '−', 'unknown': '·',
+    # 弃权按普通胜负显示（对手 1、本人 0），弃权与否只在等级分里体现
+    'fwin': '1', 'floss': '0', 'double': '0', 'unknown': '·',
 }
 
 
