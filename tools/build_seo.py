@@ -207,7 +207,7 @@ def build_sitemap(post_dates):
 
 def build_robots():
     write(os.path.join(ROOT, 'robots.txt'),
-          'User-agent: *\nAllow: /\n\n'
+          'User-agent: *\nAllow: /\nDisallow: /admin\n\n'
           f'Sitemap: {SITE_URL}/sitemap.xml\n')
 
 
