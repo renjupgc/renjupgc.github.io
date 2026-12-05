@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=0.29.1">
 <style>
 /* 页面专属样式：站内换页只换 <main>，所以必须写在 <head> 的 <style> 里，
    layout.js 换页时会把它带到新页面；外链样式表带不过去。 */
@@ -544,7 +544,7 @@
         <header class="page-head">
             <p class="eyebrow">杂技</p>
             <h1 class="page-title">3D 对局</h1>
-            <p class="page-desc">不是那种点一下就冒出一颗子的网页棋盘。这里有张桌子、两只棋盒、一台棋钟，你得坐下、伸手、捏子、落子，走完一手自己去拍钟。报同一个房间号，两个人各坐一边。</p>
+            <p class="page-desc">三维对局室：捏子、落子，走完一手自己拍钟；报同一个房间号各坐一边。</p>
         </header>
 
         <div class="dj-stage" id="dj-stage">
@@ -653,7 +653,7 @@
                         <button type="button" class="dj-btn dj-btn-ai" id="dj-ai">🤖 和机器人下一局</button>
                     </div>
 
-                    <p class="dj-note"><b>无禁手五子棋</b>，黑先，连成五个或更多即胜。先落座者选择计时方式，双方同步。落子后要自己<b>拍钟</b>，时间才交给对方——钟不会自己跳，对手落子后也要你伸手拍掉。「和机器人下一局」直接在本机开局，坐哪边按上面的选择来。</p>
+                    <p class="dj-note">无禁手，黑先，五连即胜。先落座者定计时。落子后要自己<b>拍钟</b>，时间才交给对方。</p>
                 </div>
 
                 <div class="dj-card" id="dj-lobby-wait" hidden>
@@ -703,27 +703,20 @@
             </div>
         </div>
 
-        <section>
-            <h2>为什么做成这样</h2>
-            <p>线上五子棋大多是俯视的二维棋盘，点哪儿哪儿冒子，快是快，但和下棋这件事其实没什么关系。真正坐到桌前的时候，你看棋盘是有角度的，子是从棋盒里一颗颗拿出来的，落下去有声音，时间是被自己的手拍走的。</p>
-            <p>这页就照这个来做：机位在座椅高度，略略俯视；两只棋盒放在各自右手边，黑子白子分开；一颗子从盒里被捏起来，沿着一条弧线过盘，落下时木头响一声；走完一手，手还得伸到旁边把钟拍掉。对手坐在对面，轮到他时，手从他那一侧伸过来。</p>
-            <p>技术上没有服务端：房间号就是一条实时广播频道的名字，落子只在你和对手两台浏览器之间传。它不需要注册，把房间号念给对方听就能开局；当前标签页会暂存座位与棋局，刷新后自动回房并和对手重新同步。</p>
-        </section>
-
         <div data-zbx-progress></div>
 
     </main>
 
 </div>
 
-<script src="../assets/layout.js"></script>
-<script src="../assets/supabase-client.js"></script>
-<script src="../assets/vendor/three.min.js"></script>
-<script src="../assets/duiju3d/audio.js"></script>
-<script src="../assets/duiju3d/table.js"></script>
-<script src="../assets/duiju3d/net.js"></script>
-<script src="../assets/duiju3d/bot.js"></script>
-<script src="../assets/duiju3d/app.js"></script>
+<script src="../assets/layout.js?v=0.29.1"></script>
+<script src="../assets/supabase-client.js?v=0.29.1"></script>
+<script src="../assets/vendor/three.min.js?v=0.29.1"></script>
+<script src="../assets/duiju3d/audio.js?v=0.29.1"></script>
+<script src="../assets/duiju3d/table.js?v=0.29.1"></script>
+<script src="../assets/duiju3d/net.js?v=0.29.1"></script>
+<script src="../assets/duiju3d/bot.js?v=0.29.1"></script>
+<script src="../assets/duiju3d/app.js?v=0.29.1"></script>
 
 </body>
 </html>

@@ -11,7 +11,8 @@
     python tools/build_all.py --no-check      # 只生成，不校验
 
 顺序不能随便改：赛事页会引用棋手页，棋手页会改写等级分表的内链，
-SEO 必须最后跑，否则新生成的页面进不了 sitemap。
+SEO 要压在新页面之后，否则新页面进不了 sitemap；
+资源版本号必须最后跑，才能把这一版生成的 css/js 引用一起改掉。
 """
 
 import argparse
@@ -52,6 +53,7 @@ def main():
         ('开局语料', ['tools/build_openings.py']),
         ('预测数据', ['tools/build_predict.py']),
     ]
+    steps.append(('术语对照表', ['tools/build_terms.py']))
     if a.with_english:
         steps.append(('连珠英语词库', ['tools/build_english_words.py']))
     if a.with_zalun:
@@ -59,6 +61,7 @@ def main():
     steps += [
         ('SEO / sitemap / feed', ['tools/build_seo.py']),
         ('图片尺寸与懒加载', ['tools/build_img_attrs.py']),
+        ('资源版本号', ['tools/version_assets.py']),
     ]
 
     for label, args in steps:

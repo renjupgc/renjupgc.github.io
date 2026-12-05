@@ -37,6 +37,8 @@ zaji/                 杂技：工具页
                       同上，暗门，只敲地址
   shida.html          开局综合判断
   english.html        连珠英语：四级词汇 + 连珠术语、五子棋阅读题，进度可备份
+  terms.html          五子棋术语中英文对照表：官方九章 133 条 + 站内补充，可搜可跳章
+                      （与连珠英语同读 data/english/renju_terms.json，脚本生成）
 bisai/index.html      单届选拔赛成绩表（现为「暂不公开」占位），浏览器里用 sql.js 读 bisai.db
 bisai/data/           预测模型的历史版本（model_*.json）与训练用的中间结果，页面不读
 api/duiju/            只读 JSON 接口（Actions 定时生成并提交，Pages 直接发）
@@ -142,11 +144,13 @@ python tools/build_players.py         # 棋手主页（含走势图），并给�
 python tools/build_qipu.py            # 从 matches.board_record 导出棋谱 JSON（--no-eval 跳过引擎）
 python tools/build_openings.py        # 导出有手顺的对局语料（开局命名 / 同型检索）
 python tools/build_predict.py    # 预测页的模型参数与交手记录
+python tools/build_terms.py      # 术语对照表 zaji/terms.html（读 data/english/renju_terms.json）
 python tools/build_seo.py        # canonical / og: / sitemap / robots / feed / 分享图
 python tools/build_img_attrs.py  # 图片尺寸、懒加载
+python tools/version_assets.py   # 给全站 css/js 打 ?v=<VERSION>，压掉旧缓存
 ```
 
-连珠英语的词库另走一条：
+连珠英语的词库另走一条（术语表也吃同一份数据，改词条后两个脚本都要跑）：
 
 ```bash
 python tools/build_english_words.py   # data/english/ -> assets/words-cet4.js、words-renju.js、reading-articles.js
@@ -444,6 +448,8 @@ python tools/build_zayu.py --rebuild  # 重出赛事页（沿用库内快照，�
 
 - `<body data-nav="杂论" data-base="../">`：`data-nav` 决定导航高亮，`data-base` 是到站点根的相对前缀（根目录页面留空，子目录写 `../`）。
 - 每页保留 `<div id="site-header"></div>` 和 `<main>`，`layout.js` 依赖它们。
+- 页里引用的 css/js 由 `tools/version_assets.py` 统一加 `?v=<VERSION>`；手写新页面时照旧写
+  不带版本的地址，重建时自动补，重跑幂等。
 - 站内跳转不整页刷新，只换 `<main>`。因此：
   - 页面专属样式要写在 `<head>` 的 `<style>` 里（会被带过去），不要写在 `<main>` 内联。
   - 页面自己的 `<script>` 会被补跑一次，代码要能重复执行而不出错。
@@ -482,6 +488,10 @@ python tools/build_zayu.py --rebuild  # 重出赛事页（沿用库内快照，�
   CDN 缓存，推完刷新即可见；读不到就整段隐藏，本地 `file://` 打开也不会留空档。
 - 手工改 `VERSION` 只在初始化或回滚时用，平时交给工作流。
 
+- `0.29.1` 术语表上线：`zaji/terms.html` 与连珠英语共用 `data/english/renju_terms.json`，
+  官方九章 133 条照《五子棋术语中英文对照表（征求意见稿）》录入，站内补充 79 条按章归位；
+  词库随之由 114 条扩到 212 条。同时全站 css/js 引用带 `?v=<VERSION>`（`tools/version_assets.py`，
+  已接进 `build_all.py` 末尾），`layout.js` 加了脚本出错兜底条。
 - `0.28.2` 页脚显示版本号；此后每次推送由工作流自动抬号。
 - `0.28.1` 后台录赛果一律按「谁赢了」：杂豫内容管理的胜负下拉由「黑方（先手）胜 /
   白方（后手）胜」改成棋手姓名，改姓名时选项跟着变；对局临时换先也不会把胜方记到

@@ -8321,3 +8321,46 @@ table.ratings .r-name a:hover {
         background: var(--ink);
     }
 }
+
+/* 脚本出错时页底那条提示：窄、可关、不挡操作 */
+.zbx-guard {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(92vw, 520px);
+    padding: 9px 12px 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 12px 30px -18px rgba(74, 56, 26, 0.5);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+.zbx-guard button {
+    font: inherit;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: var(--gold-tint);
+    color: var(--gold-deep);
+    cursor: pointer;
+}
+.zbx-guard button:hover { background: #f0e3c6; }
+.zbx-guard .zbx-guard-x {
+    border-color: transparent;
+    background: transparent;
+    color: var(--faint);
+    font-size: 15px;
+    line-height: 1;
+    padding: 2px 4px;
+}
+@media (max-width: 520px) {
+    .zbx-guard { font-size: 12px; gap: 8px; padding: 8px 10px 8px 12px; bottom: 12px; }
+}

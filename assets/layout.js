@@ -1176,6 +1176,70 @@
         }
     })();
 
+    /*
+     * 脚本出错兜底。
+     * ------------------------------------------------------------
+     * 站内页面各带一大段内联脚本（VCF 出题、棋形判断、OCR、三维对局），
+     * 任何一处抛错，页面本身还在、按钮却不再回应，用户只能猜。
+     * 这里接住未捕获的异常与未处理的 Promise 拒绝，在页底挂一条窄提示，
+     * 给「重载」和「关掉」两个动作；只挂一次，不拦事件、不抢焦点。
+     * 资源加载失败（图片、被墙的第三方脚本）不提示——那不是故障，是常态。
+     */
+    var GUARD_QUIET = /zbx-visit|ntfy|ResizeObserver|Script error|Failed to fetch|Load failed|NetworkError/i;
+
+    function installGuard() {
+        if (window.__zbxGuard) {
+            return;
+        }
+        window.__zbxGuard = true;
+
+        var shown = false;
+
+        function show(msg) {
+            if (shown || (msg && GUARD_QUIET.test(String(msg)))) {
+                return;
+            }
+            shown = true;
+            if (!document.body) {
+                document.addEventListener('DOMContentLoaded', function () { show(msg); });
+                shown = false;
+                return;
+            }
+            var bar = document.createElement('div');
+            bar.className = 'zbx-guard';
+            bar.setAttribute('role', 'status');
+            bar.innerHTML =
+                '<span>页面脚本出了点问题，部分功能可能不回应。</span>' +
+                '<button type="button" class="zbx-guard-reload">重载</button>' +
+                '<button type="button" class="zbx-guard-x" aria-label="关掉这条提示">×</button>';
+            document.body.appendChild(bar);
+            bar.querySelector('.zbx-guard-reload').addEventListener('click', function () {
+                window.location.reload();
+            });
+            bar.querySelector('.zbx-guard-x').addEventListener('click', function () {
+                bar.parentNode && bar.parentNode.removeChild(bar);
+            });
+            if (msg && window.console && console.warn) {
+                console.warn('[zbx] ' + msg);
+            }
+        }
+
+        window.addEventListener('error', function (e) {
+            /* 元素上的资源错误 e.target 是那个元素；只有脚本自身的错误才提示 */
+            if (e && e.target && e.target !== window && e.target.tagName) {
+                return;
+            }
+            show(e && e.message);
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (e) {
+            var r = e && e.reason;
+            show(r && (r.message || r));
+        });
+    }
+
+    installGuard();
+
     /* 访问统计：首屏之后再做 */
     function idle(fn) {
         if (window.requestIdleCallback) {
