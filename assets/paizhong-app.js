@@ -6,9 +6,9 @@
     var CELLS = SIZE * SIZE;
     var DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
     var LEVELS = {
-        easy: { name: '简单', stones: 150, userMs: 90000, botMs: 600000, random: 0.55 },
-        medium: { name: '中等', stones: 160, userMs: 75000, botMs: 600000, random: 0.22 },
-        hard: { name: '困难', stones: 170, userMs: 60000, botMs: 600000, random: 0 }
+        easy: { name: '简单', stones: 151, userMs: 90000, botMs: 600000, random: 0.55 },
+        medium: { name: '中等', stones: 161, userMs: 75000, botMs: 600000, random: 0.22 },
+        hard: { name: '困难', stones: 171, userMs: 60000, botMs: 600000, random: 0 }
     };
 
     function idxOf(i, j) { return j * SIZE + i; }
@@ -28,7 +28,7 @@
         for (var k = -4; k <= 4; k += 1) {
             var x = i + dir[0] * k;
             var y = j + dir[1] * k;
-            line.push(inBoard(x, y) ? board[idxOf(x, y)] : 2);
+            line.push(inBoard(x, y) ? board[idxOf(x, y)] : 3);
         }
         return line;
     }
@@ -142,16 +142,15 @@
 
     /* 随机 balanced 布子后交换异色点，消掉所有横竖斜五连；高密度后盘也能快速生成。 */
     function generatePosition(target) {
-        var half = target / 2;
+        var blackCount = Math.ceil(target / 2);
+        var whiteCount = Math.floor(target / 2);
         for (var restart = 0; restart < 20; restart += 1) {
             var board = emptyBoard();
             var cells = [];
             for (var p = 0; p < CELLS; p += 1) { cells.push(p); }
             cells = shuffle(cells);
-            for (var n = 0; n < half; n += 1) {
-                board[cells[n * 2]] = 1;
-                board[cells[n * 2 + 1]] = 2;
-            }
+            for (var n = 0; n < blackCount; n += 1) { board[cells[n]] = 1; }
+            for (var w = 0; w < whiteCount; w += 1) { board[cells[blackCount + w]] = 2; }
             var blacks = [];
             var whites = [];
             board.forEach(function (v, p) { if (v === 1) { blacks.push(p); } else if (v === 2) { whites.push(p); } });
@@ -161,13 +160,15 @@
                     var blackMoves = [];
                     var whiteMoves = [];
                     board.forEach(function (v, p) {
+                        if (!v) { return; }
                         var move = { i: p % SIZE, j: Math.floor(p / SIZE), color: v };
                         (v === 1 ? blackMoves : whiteMoves).push(move);
                     });
                     blackMoves = shuffle(blackMoves);
                     whiteMoves = shuffle(whiteMoves);
                     var moves = [];
-                    for (var k = 0; k < half; k += 1) { moves.push(blackMoves[k], whiteMoves[k]); }
+                    for (var k = 0; k < whiteCount; k += 1) { moves.push(blackMoves[k], whiteMoves[k]); }
+                    if (blackMoves.length > whiteCount) { moves.push(blackMoves[whiteCount]); }
                     return { board: board, moves: moves };
                 }
                 var bi = Math.floor(Math.random() * blacks.length);
