@@ -2,7 +2,7 @@ name: Bump Version
 
 # 每次推 main 抬一次小版本（y）：0.28.1 -> 0.28.2 -> …
 # 提交说明的标题里写 [x] 表示这次是大改动：抬 x、y 归零（0.29.0）。最前面的 0 不动。
-# VERSION 是唯一来源，页脚读它显示版本号。
+# VERSION 是唯一来源，页脚读它显示版本号；HTML 里资源的 ?v= 也跟着它走。
 #
 # 用 GITHUB_TOKEN 推的提交不会再次触发工作流（GitHub 的默认行为），所以自己不会套自己；
 # 机器提交的标题再带一个标记，双保险（只认标题，正文里聊到不算）。
@@ -60,11 +60,30 @@ jobs:
           print('%s -> %s' % (raw, new))
           PY
 
+      - name: Sync asset cache keys
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          python - <<'PY'
+          import re, pathlib
+
+          v = open('VERSION', encoding='utf-8').read().strip()
+          changed = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8')
+              s2 = re.sub(r'\?v=\d+\.\d+\.\d+', '?v=' + v, s)
+              if s2 != s:
+                  p.write_text(s2, encoding='utf-8')
+                  changed += 1
+          print('synced cache keys in %d files to %s' % (changed, v))
+          PY
+
       - name: Commit and push
         if: steps.bump.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add VERSION
-          git commit -m "chore(version): $(cat VERSION)"
+          git config user.email "41898282@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(version): $(cat VERSION) [skip version]"
           git push
