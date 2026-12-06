@@ -23,21 +23,28 @@
     function rules() { return root.ZBX_LECTURE_RULES || null; }
 
     /* ---------- ① 五手两打 ---------- */
-    /* 取自 shida-data.js（漱星阁开局指南）：四个有代表性的开局，含四手与前几个打点 */
-    var WS_PICKS = ['花月', '雨月', '寒星', '丘月'];
+    /* 取自 shida-data.js（漱星阁开局指南）。只讲疏星、瑞星两个平衡局；
+       白 4 取公开棋理中的最强防点：疏星 I9、瑞星 I10。 */
+    var WS_PICKS = [
+        { f: '疏星', n: '疏巧', w4: 'I9' },
+        { f: '瑞星', n: '瑞险', w4: 'I10' }
+    ];
     var wsBoard = null;
     var wsOp = null;
+    var wsPick = null;
     var wsShown = false;
 
-    function wsOpByFamily(f) {
+    function wsFind(pick) {
         var all = root.SHIDA_OPENINGS || [];
-        return all.filter(function (o) { return o.f === f; })[0] || null;
+        return all.filter(function (o) { return o.f === pick.f && o.n === pick.n; })[0] || null;
     }
 
     function wsLoad(i) {
-        var op = wsOpByFamily(WS_PICKS[i]);
+        var pick = WS_PICKS[i];
+        var op = wsFind(pick);
         if (!op) { return; }
         wsOp = op;
+        wsPick = pick;
         if (!wsBoard) { wsBoard = root.GomokuBoard.mount($('#lec-ws-board')); }
         var moves = (op.m || []).map(function (m) {
             return { i: m[0], j: m[1], color: m[2] };
@@ -47,26 +54,29 @@
         wsBoard.setNotes([]);
         wsShown = false;
         $('#lec-ws-answer').hidden = true;
-        $('#lec-ws-name').textContent = op.f + ' · ' + op.n + '（原书第 ' + op.p + ' 页）';
-        renderWsTeach(op);
+        $('#lec-ws-name').textContent = op.f + '（' + op.n + '） · 最强白 4 = ' + pick.w4 +
+            '（原书第 ' + op.p + ' 页）';
+        renderWsTeach(op, pick);
         $$('#lec-ws-picker .lec-btn').forEach(function (b, k) {
             b.classList.toggle('is-on', k === i);
         });
     }
 
-    function renderWsTeach(op) {
+    function renderWsTeach(op, pick) {
         var r = op.r || [];
         var t = op.t || '';
         var lines = [
-            '前四手：黑占天元，白贴着走，黑 3 定形，白 4 应——棋盘上这四手就是开局的样子。',
+            '黑 1 天元、白 2 直指、黑 3 定形，白 4 走的是最强防点 ' + pick.w4 +
+                '——棋盘上这四手就是本局开讲的样子。',
             '黑第 5 手必须一次摆出两个点（A、B），白棋挑掉一个，黑棋再落剩下的那个。',
             '两个点都不能是禁手：三三、四四、长连都不行。'
         ];
         if (r.length) {
-            var first = r[0];
-            lines.push('这个开局的打数表从 ' + first[0] + ' 打起，书上写的是「' + first[2] + '」。');
+            lines.push('打数表：' + r.map(function (x) {
+                return x[0] + (x[1] > x[0] ? '–' + x[1] : '') + '打「' + x[2] + '」';
+            }).join('，') + '。');
         }
-        if (t) { lines.push('给足打数后的结论：' + t + '。'); }
+        if (t) { lines.push('书上的结论：' + t + '。'); }
         $('#lec-ws-teach').innerHTML = lines.map(function (x) {
             return '<li>' + x + '</li>';
         }).join('');
@@ -74,7 +84,8 @@
 
     function wsReveal() {
         if (!wsOp) { return; }
-        var cs = (wsOp.c || []).slice(0, 2);
+        /* 打点按打数从小到大取两个：打数越小对黑棋越强 */
+        var cs = (wsOp.c || []).slice().sort(function (a, b) { return a[2] - b[2]; }).slice(0, 2);
         if (!cs.length) { return; }
         var marks = cs.map(function (c) { return { i: c[0], j: c[1], kind: 'idea' }; });
         var notes = cs.map(function (c, k) {
@@ -154,7 +165,7 @@
         var tryBox = $('#lec-fb-try'); if (tryBox) { tryBox.hidden = true; }
         $('#lec-fb-cap').textContent = '红圈的点 ' + coord(p.point[0], p.point[1]) +
             '，轮到黑棋——能不能下？';
-        $('#lec-fb-why').textContent = '先让学生自己判断，再点「公布答案」。';
+        $('#lec-fb-why').hidden = true;
         $$('#lec-fb-picker .lec-btn').forEach(function (b, k) {
             b.classList.toggle('is-on', k === i);
         });
@@ -173,7 +184,9 @@
         box.innerHTML = '<strong>' + coord(p.point[0], p.point[1]) + '：' + p.name + '</strong><br>' +
             (p.bad ? '黑棋下这里违规，这手不能走。' : '黑棋下这里直接成五，合法取胜。');
         box.hidden = false;
-        $('#lec-fb-why').textContent = p.why;
+        var whyEl = $('#lec-fb-why');
+        whyEl.textContent = p.why;
+        whyEl.hidden = false;
         fbShown = true;
     }
 
@@ -183,7 +196,7 @@
         fbBoard.setNotes([]);
         $('#lec-fb-answer').hidden = true;
         var tryBox = $('#lec-fb-try'); if (tryBox) { tryBox.hidden = true; }
-        $('#lec-fb-why').textContent = '先让学生自己判断，再点「公布答案」。';
+        $('#lec-fb-why').hidden = true;
         fbShown = false;
     }
 
@@ -215,6 +228,20 @@
     var opBoard = null;
     var opFamily = 'all';
 
+    /* 强弱分色（课堂口径）：
+       绿=平衡（疏星、瑞星）；青绿=黑稍优（丘月、斜月）；黄=白稍优（长星、流星）；
+       橙=黑优（名月、岚月、山月、新月、松月）；白=白胜（游星、彗星）；其余=黑胜（红）。 */
+    var OP_TONE = {
+        '疏星': ['green', '平衡'], '瑞星': ['green', '平衡'],
+        '丘月': ['teal', '黑稍优'], '斜月': ['teal', '黑稍优'],
+        '长星': ['yellow', '白稍优'], '流星': ['yellow', '白稍优'],
+        '名月': ['orange', '黑优'], '岚月': ['orange', '黑优'],
+        '山月': ['orange', '黑优'], '新月': ['orange', '黑优'], '松月': ['orange', '黑优'],
+        '游星': ['white', '白胜'], '彗星': ['white', '白胜']
+    };
+
+    function opTone(o) { return OP_TONE[o.name] || ['red', '黑胜']; }
+
     function opBook() {
         var api = root.ZBX_OPENINGS;
         if (!api || !api.book) { return []; }
@@ -226,9 +253,11 @@
             return opFamily === 'all' || o.family === opFamily;
         });
         var box = $('#lec-op-list');
-        box.innerHTML = list.map(function (o, k) {
-            return '<button type="button" class="lec-op-item' + (k === 0 ? ' is-on' : '') +
-                '" data-code="' + o.code + '">' + o.name + '</button>';
+        box.innerHTML = list.map(function (o) {
+            var tone = opTone(o);
+            return '<button type="button" class="lec-op-item" data-tone="' + tone[0] +
+                '" data-code="' + o.code + '"><i class="lec-op-dot" data-tone="' + tone[0] +
+                '"></i>' + o.code + ' ' + o.name + '</button>';
         }).join('');
         if (list.length) { opShow(list[0].code); }
     }
@@ -250,7 +279,9 @@
         opBoard.setMarks([]);
         opBoard.setNotes([]);
         $('#lec-op-cap').textContent = '前三手 · 黑 1 天元，白 2，黑 3 定形';
-        $('#lec-op-info').textContent = o.name + ' · ' + o.en + '（' + o.familyName + ' · ' + o.star + '）';
+        var tone = opTone(o);
+        $('#lec-op-info').textContent = o.code + ' · ' + o.name + ' · ' + o.en +
+            '（' + o.familyName + ' · ' + tone[1] + '）';
         $('#lec-op-note').textContent = OP_NOTES[o.code] ||
             (o.familyName + '开局「' + o.name + '」：黑 3 的落点决定局名，记住它落在天元的哪一侧、隔几格。');
         $$('#lec-op-list .lec-op-item').forEach(function (b) {
@@ -352,9 +383,9 @@
         // 生成按钮
         var wsPicker = $('#lec-ws-picker');
         if (wsPicker && !wsPicker.childNodes.length) {
-            wsPicker.innerHTML = WS_PICKS.map(function (f, k) {
+            wsPicker.innerHTML = WS_PICKS.map(function (p, k) {
                 return '<button type="button" class="lec-btn' + (k === 0 ? ' is-on' : '') +
-                    '">' + f + '</button>';
+                    '">' + p.f + '</button>';
             }).join('');
         }
         var fbPicker = $('#lec-fb-picker');
