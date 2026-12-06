@@ -34,7 +34,7 @@
 #zx-gate .zx-lock-hint{font-size:12px;color:#9a8a72;margin-bottom:0}
 #zx-gate[hidden],#zx-main[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="assets/style.css?v=0.29.15">
+<link rel="stylesheet" href="assets/style.css?v=0.29.16">
 </head>
 
 <body data-nav="杂想">
@@ -61,7 +61,7 @@
 
 </div>
 
-<script src="assets/layout.js?v=0.29.15"></script>
+<script src="assets/layout.js?v=0.29.16"></script>
 
 <script>
 /* 杂想仅对管理员开放：正文与资源在通过校验后才按需取，页面源码里不含正文。 */
@@ -100,7 +100,7 @@
         if (note) { note.textContent = '正在载入杂想…'; }
         var link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = 'assets/zaxiang.css?v=0.29.15';
+        link.href = 'assets/zaxiang.css?v=0.29.16';
         document.head.appendChild(link);
         fetch('assets/zx-content.html', { credentials: 'same-origin' })
             .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
