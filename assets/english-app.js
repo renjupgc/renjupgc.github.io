@@ -4,6 +4,9 @@
  * 记忆：每张卡带 ef（难度因子）与 iv（当前间隔），按 SM-2 简版推进——
  *       认识 → 间隔 × ef；太简单 → 再放宽；模糊 → 小步走；不认识 → 退回 1 天并记账。
  *       间隔满 21 天算「掌握」，遗忘次数（lapse）多于攻克次数（fix）的词进错词本。
+ * 已掌握：卡片上的「已掌握」（快捷键 5）把词标记为永久掌握，之后不再排进任何
+ *       学习、复习、练习池；词表里可随时撤销。今日学习学完一组后必须做四选一，
+ *       做完才算今日完成，另有「再学一组」可以继续加量。
  * 数据：assets/words-cet4.js、assets/words-renju.js、assets/reading-articles.js
  *       （tools/build_english_words.py 生成）。
  * 账号：右上角登录，全站共用一个云端账号（window.ZBX_ACCOUNT），
@@ -36,6 +39,7 @@
         data: null,
         mode: 'study',
         queue: [], idx: 0, flipped: false,
+        studyKeys: [],          // 当前这一组学过的词，学完用来出「四选一」
         sess: { n: 0, ok: 0, bad: 0 },
         note: '',
         spell: null,
@@ -195,7 +199,7 @@
 
     function blankData() {
         return {
-            v: 3, book: 'all', dir: 'en2cn', goal: 20, speech: 1, rate: 0.95,
+            v: 4, book: 'all', dir: 'en2cn', goal: 20, speech: 1, rate: 0.95,
             cards: {}, days: {}, reading: {},
             rev: 0, updatedMs: 0, created: today(), updated: today()
         };
@@ -230,7 +234,7 @@
         });
         if (!d.rev) { d.rev = 0; }
         if (!d.updatedMs) { d.updatedMs = 0; }
-        d.v = 3;
+        d.v = 4;
         return d;
     }
 
@@ -301,7 +305,15 @@
         return c;
     }
 
-    function isMastered(c) { return !!c && (c.iv || 0) >= MASTER_IV; }
+    /* 手动标记「已掌握」是永久的：不再进入任何学习 / 复习 / 练习池 */
+    function isOwned(k) {
+        var c = state.data && state.data.cards[k];
+        return !!(c && c.mastered);
+    }
+
+    function inPool(k) { return !!BYKEY[k] && !isOwned(k); }
+
+    function isMastered(c) { return !!c && (!!c.mastered || (c.iv || 0) >= MASTER_IV); }
 
     function statusOf(k) {
         var c = state.data.cards[k];
@@ -325,7 +337,7 @@
         Object.keys(cards).forEach(function (k) {
             var c = cards[k];
             var w = BYKEY[k];
-            if (!w) { return; }
+            if (!w || isOwned(k)) { return; }
             if (state.data.book !== 'all' && w.bk !== state.data.book) { return; }
             if (c.due && c.due > t) { return; }
             if (!c.n) { return; }             /* 还没学过的不算待复习 */
@@ -340,7 +352,7 @@
     function newKeys(limit) {
         if (limit <= 0) { return []; }
         var pool = bookWords(state.data.book).filter(function (w) {
-            return !state.data.cards[w.k] || !state.data.cards[w.k].n;
+            return !isOwned(w.k) && (!state.data.cards[w.k] || !state.data.cards[w.k].n);
         });
         pool = seededShuffle(pool, (state.user || '') + today());
         return pool.slice(0, limit).map(function (w) { return w.k; });
@@ -358,7 +370,7 @@
         Object.keys(state.data.cards).forEach(function (k) {
             var c = state.data.cards[k];
             var w = BYKEY[k];
-            if (!w) { return; }
+            if (!w || isOwned(k)) { return; }
             if (state.data.book !== 'all' && w.bk !== state.data.book) { return; }
             if ((c.lapse || 0) > (c.fix || 0)) {
                 out.push({ k: k, gap: (c.lapse || 0) - (c.fix || 0) });
@@ -518,6 +530,7 @@
         state.queue = buildQueue('study');
         state.idx = 0;
         state.flipped = false;
+        state.studyKeys = [];
         state.sess = { n: 0, ok: 0, bad: 0 };
         state.note = '';
         state.read = blankRead();
@@ -587,7 +600,7 @@
         var due = dueKeys().length;
         var mist = mistakesList().length;
         var modes = [
-            ['study', '今日学习', '到期复习 + 新词'],
+            ['study', '今日学习', day().quizDone ? '今日已完成 · 可再学一组' : '学完需做四选一'],
             ['review', '只复习', '把到期的再过一遍'],
             ['quiz', '四选一', '看词选义 · 看义选词'],
             ['spell', '拼写', '看释义写单词'],
@@ -658,6 +671,8 @@
             + '  </div>'
             + '  <p class="en-today-t">今日新词<b>' + (d.n || 0) + '</b>个，复习<b>' + (d.r || 0) + '</b>个，'
             + '正确率<b>' + ((d.ok || 0) + (d.bad || 0) ? Math.round((d.ok || 0) / ((d.ok || 0) + (d.bad || 0)) * 100) + '%' : '—') + '</b></p>'
+            + '  <p class="en-today-step' + (d.quizDone ? ' is-done' : '') + '">'
+            + (d.quizDone ? '今日四选一已完成，想多学可再学一组' : '学完一组后做四选一才算完成') + '</p>'
             + '</div>';
     }
 
@@ -751,13 +766,15 @@
             var acc = state.sess.n ? Math.round(state.sess.ok / state.sess.n * 100) : 0;
             main.innerHTML = ''
                 + '<div class="en-done">'
-                + '  <p class="en-kicker">' + (state.mode === 'review' ? '复习完成' : '这一轮走完了') + '</p>'
+                + '  <p class="en-kicker">' + (state.mode === 'review' ? '复习完成' : (state.mode === 'study' ? '今日学习完成 · 还差四选一' : '这一轮走完了')) + '</p>'
                 + '  <h2 class="en-done-num">' + state.sess.n + ' <small>词</small></h2>'
                 + '  <p class="en-done-line">答对 ' + state.sess.ok + '，没记住 ' + state.sess.bad + '，正确率 ' + acc + '%</p>'
                 + '  <p class="en-done-sub">进度已记入账号。错过的词进了错词本，隔天会再排给你。</p>'
                 + '  <div class="en-done-btns">'
-                + '    <button type="button" class="en-btn en-btn-main" data-act="mode" data-mode="study">再来一轮</button>'
-                + '    <button type="button" class="en-btn en-btn-ghost" data-act="mode" data-mode="quiz">换四选一</button>'
+                + (state.mode === 'study'
+                    ? '    <button type="button" class="en-btn en-btn-main" data-act="mode" data-mode="quiz">去做四选一（才算完成）</button>'
+                    : '    <button type="button" class="en-btn en-btn-main" data-act="mode" data-mode="study">再来一轮</button>'
+                        + '    <button type="button" class="en-btn en-btn-ghost" data-act="mode" data-mode="quiz">换四选一</button>')
                 + '    <button type="button" class="en-btn en-btn-ghost" data-act="mode" data-mode="stats">看统计</button>'
                 + '  </div>'
                 + '</div>';
@@ -793,18 +810,20 @@
             + '  <div class="en-card-top"><span class="en-badge">' + esc(w.tag) + '</span>'
             + '    <span class="en-box">' + badge + lapse + '</span></div>'
             + '  <div class="en-face">' + front + (state.flipped ? '<hr class="en-rule">' + back + extra : '') + '</div>'
-            + '  <div class="en-hint">' + (state.flipped ? '记住了按 3，拿不准按 2，没见过按 1，太熟按 4' : '想一下，再翻面（空格）') + '</div>'
+            + '  <div class="en-hint">' + (state.flipped ? '记住了按 3，拿不准按 2，没见过按 1，太熟按 4，已掌握按 5' : '想一下，再翻面（空格）') + '</div>'
             + '</div>'
             + (state.flipped
-                ? '<div class="en-actions en-actions-4">'
+                ? '<div class="en-actions en-actions-5">'
                 + '<button type="button" class="en-btn en-grade en-grade-bad" data-act="grade" data-g="bad"><b>不认识</b><span>1</span></button>'
                 + '<button type="button" class="en-btn en-grade en-grade-hard" data-act="grade" data-g="hard"><b>模糊</b><span>2</span></button>'
                 + '<button type="button" class="en-btn en-grade en-grade-good" data-act="grade" data-g="good"><b>认识</b><span>3</span></button>'
                 + '<button type="button" class="en-btn en-grade en-grade-easy" data-act="grade" data-g="easy"><b>太简单</b><span>4</span></button>'
+                + '<button type="button" class="en-btn en-grade en-grade-owned" data-act="own" data-k="' + esc(k) + '"><b>已掌握</b><span>5 · 不再出现</span></button>'
                 + '</div>'
                 : '<div class="en-actions">'
                 + '<button type="button" class="en-btn en-btn-main" data-act="flip">翻面看释义（空格）</button>'
                 + (canSpeak() ? '<button type="button" class="en-btn en-btn-ghost" data-act="say" data-k="' + esc(k) + '">朗读</button>' : '')
+                + '<button type="button" class="en-btn en-btn-ghost" data-act="own" data-k="' + esc(k) + '">已掌握（5）</button>'
                 + '</div>');
     }
 
@@ -822,12 +841,17 @@
             + '</div>';
     }
 
+    function rememberStudyKey(k) {
+        if (state.studyKeys.indexOf(k) < 0) { state.studyKeys.push(k); }
+    }
+
     function grade(g) {
         if (!state.queue.length || state.idx >= state.queue.length) { return; }
         var item = state.queue[state.idx];
         var k = item.key || item;
         applyGrade(k, g);
         state.sess.n += 1;
+        rememberStudyKey(k);
         if (g === 'bad') {
             state.sess.bad += 1;
             var at = Math.min(state.queue.length, state.idx + 4);
@@ -838,6 +862,37 @@
         saveData();
         state.idx += 1;
         state.flipped = false;
+        if (state.idx >= state.queue.length && state.mode === 'study') { finishStudy(); return; }
+        renderStage();
+        renderNums();
+    }
+
+    /* 「已掌握」：这个词永久退出所有学习 / 复习 / 练习，词表里还能撤销 */
+    function ownWord(k) {
+        if (!inPool(k)) { return; }
+        var c = cardOf(k);
+        c.mastered = 1;
+        c.iv = Math.max(c.iv || 0, MASTER_IV);
+        c.due = shift(MASTER_IV);
+        c.n = Math.max(1, c.n || 0);
+        state.queue = state.queue.filter(function (x) { return (x.key || x) !== k; });
+        if (state.idx > state.queue.length) { state.idx = state.queue.length; }
+        saveData(true);
+        toast('「' + BYKEY[k].w + '」已掌握，以后不会再出现');
+        if (state.mode === 'study' && state.queue.length && state.idx >= state.queue.length) { finishStudy(); return; }
+        renderStage();
+        renderNums();
+    }
+
+    function unownWord(k) {
+        var c = state.data.cards[k];
+        if (!c || !c.mastered) { return; }
+        delete c.mastered;
+        c.iv = 1;
+        c.due = today();
+        saveData(true);
+        toast('「' + BYKEY[k].w + '」已恢复，会重新排进学习');
+        renderSide();
         renderStage();
         renderNums();
     }
@@ -848,7 +903,7 @@
         var due = shuffle(dueKeys());
         var fresh = newKeys(Math.max(2, Math.round(n / 3)));
         var rest = shuffle(bookWords(state.data.book)
-            .filter(function (w) { return state.data.cards[w.k] && state.data.cards[w.k].n; })
+            .filter(function (w) { return !isOwned(w.k) && state.data.cards[w.k] && state.data.cards[w.k].n; })
             .map(function (w) { return w.k; }));
         var out = [];
         function push(k) { if (k && out.indexOf(k) < 0) { out.push(k); } }
@@ -862,7 +917,8 @@
         var w = BYKEY[k];
         var dir = state.data.dir;
         if (dir === 'mix') { dir = Math.random() < 0.5 ? 'en2cn' : 'cn2en'; }
-        var pool = bookWords(state.data.book);
+        var pool = bookWords(state.data.book).filter(function (x) { return !isOwned(x.k); });
+        if (pool.length < 4) { pool = bookWords('all').filter(function (x) { return !isOwned(x.k); }); }
         var opts = [k];
         var guard = 0;
         while (opts.length < 4 && guard < 300) {
@@ -878,10 +934,55 @@
         return { k: k, dir: dir, opts: opts, ans: opts.indexOf(k) };
     }
 
-    function startQuiz() {
-        var keys = pickQuizKeys(QUIZ_ROUND);
-        var items = keys.map(makeQuizItem);
-        state.quiz = { items: items, i: 0, picked: -1, ok: 0, bad: 0, log: [], scored: false };
+    function startQuiz(keys, followup) {
+        var list = keys && keys.length
+            ? keys.filter(inPool)
+            : pickQuizKeys(QUIZ_ROUND);
+        list = shuffle(list).slice(0, QUIZ_ROUND);
+        var items = list.map(makeQuizItem);
+        state.quiz = {
+            items: items, i: 0, picked: -1, ok: 0, bad: 0, log: [],
+            scored: false, followup: !!followup
+        };
+    }
+
+    /* 今日学习学完一组：用这一组刚学过的词做四选一，做完才算完成 */
+    function finishStudy() {
+        sessionScore('card');
+        if (!state.studyKeys.length) {
+            renderStage();
+            renderNums();
+            return;
+        }
+        startQuiz(state.studyKeys, true);
+        state.mode = 'quiz';
+        renderSide();
+        renderStage();
+        renderNums();
+        try { window.scrollTo(0, 0); } catch (err) { /* 忽略 */ }
+    }
+
+    /* 想多学：在今日目标之外再拿一组新词 */
+    function moreGroup() {
+        var used = {};
+        state.studyKeys.forEach(function (k) { used[k] = 1; });
+        var pool = bookWords(state.data.book).filter(function (w) {
+            return !isOwned(w.k) && !used[w.k]
+                && (!state.data.cards[w.k] || !state.data.cards[w.k].n);
+        }).map(function (w) { return w.k; });
+        var keys = seededShuffle(pool, (state.user || '') + today() + 'more' + Date.now())
+            .slice(0, Math.max(1, state.data.goal || 20));
+        state.mode = 'study';
+        state.queue = keys;
+        state.idx = 0;
+        state.flipped = false;
+        state.studyKeys = [];
+        state.sess = { n: 0, ok: 0, bad: 0 };
+        state.quiz = null;
+        if (!keys.length) { toast('词库里暂时没有新词了'); }
+        renderSide();
+        renderStage();
+        renderNums();
     }
 
     function renderQuiz(main) {
@@ -897,19 +998,26 @@
                 try {
                     var gp = window.ZBX_PROGRESS;
                     if (gp && gp.commit) {
-                        var acc0 = Math.round(q.ok / q.items.length * 100);
+                        var acc0 = q.items.length ? Math.round(q.ok / q.items.length * 100) : 0;
                         gp.commit('english', { ok: acc0 >= 60, ms: 0, diff: 1000 + Math.round(acc0 / 10) * 40, par: 0 });
                         gp.changed();
                     }
                 } catch (err) { /* 忽略 */ }
             }
-            var acc = Math.round(q.ok / q.items.length * 100);
+            if (q.followup && !day().quizDone) {
+                day().quizDone = 1;
+                saveData(true);
+                renderSide();
+                renderNums();
+            }
+            var acc = q.items.length ? Math.round(q.ok / q.items.length * 100) : 0;
             var wrong = q.log.filter(function (x) { return !x.ok; });
             main.innerHTML = ''
                 + '<div class="en-done">'
-                + '  <p class="en-kicker">四选一完成</p>'
+                + '  <p class="en-kicker">' + (q.followup ? '今日学习完成' : '四选一完成') + '</p>'
                 + '  <h2 class="en-done-num">' + q.ok + ' <small>/ ' + q.items.length + ' 题</small></h2>'
-                + '  <p class="en-done-line">正确率 ' + acc + '%，答错 ' + wrong.length + ' 个词</p>'
+                + '  <p class="en-done-line">' + (q.followup ? '这一组学完，四选一也做完了，今天算完成 · ' : '')
+                    + '正确率 ' + acc + '%，答错 ' + wrong.length + ' 个词</p>'
                 + (wrong.length
                     ? '<p class="en-done-sub">错的这些已退回重学，明天先排给你：'
                         + wrong.slice(0, 12).map(function (x) {
@@ -918,7 +1026,9 @@
                         }).join('') + '</p>'
                     : '<p class="en-done-sub">全对，这一轮可以往下加新词了。</p>')
                 + '  <div class="en-done-btns">'
-                + '    <button type="button" class="en-btn en-btn-main" data-act="quiz-again">再来一轮</button>'
+                + (q.followup
+                    ? '<button type="button" class="en-btn en-btn-main" data-act="more-group">再学一组</button>'
+                    : '<button type="button" class="en-btn en-btn-main" data-act="quiz-again">再来一轮</button>')
                 + '    <button type="button" class="en-btn en-btn-ghost" data-act="mode" data-mode="study">回到卡片</button>'
                 + '    <button type="button" class="en-btn en-btn-ghost" data-act="mode" data-mode="stats">看统计</button>'
                 + '  </div>'
@@ -1011,7 +1121,7 @@
         return Object.keys(state.data.cards).filter(function (k) {
             var w = BYKEY[k];
             var c = state.data.cards[k];
-            if (!w || !c || !c.n) { return false; }
+            if (!inPool(k) || !c || !c.n) { return false; }
             if (state.data.book !== 'all' && w.bk !== state.data.book) { return false; }
             return true;
         });
@@ -1315,7 +1425,7 @@
             ['音标', w.ph ? '/' + w.ph + '/' : '—'],
             ['释义', w.tr],
             ['状态', statusOf(w.k)[1]],
-            ['下次复习', c && c.n ? dueText(c) + '（间隔 ' + (c.iv || 1) + ' 天）' : '还没学'],
+            ['下次复习', c && c.mastered ? '已永久掌握，不再排课' : (c && c.n ? dueText(c) + '（间隔 ' + (c.iv || 1) + ' 天）' : '还没学')],
             ['答对 / 答错', c ? (c.ok || 0) + ' / ' + (c.bad || 0) : '0 / 0'],
             ['错过的次数', c ? String(c.lapse || 0) : '0']
         ];
@@ -1327,7 +1437,9 @@
             + '<div class="en-detail-btns">'
             + (canSpeak() ? '<button type="button" class="en-btn en-btn-ghost en-btn-mini" data-act="card-do" data-do="say" data-k="' + esc(w.k) + '">朗读</button>' : '')
             + '<button type="button" class="en-btn en-btn-ghost en-btn-mini" data-act="card-do" data-do="today" data-k="' + esc(w.k) + '">加入今日</button>'
-            + '<button type="button" class="en-btn en-btn-ghost en-btn-mini" data-act="card-do" data-do="master" data-k="' + esc(w.k) + '">标记掌握</button>'
+            + (c && c.mastered
+                ? '<button type="button" class="en-btn en-btn-ghost en-btn-mini" data-act="card-do" data-do="unown" data-k="' + esc(w.k) + '">取消已掌握</button>'
+                : '<button type="button" class="en-btn en-btn-ghost en-btn-mini" data-act="card-do" data-do="master" data-k="' + esc(w.k) + '">标记掌握（不再出现）</button>')
             + (c ? '<button type="button" class="en-btn en-btn-ghost en-btn-mini en-btn-warn" data-act="card-do" data-do="clear" data-k="' + esc(w.k) + '">清除记录</button>' : '')
             + '</div></div>';
     }
@@ -1386,12 +1498,11 @@
             c.due = today();
             toast('「' + BYKEY[k].w + '」已排进今日复习');
         } else if (what === 'master') {
-            var m = cardOf(k);
-            m.iv = MASTER_IV;
-            m.due = shift(MASTER_IV);
-            m.n = Math.max(1, m.n || 1);
-            m.ef = m.ef || EF0;
-            toast('已标记为掌握');
+            ownWord(k);
+            return;
+        } else if (what === 'unown') {
+            unownWord(k);
+            return;
         } else if (what === 'clear') {
             delete state.data.cards[k];
             toast('已清除这个词的记录');
@@ -1804,13 +1915,15 @@
             + '  <dl class="en-keys">'
             + '    <dt>空格 / 回车</dt><dd>翻面；翻过来后按空格算「认识」</dd>'
             + '    <dt>1 / 2 / 3 / 4</dt><dd>不认识 / 模糊 / 认识 / 太简单；四选一是选 A–D</dd>'
+            + '    <dt>5</dt><dd>当前词标记为「已掌握」，以后不再出现（词表里可撤销）</dd>'
             + '    <dt>s</dt><dd>朗读当前单词</dd>'
             + '    <dt>回车</dt><dd>拼写、听写里提交；四选一看完答案进下一题</dd>'
             + '    <dt>Esc</dt><dd>关浮层、退出当前文章</dd>'
             + '    <dt>?</dt><dd>打开 / 关闭这张说明</dd>'
             + '  </dl>'
             + '  <p class="en-sheet-note">记忆间隔按「难度因子 × 当前间隔」推进，答错退回 1 天；'
-            + '间隔满 21 天算掌握。阅读正文里带金线的词点一下能查义。</p>'
+            + '间隔满 21 天算掌握。今日学习学完一组后，会用这组单词做四选一，做完才算今日完成，'
+            + '还可以点「再学一组」继续加量。阅读正文里带金线的词点一下能查义。</p>'
             + '  <div class="en-actions"><button type="button" class="en-btn en-btn-main" data-act="help-close">知道了</button></div>'
             + '</div>';
         box.hidden = false;
@@ -1826,6 +1939,7 @@
         saveData(true);
         state.queue = buildQueue('study');
         state.idx = 0;
+        state.studyKeys = [];
         state.spell = null;
         state.listen = null;
         state.quiz = null;
@@ -1844,6 +1958,7 @@
             state.queue = m === 'mistakes' ? mistakesList() : buildQueue(m);
             state.idx = 0;
             state.flipped = false;
+            state.studyKeys = [];
             state.sess = { n: 0, ok: 0, bad: 0 };
         } else if (m === 'spell') {
             state.spell = null;
@@ -1898,10 +2013,12 @@
                 return;
             }
             if (act === 'grade') { grade(btn.getAttribute('data-g')); return; }
+            if (act === 'own') { ownWord(btn.getAttribute('data-k')); return; }
             if (act === 'say') { say(BYKEY[btn.getAttribute('data-k')].w, true); return; }
             if (act === 'quiz-pick') { quizPick(parseInt(btn.getAttribute('data-i'), 10)); return; }
             if (act === 'quiz-next') { quizNext(); return; }
             if (act === 'quiz-again') { quizAgain(); return; }
+            if (act === 'more-group') { moreGroup(); return; }
             if (act === 'spell-check') { spellCheck(); return; }
             if (act === 'spell-next') { spellNext(); return; }
             if (act === 'spell-reveal') { spellReveal(); return; }
@@ -2109,6 +2226,11 @@
 
             if (typing) { return; }
             if (state.mode !== 'study' && state.mode !== 'review' && state.mode !== 'mistakes') { return; }
+            if (e.key === '5') {
+                var ownItem = state.queue[state.idx];
+                if (ownItem) { ownWord(ownItem.key || ownItem); }
+                return;
+            }
             if (e.key === 's' || e.key === 'S') {
                 var it = state.queue[state.idx];
                 if (it) {
@@ -2150,6 +2272,7 @@
         state.user = null;
         state.data = null;
         state.queue = [];
+        state.studyKeys = [];
         state.spell = null;
         state.listen = null;
         state.quiz = null;
