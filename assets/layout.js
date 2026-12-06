@@ -19,6 +19,25 @@
 (function () {
     'use strict';
 
+    /* 资源缓存键：从本脚本的 ?v= 读出版本号，供动态加载的站内资源复用。
+       VERSION 由 Actions 每次推送抬升，HTML 的 ?v= 跟着走，这里自动同步。
+       动态 import / 动态 script 必须走这里，否则会拿到 CDN 上的旧文件。 */
+    var selfScript = document.currentScript;
+    var verMatch = selfScript && selfScript.src ? selfScript.src.match(/[?&]v=([^&#]+)/) : null;
+    window.ZBX_VER = verMatch ? verMatch[1] : '';
+    window.ZBX_ASSET = function (path) {
+        if (!window.ZBX_VER || /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(path) || /[?#]/.test(path)) {
+            return path;
+        }
+        return path + '?v=' + window.ZBX_VER;
+    };
+    /* 给动态 import 用：相对模块名 + 当前版本，返回绝对 URL */
+    window.ZBX_MODULE = function (name, baseUrl) {
+        var suffix = window.ZBX_VER ? '?v=' + window.ZBX_VER : '';
+        if (!baseUrl) { return name + suffix; }
+        return new URL(name + suffix, baseUrl).href;
+    };
+
     var SITE = {
         title: '连珠杂箱',
         sub: '连珠 · 五子棋'
