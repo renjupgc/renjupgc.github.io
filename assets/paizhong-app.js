@@ -247,8 +247,101 @@
         return !!v && line.every(function (p) { return board[p] === v; });
     }
 
-    /* 局面生成：模拟一盘从空盘交替落子的中后盘，棋形集中在中路、向边缘递减。
-       硬约束：双方均无连五；黑方无长连；任意一手后「能连五的点 ∪ 能成活四的点」总数 ≤ 1。
+    /* 局面优先取自 RenjuNet 上 150 手以上的真实对局（见 paizhong-games.js），
+       随机做棋盘对称变换并截取 151/161/171 手前后（保持白方先走），因此盘形、
+       攻防节奏和收官形态都与人类对局一致。语料不可用时退回本地模拟生成。 */
+
+    /* RenjuNet 记谱：a-o 为横向，1-15 自下而上；站内 j=0 是顶行。 */
+    function parseGameString(s) {
+        var out = [];
+        var re = /([a-o])(1[0-5]|[1-9])/g;
+        var m;
+        while ((m = re.exec(s))) {
+            out.push({ i: m[1].charCodeAt(0) - 97, j: SIZE - parseInt(m[2], 10) });
+        }
+        return out;
+    }
+
+    /* 八种棋盘对称：旋转 0/90/180/270 度 × 是否镜像，均不破坏棋形合法性。 */
+    function txMove(m, r, flip) {
+        var x = flip ? m.j : m.i;
+        var y = flip ? m.i : m.j;
+        if (r === 1) { return { i: SIZE - 1 - y, j: x }; }
+        if (r === 2) { return { i: SIZE - 1 - x, j: SIZE - 1 - y }; }
+        if (r === 3) { return { i: y, j: SIZE - 1 - x }; }
+        return { i: x, j: y };
+    }
+
+    function genHasFiveOnBoard(board) {
+        for (var p = 0; p < CELLS; p += 1) {
+            var c = board[p];
+            if (!c) { continue; }
+            var i = p % SIZE;
+            var j = Math.floor(p / SIZE);
+            for (var k = 0; k < 4; k += 1) {
+                if (genLineRun(board, i, j, c, DIRS[k][0], DIRS[k][1]) >= 5) { return true; }
+            }
+        }
+        return false;
+    }
+
+    function genImmediateFiveCount(board, color) {
+        var n = 0;
+        for (var p = 0; p < CELLS; p += 1) {
+            if (board[p]) { continue; }
+            var i = p % SIZE;
+            var j = Math.floor(p / SIZE);
+            board[p] = color;
+            var hit = genFiveAt(board, i, j, color);
+            board[p] = 0;
+            if (hit) { n += 1; }
+        }
+        return n;
+    }
+
+    function generateFromCorpus(target) {
+        var corpus = root.ZBX_PAIZHONG_GAMES && root.ZBX_PAIZHONG_GAMES.games;
+        if (!corpus || !corpus.length) { return null; }
+        var order = shuffle(corpus);
+        var deltas = shuffle([0, -2, 2]);
+        var tried = Math.min(order.length, 28);
+        for (var g = 0; g < tried; g += 1) {
+            var entry = order[g];
+            var all = parseGameString(entry[1]);
+            for (var d = 0; d < deltas.length; d += 1) {
+                var cut = target + deltas[d];
+                if (cut < 1 || cut > all.length) { continue; }
+                var r = Math.floor(Math.random() * 4);
+                var flip = Math.random() < 0.5;
+                var board = emptyBoard();
+                var moves = [];
+                var ok = true;
+                for (var k = 0; k < cut; k += 1) {
+                    var t = txMove(all[k], r, flip);
+                    var p = idxOf(t.i, t.j);
+                    if (board[p]) { ok = false; break; }
+                    var color = k % 2 === 0 ? 1 : 2;
+                    board[p] = color;
+                    moves.push({ i: t.i, j: t.j, color: color });
+                }
+                if (!ok || genHasFiveOnBoard(board)) { continue; }
+                /* 白方不能一击取胜；黑方至多留一个必应点，保证局面可下且有张力。 */
+                if (genImmediateFiveCount(board, 2) !== 0) { continue; }
+                if (genImmediateFiveCount(board, 1) > 1) { continue; }
+                if (!legalMoves(board, 2).length) { continue; }
+                return {
+                    board: board,
+                    moves: moves,
+                    meta: { id: entry[0], cut: cut }
+                };
+            }
+        }
+        return null;
+    }
+
+    /* 本地模拟生成：语料缺失时的兜底。模拟一盘从空盘交替落子的中后盘，
+       棋形集中在中路、向边缘递减。硬约束：双方均无连五；黑方无长连；
+       任意一手后「能连五的点 ∪ 能成活四的点」总数 ≤ 1。
        活四按站内口径：白 022220；黑 x011110y 且 x、y 不为 1（含边界）。 */
     function genLineRun(board, i, j, c, dx, dy) {
         var run = 1;
@@ -370,7 +463,7 @@
         return score;
     }
 
-    function generatePosition(target) {
+    function generateSyntheticPosition(target) {
         for (var restart = 0; restart < 30; restart += 1) {
             var board = emptyBoard();
             var moves = [];
@@ -427,6 +520,11 @@
             return { board: board, moves: moves };
         }
         throw new Error('无法生成合法后盘局面');
+    }
+
+    function generatePosition(target) {
+        var pos = generateFromCorpus(target);
+        return pos || generateSyntheticPosition(target);
     }
 
     function pointScore(board, i, j, color) {
@@ -494,6 +592,8 @@
         analyze: analyze,
         legalMoves: legalMoves,
         generatePosition: generatePosition,
+        generateFromCorpus: generateFromCorpus,
+        generateSyntheticPosition: generateSyntheticPosition,
         chooseBotMove: chooseBotMove,
         moveResult: moveResult,
         idxOf: idxOf
@@ -549,6 +649,9 @@
         var pos = generatePosition(level().stones);
         state.board = pos.board;
         state.moves = pos.moves;
+        $('pz-source').textContent = pos.meta
+            ? '局面取自 RenjuNet 实战 · 对局 #' + pos.meta.id + ' 第 ' + pos.meta.cut + ' 手'
+            : '局面取自本地模拟 · 第 ' + pos.moves.length + ' 手';
         state.turn = 2;
         state.over = false;
         state.started = !!start;
@@ -694,4 +797,4 @@
             state.started = false;
         });
     }
-})(typeof window !== 'undefined' ? window : this);
+})(typeof window !== 'undefined' ? window : globalThis);
