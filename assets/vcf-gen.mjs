@@ -98,22 +98,24 @@ export function windowAt(bd, x, y, d, color) {
 /* ---------- 全盘规则（只判不搜） ---------- */
 export function makesFive(bd, k, color) {
     const x = px(k), y = py(k);
+    let five = false;
     for (let d = 0; d < 4; d++) {
         let run = 1;
-        for (let s = 1; s <= 4; s++) {
+        for (let s = 1; s <= 5; s++) {
             const nx = x + s * DX[d], ny = y + s * DY[d];
             if (nx < 0 || nx > 14 || ny < 0 || ny > 14 || bd[nx * 15 + ny] !== color) { break; }
             run++;
         }
-        for (let s = 1; s <= 4; s++) {
+        for (let s = 1; s <= 5; s++) {
             const nx = x - s * DX[d], ny = y - s * DY[d];
             if (nx < 0 || nx > 14 || ny < 0 || ny > 14 || bd[nx * 15 + ny] !== color) { break; }
             run++;
         }
-        if (color === BLACK && run > 5) { return false; }        /* 长连，黑棋不算成五 */
-        if (color === BLACK ? run === 5 : run >= 5) { return true; }
+        /* 五连优先：黑棋恰好 5 才算成五，白棋 5 以上都算；
+           某一方向长连不能压掉另一方向的同时成五（19.1.2 C）。 */
+        if (color === BLACK ? run === 5 : run >= 5) { five = true; }
     }
-    return false;
+    return five;
 }
 
 export function fivePoints(bd, color) {
@@ -128,45 +130,139 @@ export function fivePoints(bd, color) {
 }
 
 /*
- * 黑棋禁手，照《中国五子棋竞赛规则》（2025 年版）第 8 条：三三 / 四四 / 长连。
- * 三条口径：
- * - 五连优先（19.1.2 C）：这一手同时成五，按黑胜算，不再论禁手；
- * - 三三只数活三，但四不抵消它：一四加两活三（俗称四三三）那两根活三照样成立，
- *   仍按三三禁手判；同理两个四再加一根活三（四四三）仍是四四禁手；
- * - 长连按 7.1 认 6 子及以上，黑棋长连不算成五（19.1.1），所以单独判违例。
+ * 黑棋禁手，按 shinoi2/renju.py 的精简口径重写（与《中国五子棋竞赛规则》第 8 条一致）：
+ *   五连优先（19.1.2 C）→ 长连 → 四四 → 双活三。
+ * 活三必须「补一子成活四，且该补点本身不是禁手」，否则是假活三，不计入三三。
+ * 这里用整盘坐标递归判定，不再用 9 格窗口近似，避免真/假活三与长连误判。
  */
+const RF8 = [[1, 0], [0, 1], [1, 1], [1, -1], [-1, 0], [0, -1], [-1, -1], [-1, 1]];
+const rfVisiting = new Set();
+const rfIn = (x, y) => x >= 0 && x <= 14 && y >= 0 && y <= 14;
+
+function rfRun(bd, k, d, color) {
+    const x = px(k), y = py(k);
+    let run = 1;
+    for (let s = 1; s <= 5; s++) {
+        const nx = x + s * d[0], ny = y + s * d[1];
+        if (!rfIn(nx, ny) || bd[ix(nx, ny)] !== color) { break; }
+        run++;
+    }
+    for (let s = 1; s <= 5; s++) {
+        const nx = x - s * d[0], ny = y - s * d[1];
+        if (!rfIn(nx, ny) || bd[ix(nx, ny)] !== color) { break; }
+        run++;
+    }
+    return run;
+}
+
+/* 从落点沿方向找到第一个空点；遇白子或边界返回 -1 */
+function rfFirstEmpty(bd, k, d, color) {
+    let x = px(k), y = py(k);
+    while (bd[ix(x, y)] === color) {
+        x += d[0]; y += d[1];
+        if (!rfIn(x, y)) { return -1; }
+        const v = bd[ix(x, y)];
+        if (v !== 0 && v !== color) { return -1; }
+    }
+    return bd[ix(x, y)] === 0 ? ix(x, y) : -1;
+}
+
+function rfLiveFour(bd, k, j, color) {
+    const d = RF8[j];
+    if (rfRun(bd, k, d, color) !== 4) { return false; }
+    const a = rfFirstEmpty(bd, k, d, color);
+    const b = rfFirstEmpty(bd, k, RF8[(j + 4) % 8], color);
+    if (a < 0 || b < 0) { return false; }
+    const ax = px(a) + d[0], ay = py(a) + d[1];
+    if (rfIn(ax, ay) && bd[ix(ax, ay)] === color) { return false; }
+    const o = RF8[(j + 4) % 8];
+    const bx = px(b) + o[0], by = py(b) + o[1];
+    if (rfIn(bx, by) && bd[ix(bx, by)] === color) { return false; }
+    return true;
+}
+
+function rfDeadFour(bd, k, j, color) {
+    if (rfLiveFour(bd, k, j, color)) { return false; }
+    const q = rfFirstEmpty(bd, k, RF8[j], color);
+    if (q < 0) { return false; }
+    bd[q] = color;
+    const ok = rfRun(bd, k, RF8[j], color) === 5;
+    bd[q] = 0;
+    return ok;
+}
+
+function rfFourCount(bd, k, color) {
+    let n = 0;
+    for (let j = 0; j < 4; j++) {
+        if (rfLiveFour(bd, k, j, color)) { n++; continue; }
+        if (rfDeadFour(bd, k, j, color)) { n++; }
+        if (rfDeadFour(bd, k, j + 4, color)) { n++; }
+    }
+    return n;
+}
+
+function rfHasFive(bd, k, color) {
+    for (let j = 0; j < 4; j++) { if (rfRun(bd, k, RF8[j], color) === 5) { return true; } }
+    return false;
+}
+
+function rfHasLong(bd, k, color) {
+    for (let j = 0; j < 4; j++) { if (rfRun(bd, k, RF8[j], color) > 5) { return true; } }
+    return false;
+}
+
+function rfLiveThree(bd, k, j, color) {
+    const q = rfFirstEmpty(bd, k, RF8[j], color);
+    if (q < 0) { return false; }
+    bd[q] = color;
+    let ok = false;
+    try {
+        ok = rfLiveFour(bd, q, j, color) && !rfHasFive(bd, q, color) && !rfForbiddenAt(bd, q, color);
+    } finally {
+        bd[q] = 0;
+    }
+    return ok;
+}
+
+function rfLiveThreeCount(bd, k, color) {
+    let n = 0;
+    for (let j = 0; j < 4; j++) {
+        if (rfLiveThree(bd, k, j, color)) { n++; continue; }
+        if (rfLiveThree(bd, k, j + 4, color)) { n++; }
+    }
+    return n;
+}
+
+/* 进入时 bd[k] 必须是 color；不负责恢复，交给调用者。 */
+function rfForbiddenAt(bd, k, color) {
+    if (rfVisiting.has(k)) { return false; }
+    rfVisiting.add(k);
+    try {
+        if (rfHasFive(bd, k, color)) { return false; }
+        if (color === BLACK && rfHasLong(bd, k, color)) { return true; }
+        if (color === BLACK && rfFourCount(bd, k, color) >= 2) { return true; }
+        if (color === BLACK && rfLiveThreeCount(bd, k, color) >= 2) { return true; }
+        return false;
+    } finally {
+        rfVisiting.delete(k);
+    }
+}
+
 export function blackForbidden(bd, k) {
     if (bd[k]) { return true; }
     bd[k] = BLACK;
-    let fours = 0, threes = 0, over = false, five = false;
-    for (let d = 0; d < 4; d++) {
-        const w = windowAt(bd, px(k), py(k), d, BLACK);
-        const c = classify(w.m, w.e, BLACK);
-        if (c === OPEN_FOUR || c === FOUR) { fours++; }
+    let bad = false;
+    try { bad = rfForbiddenAt(bd, k, BLACK); }
+    finally { bd[k] = 0; }
+    return bad;
+}
 
-        /* 五连 / 长连按连子长度单独数：过该点这条线上连了几颗 */
-        const x = px(k), y = py(k);
-        let run = 1;
-        for (let s = 1; s <= 5; s++) {
-            const nx = x + s * DX[d], ny = y + s * DY[d];
-            if (nx < 0 || nx > 14 || ny < 0 || ny > 14 || bd[nx * 15 + ny] !== BLACK) { break; }
-            run++;
-        }
-        for (let s = 1; s <= 5; s++) {
-            const nx = x - s * DX[d], ny = y - s * DY[d];
-            if (nx < 0 || nx > 14 || ny < 0 || ny > 14 || bd[nx * 15 + ny] !== BLACK) { break; }
-            run++;
-        }
-        if (run >= 6) { over = true; }
-        else if (run === 5) { five = true; }
-    }
-    for (let d = 0; d < 4; d++) {
-        const w = windowAt(bd, px(k), py(k), d, BLACK);
-        if (classify(w.m, w.e, BLACK) === OPEN_THREE) { threes++; }
-    }
-    bd[k] = 0;
-    if (five) { return false; }             /* 19.1.2 C：五连压过禁手 */
-    return over || fours >= 2 || threes >= 2;
+/* 供棋形题复用：落黑后有几根真活三（已排除假活三） */
+export function liveThreeCountAt(bd, k) {
+    if (bd[k]) { return 0; }
+    bd[k] = BLACK;
+    try { return rfLiveThreeCount(bd, k, BLACK); }
+    finally { bd[k] = 0; }
 }
 
 /*
