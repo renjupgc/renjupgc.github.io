@@ -76,6 +76,7 @@
 
     var NAV = [
         { text: '首页', href: 'index.html' },
+        { text: '讲课模式', href: 'lecture.html' },
         { text: '杂论', href: 'zalun.html' },
         { text: '杂史', href: 'zashi.html' },
         { text: '杂想', href: 'zaxiang.html' },
