@@ -7538,16 +7538,39 @@ table.ratings .r-name a:hover {
     color: var(--ink-2);
 }
 
-/* 卡片：第四档「太简单」 */
+/* 卡片：第四档「太简单」、第五档「已掌握」 */
 
 .en-actions-4 > * {
     flex: 1 1 68px;
+}
+
+.en-actions-5 > * {
+    flex: 1 1 58px;
 }
 
 .en-grade-easy:hover {
     color: var(--draw);
     background: rgba(141, 133, 116, 0.1);
     border-color: rgba(141, 133, 116, 0.48);
+}
+
+.en-grade-owned:hover {
+    color: var(--loss);
+    background: rgba(77, 114, 86, 0.1);
+    border-color: rgba(77, 114, 86, 0.5);
+}
+
+.en-today-step {
+    margin: 6px 0 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+    text-align: center;
+}
+
+.en-today-step.is-done {
+    color: var(--loss);
 }
 
 /* 四选一 */
@@ -8181,6 +8204,10 @@ table.ratings .r-name a:hover {
 @media (max-width: 560px) {
     .en-actions-4 > * {
         flex: 1 1 44%;
+    }
+
+    .en-actions-5 > * {
+        flex: 1 1 30%;
     }
 
     .en-col-d {
