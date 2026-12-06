@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拍钟挑战 - 连珠杂箱</title>
+<meta name="description" content="随机后盘限时挑战：在己方棋钟归零前下满 225 子和棋或取胜，简单、中等、困难三档。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/zaji/paizhong.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="拍钟挑战">
+<meta property="og:description" content="随机后盘限时挑战：在己方棋钟归零前下满 225 子和棋或取胜。">
+<meta property="og:url" content="https://renjupgc.github.io/zaji/paizhong.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="拍钟挑战">
+<meta name="twitter:description" content="随机后盘限时挑战：在己方棋钟归零前下满 225 子和棋或取胜。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<meta name="theme-color" content="#f6f2e9">
+<link rel="stylesheet" href="../assets/style.css?v=0.29.5">
+<style>
+.pz-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+.pz-diff, .pz-btn { padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:inherit; font-size:13px; cursor:pointer; }
+.pz-diff.is-on { color:var(--gold-deep); background:var(--gold-tint); border-color:rgba(176,141,87,.5); }
+.pz-btn-main { color:#fff; background:var(--gold-deep); border-color:var(--gold-deep); }
+.pz-btn:disabled { opacity:.45; cursor:default; }
+.pz-clocks { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+.pz-clock { padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.pz-clock.is-on { border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-tint); }
+.pz-clock label { display:block; color:var(--muted); font-size:12px; }
+.pz-clock b { display:block; margin-top:4px; font:600 30px/1.1 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums; }
+.pz-clock.is-low b { color:#b0342c; }
+.pz-meta { display:flex; flex-wrap:wrap; gap:8px 18px; color:var(--muted); font-size:12.5px; margin:8px 0 14px; }
+.pz-board-wrap { max-width:680px; margin:0 auto; }
+.pz-board-wrap .board-toolbar, .pz-board-wrap .board-panel { display:none; }
+.pz-board-wrap .board svg { display:block; width:100%; height:auto; cursor:pointer; }
+.pz-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0 8px; }
+.pz-result { max-width:680px; margin:16px auto 0; padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--surface); text-align:center; }
+.pz-result[hidden] { display:none; }
+.pz-result h2 { margin:0 0 6px; font-size:22px; }
+.pz-result p { margin:0; color:var(--muted); }
+.pz-help { max-width:680px; margin:18px auto 0; color:var(--muted); font-size:13px; line-height:1.8; }
+@media (max-width:520px) { .pz-clock b { font-size:24px; } .pz-clock { padding:11px 12px; } }
+</style>
+</head>
+<body data-nav="杂技" data-base="../">
+<div class="container">
+<div id="site-header"></div>
+<main>
+<header class="page-head">
+<p class="eyebrow">杂技</p>
+<h1 class="page-title">拍钟挑战</h1>
+<p class="page-desc">随机后盘，限时收官。你执白；在己方棋钟归零前下满 225 子和棋或先成五连，且不能让机器人先胜。</p>
+</header>
+<section class="paizhong" id="pz-app">
+<div class="pz-bar" role="group" aria-label="难度">
+<button type="button" class="pz-diff is-on" data-diff="easy">简单</button>
+<button type="button" class="pz-diff" data-diff="medium">中等</button>
+<button type="button" class="pz-diff" data-diff="hard">困难</button>
+<button type="button" class="pz-btn" id="pz-new">换一个局面</button>
+</div>
+<div class="pz-clocks">
+<div class="pz-clock" id="pz-user-clock"><label>你 · 白方</label><b id="pz-user-time">01:30</b></div>
+<div class="pz-clock" id="pz-bot-clock"><label>机器人 · 黑方</label><b id="pz-bot-time">10:00</b></div>
+</div>
+<div class="pz-meta"><span id="pz-status">准备开始</span><span id="pz-stones">150 / 225 子</span><span id="pz-rule">黑方禁手：三三、四四、长连</span></div>
+<div class="pz-board-wrap"><div class="board" id="pz-board"></div></div>
+<div class="pz-actions">
+<button type="button" class="pz-btn pz-btn-main" id="pz-start">开始挑战</button>
+<button type="button" class="pz-btn" id="pz-pass" disabled>停一手（pass）</button>
+</div>
+<div class="pz-result" id="pz-result" hidden><h2 id="pz-result-title"></h2><p id="pz-result-text"></p></div>
+<p class="pz-help">棋钟只在轮到你时扣你的时间，机器人思考时扣机器人时间。停一手不增加棋子数，随后机器人落子。难度越高，初始棋子越多、你的时间越少，机器人也更强。</p>
+</section>
+</main>
+</div>
+<script src="../assets/layout.js?v=0.29.5"></script>
+<script src="../assets/board.js?v=0.29.5"></script>
+<script src="../assets/paizhong-app.js?v=0.29.6"></script>
+</body>
+</html>
