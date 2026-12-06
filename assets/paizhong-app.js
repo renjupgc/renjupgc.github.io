@@ -74,28 +74,135 @@
         return false;
     }
 
+    /* 禁手判定：按 shinoi2/renju.py 的精简口径（五连优先 → 长连 → 四四 → 双活三）。
+       活三必须补一子成活四，且补点本身不是禁手，假活三不计入三三。 */
+    var RF8 = [[1, 0], [0, 1], [1, 1], [1, -1], [-1, 0], [0, -1], [-1, -1], [-1, 1]];
+    var rfVisiting = {};
+    function rfIn2(i, j) { return i >= 0 && i < SIZE && j >= 0 && j < SIZE; }
+    function rfRun(board, i, j, d, color) {
+        var run = 1;
+        var s, x, y;
+        for (s = 1; s <= 5; s += 1) {
+            x = i + s * d[0]; y = j + s * d[1];
+            if (!rfIn2(x, y) || board[idxOf(x, y)] !== color) { break; }
+            run += 1;
+        }
+        for (s = 1; s <= 5; s += 1) {
+            x = i - s * d[0]; y = j - s * d[1];
+            if (!rfIn2(x, y) || board[idxOf(x, y)] !== color) { break; }
+            run += 1;
+        }
+        return run;
+    }
+    function rfFirstEmpty(board, i, j, d, color) {
+        var x = i, y = j, v;
+        while (board[idxOf(x, y)] === color) {
+            x += d[0]; y += d[1];
+            if (!rfIn2(x, y)) { return -1; }
+            v = board[idxOf(x, y)];
+            if (v !== 0 && v !== color) { return -1; }
+        }
+        return board[idxOf(x, y)] === 0 ? idxOf(x, y) : -1;
+    }
+    function rfLiveFour(board, i, j, k, color) {
+        var d = RF8[k];
+        var o = RF8[(k + 4) % 8];
+        var a = rfFirstEmpty(board, i, j, d, color);
+        var b = rfFirstEmpty(board, i, j, o, color);
+        var x, y;
+        if (rfRun(board, i, j, d, color) !== 4 || a < 0 || b < 0) { return false; }
+        x = a % SIZE + d[0]; y = Math.floor(a / SIZE) + d[1];
+        if (rfIn2(x, y) && board[idxOf(x, y)] === color) { return false; }
+        x = b % SIZE + o[0]; y = Math.floor(b / SIZE) + o[1];
+        if (rfIn2(x, y) && board[idxOf(x, y)] === color) { return false; }
+        return true;
+    }
+    function rfDeadFour(board, i, j, k, color) {
+        if (rfLiveFour(board, i, j, k, color)) { return false; }
+        var q = rfFirstEmpty(board, i, j, RF8[k], color);
+        if (q < 0) { return false; }
+        board[q] = color;
+        var ok = rfRun(board, i, j, RF8[k], color) === 5;
+        board[q] = 0;
+        return ok;
+    }
+    function rfFourCount(board, i, j, color) {
+        var n = 0;
+        for (var k = 0; k < 4; k += 1) {
+            if (rfLiveFour(board, i, j, k, color)) { n += 1; continue; }
+            if (rfDeadFour(board, i, j, k, color)) { n += 1; }
+            if (rfDeadFour(board, i, j, k + 4, color)) { n += 1; }
+        }
+        return n;
+    }
+    function rfHasFive(board, i, j, color) {
+        for (var k = 0; k < 4; k += 1) {
+            var r = rfRun(board, i, j, RF8[k], color);
+            if (color === 1 ? r === 5 : r >= 5) { return true; }
+        }
+        return false;
+    }
+    function rfHasLong(board, i, j, color) {
+        for (var k = 0; k < 4; k += 1) {
+            if (rfRun(board, i, j, RF8[k], color) > 5) { return true; }
+        }
+        return false;
+    }
+    /* 进入时该点必须已落 color；不负责恢复。 */
+    function rfForbiddenAt(board, i, j, color) {
+        var p = idxOf(i, j);
+        if (rfVisiting[p]) { return false; }
+        rfVisiting[p] = true;
+        try {
+            if (rfHasFive(board, i, j, color)) { return false; }
+            if (color === 1 && rfHasLong(board, i, j, color)) { return true; }
+            if (color === 1 && rfFourCount(board, i, j, color) >= 2) { return true; }
+            if (color === 1 && rfLiveThreeCount(board, i, j, color) >= 2) { return true; }
+            return false;
+        } finally {
+            delete rfVisiting[p];
+        }
+    }
+    function rfLiveThree(board, i, j, k, color) {
+        var q = rfFirstEmpty(board, i, j, RF8[k], color);
+        if (q < 0) { return false; }
+        board[q] = color;
+        var ok = false;
+        try {
+            ok = rfLiveFour(board, q % SIZE, Math.floor(q / SIZE), k, color)
+                && !rfHasFive(board, q % SIZE, Math.floor(q / SIZE), color)
+                && !rfForbiddenAt(board, q % SIZE, Math.floor(q / SIZE), color);
+        } finally {
+            board[q] = 0;
+        }
+        return ok;
+    }
+    function rfLiveThreeCount(board, i, j, color) {
+        var n = 0;
+        for (var k = 0; k < 4; k += 1) {
+            if (rfLiveThree(board, i, j, k, color)) { n += 1; continue; }
+            if (rfLiveThree(board, i, j, k + 4, color)) { n += 1; }
+        }
+        return n;
+    }
+
     function analyze(board, i, j, color) {
-        var old = board[idxOf(i, j)];
-        board[idxOf(i, j)] = color;
-        var five = false;
-        var overline = false;
-        var fours = 0;
-        var threes = 0;
-        DIRS.forEach(function (dir) {
-            var line = lineAt(board, i, j, dir);
-            var run = runLength(line, color);
-            if (run >= 5) { five = true; }
-            if (run >= 6) { overline = true; }
-            if (!five && winningPoints(line, color).length) { fours += 1; }
-            if (!five && fours === 0 && makesOpenThree(line, color)) { threes += 1; }
-        });
-        board[idxOf(i, j)] = old;
+        var p = idxOf(i, j);
+        var old = board[p];
+        if (old) { return { five: false, overline: false, fours: 0, threes: 0, legal: false }; }
+        board[p] = color;
+        var five = rfHasFive(board, i, j, color);
+        var overline = color === 1 && rfHasLong(board, i, j, color);
+        var legal = color !== 1 || !rfForbiddenAt(board, i, j, color);
+        var fours = rfFourCount(board, i, j, color);
+        var threes = rfLiveThreeCount(board, i, j, color);
+        board[p] = old;
         return {
             five: five,
             overline: overline,
             fours: fours,
             threes: threes,
-            legal: color !== 1 || (!overline && fours < 2 && threes < 2)
+            legal: legal
         };
     }
 
