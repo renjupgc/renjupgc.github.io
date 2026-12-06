@@ -341,6 +341,31 @@ main.lec-large .lec-sub { font-size: 1.3em; }
 .lec-op-legend span[data-tone="white"]::before { background: #f2f2f0; }
 .lec-op-legend span[data-tone="red"]::before { background: #d94040; }
 
+/* 开局推演的小按钮 */
+.lec-op-tools { margin-top: 8px; justify-content: center; }
+.lec-op-tools .lec-btn { font-size: 14px; padding: 8px 16px; }
+
+/* 退出讲课模式：固定在右下角，只在讲课页内存在 */
+.lec-exit {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9990;
+    appearance: none;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fffdf7;
+    background: linear-gradient(135deg, #b3402a, #d9603f);
+    box-shadow: 0 6px 18px rgba(179, 64, 42, .35);
+    cursor: pointer;
+}
+.lec-exit:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(179, 64, 42, .42); }
+.lec-exit:active { transform: translateY(0); }
+
 .lec-tool-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -522,6 +547,10 @@ main.lec-large .lec-sub { font-size: 1.3em; }
                     <div class="board lec-board" data-board data-coords data-numbers
                          id="lec-op-board" aria-label="开局图谱棋盘"></div>
                     <p class="lec-board-cap" id="lec-op-cap">点右边的局名，看它的前三手</p>
+                    <div class="lec-btn-row lec-op-tools">
+                        <button class="lec-btn" id="lec-op-undo" type="button">悔一手</button>
+                        <button class="lec-btn" id="lec-op-reset" type="button">重摆前三手</button>
+                    </div>
                 </div>
 
                 <div class="lec-side">
@@ -581,6 +610,8 @@ main.lec-large .lec-sub { font-size: 1.3em; }
                 </a>
             </div>
         </section>
+
+        <button class="lec-exit" id="lec-exit" type="button">⏏ 退出讲课模式</button>
 
     </main>
 
