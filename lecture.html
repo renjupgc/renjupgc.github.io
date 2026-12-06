@@ -354,9 +354,9 @@ main.lec-large .lec-sub { font-size: 1.3em; }
     appearance: none;
     border: 1px solid rgba(0, 0, 0, .15);
     border-radius: 999px;
-    padding: 12px 22px;
+    padding: 8px 14px;
     font-family: var(--sans);
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 700;
     color: #fffdf7;
     background: linear-gradient(135deg, #b3402a, #d9603f);
@@ -449,7 +449,7 @@ main.lec-large .lec-sub { font-size: 1.3em; }
         <section class="lec-panel is-on" data-panel="ws">
             <div class="lec-card">
                 <h2 class="lec-card-title">五手两打 · 黑棋要交两个答案</h2>
-                <p class="lec-say">一句话：为补偿白棋后走，黑棋第 5 手必须摆出<strong>两个不同的点</strong>，由白棋挑掉其中一个，黑棋再落子。摆的那两个点都不能是禁手。</p>
+                <p class="lec-say">黑棋第 5 手必须摆出<strong>两个不同的点</strong>，由白棋挑掉其中一个，黑棋再落子。摆的那两个点不能对称。</p>
                 <div class="lec-step-line">
                     <span class="lec-step">1 黑占天元</span>
                     <span class="lec-step">2 白紧邻</span>
@@ -492,11 +492,11 @@ main.lec-large .lec-sub { font-size: 1.3em; }
         <section class="lec-panel" data-panel="forbid" hidden>
             <div class="lec-card">
                 <h2 class="lec-card-title">禁手 · 黑棋的三条红线</h2>
-                <p class="lec-say">黑棋先走有优势，所以规则给黑棋上锁：<strong>三三、四四、长连</strong>都不许下——白棋没这些限制。黑棋一步同时成五，按成五算，不算禁手。</p>
+                <p class="lec-say"><strong>三三、四四、长连</strong>都是黑棋的禁手——白棋没这些限制。五连和禁手同时形成，优先判定五连，视为五连胜。</p>
                 <div class="lec-forbid-legend">
-                    <span><b>三三</b>一下做出两个活三</span>
-                    <span><b>四四</b>一下做出两个四</span>
-                    <span><b>长连</b>连成六子或以上</span>
+                    <span><b>三三</b>一子落下同时形成两个及以上活三，且该子是它们的共同构成子</span>
+                    <span><b>四四</b>一子落下同时形成两个及以上冲四或活四</span>
+                    <span><b>长连</b>一子落下形成一条线上六子及以上不间隔相连</span>
                 </div>
             </div>
 
@@ -574,7 +574,6 @@ main.lec-large .lec-sub { font-size: 1.3em; }
         <section class="lec-panel" data-panel="tools" hidden>
             <div class="lec-card">
                 <h2 class="lec-card-title">课堂工具 · 讲完就练</h2>
-                <p class="lec-say">这些是站内现成的小工具，点开就能用。讲一个知识点，紧接着让学生上手练一遍。</p>
             </div>
 
             <div class="lec-tool-grid">
