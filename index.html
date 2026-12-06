@@ -21,6 +21,17 @@
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
 <link rel="stylesheet" href="assets/style.css?v=0.29.17">
+<style data-zbx-page="home-lecture">
+/* 首页讲课模式入口 */
+.lec-entry{display:block;margin:18px 0 2px;padding:15px 18px;border:1px solid var(--gold);
+  border-radius:var(--radius);background:linear-gradient(135deg,var(--gold-tint),var(--surface));
+  text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.lec-entry:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.lec-entry-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--gold);
+  color:#fffdf7;font:600 12px var(--sans);letter-spacing:.08em}
+.lec-entry b{display:block;margin-top:8px;font:600 16px/1.6 var(--serif);color:var(--ink)}
+.lec-entry-sub{display:block;margin-top:3px;font:13px var(--sans);color:var(--ink-3)}
+</style>
 </head>
 
 <body data-nav="首页">
@@ -55,6 +66,12 @@
                     <div class="hs-panel" id="hs-panel" role="listbox" aria-label="搜索结果"></div>
                     <p class="hs-tip">输入姓名或地名，回车直达个人主页。</p>
                 </div>
+
+                <a class="lec-entry" href="lecture.html">
+                    <span class="lec-entry-tag">讲课模式</span>
+                    <b>要开课了？五手两打、禁手、开局，一页一个模块</b>
+                    <span class="lec-entry-sub">大棋盘、边讲边点，投影和触控屏都能用 →</span>
+                </a>
 
                 <div class="hero-links">
                     <a class="hero-link" href="zalun.html">
