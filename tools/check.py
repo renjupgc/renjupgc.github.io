@@ -227,7 +227,7 @@ def main():
             if is_external(value):
                 continue
             # renju/ 是第三方 Next.js 构建产物，文件名自带内容哈希，不走站内的 ?v=
-            if '/renju/' in path:
+            if '/renju/_next/' in path:
                 continue
             keys = V_RE.findall(value)
             if not keys:
