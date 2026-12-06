@@ -8,7 +8,8 @@
   2. 使用 assets/layout.js 的页面是否有 <main>、#site-header、data-nav，data-base 是否与目录深度一致；
   3. sitemap.xml 是否覆盖所有可公开页面，条目是否都有对应文件；
   4. 可公开页面是否有 canonical / og:title；
-  5. 正文图片是否缺 alt、width/height。
+  5. 正文图片是否缺 alt、width/height；
+  6. 站内 JS/CSS/MJS 是否带 ?v= 缓存键、是否与 VERSION 一致；动态 import / 动态 script 是否走缓存键。
 
 用法：
     python tools/check.py
@@ -34,6 +35,9 @@ LAYOUT_RE = re.compile(r'assets/layout\.js')
 ATTR_RE = re.compile(r'\b(?:href|src)\s*=\s*(["\'])(.*?)\1', re.I | re.S)
 LOC_RE = re.compile(r'<loc>(.*?)</loc>', re.I | re.S)
 IMG_RE = re.compile(r'<img\b[^>]*>', re.I | re.S)
+V_RE = re.compile(r'\?v=(\d+\.\d+\.\d+)')
+# 动态 import / 动态插 script 的引导脚本：必须显式给模块补缓存键
+BOOTSTRAPS = ('dapu.js', 'jinzhao.js', 'shida.js', 'vcf.js', 'account.js', 'qipu.js')
 
 
 def rel(path):
@@ -208,6 +212,45 @@ def main():
         warnings.append('图片缺 alt/width/height：%d 页，%d 处；最多 %s'
                         % (len(img_pages), sum(img_pages.values()),
                            '、'.join('%s(%d)' % x for x in top[:5])))
+
+    # 6. 资源缓存键：站内 js/css/mjs 必须带 ?v=，且与 VERSION 一致
+    version_file = os.path.join(ROOT, 'VERSION')
+    version = read(version_file).strip() if os.path.exists(version_file) else ''
+    no_key = {}
+    stale_key = {}
+    for p in files:
+        for m in ATTR_RE.finditer(texts[p]):
+            value = html.unescape(m.group(2).strip())
+            path = unquote(urlsplit(value).path)
+            if not re.search(r'\.(?:js|css|mjs)$', path, re.I):
+                continue
+            if is_external(value):
+                continue
+            # renju/ 是第三方 Next.js 构建产物，文件名自带内容哈希，不走站内的 ?v=
+            if '/renju/' in path:
+                continue
+            keys = V_RE.findall(value)
+            if not keys:
+                no_key.setdefault(rel(p), []).append(value[:80])
+            elif version and any(k != version for k in keys):
+                stale_key.setdefault(rel(p), []).append(value[:80])
+    if no_key:
+        total = sum(len(v) for v in no_key.values())
+        errors.append('站内资源缺 ?v= 缓存键：%d 处（如 %s: %s）'
+                      % (total, next(iter(no_key)), no_key[next(iter(no_key))][0]))
+    if stale_key:
+        total = sum(len(v) for v in stale_key.values())
+        errors.append('缓存键与 VERSION(%s) 不一致：%d 处（如 %s: %s）'
+                      % (version, total, next(iter(stale_key)), stale_key[next(iter(stale_key))][0]))
+
+    # 动态 import / 动态插 script 的引导脚本也要带缓存键
+    for name in BOOTSTRAPS:
+        f = os.path.join(ROOT, 'assets', name)
+        if not os.path.exists(f):
+            continue
+        s = read(f)
+        if '?v=' not in s and 'window.ZBX_ASSET' not in s and 'window.ZBX_MODULE' not in s:
+            errors.append('assets/%s 动态加载资源未带缓存键' % name)
 
     # 输出
     print('扫描 %d 个 HTML 页面' % len(files))
