@@ -76,7 +76,6 @@
 
     var NAV = [
         { text: '首页', href: 'index.html' },
-        { text: '讲课模式', href: 'lecture.html' },
         { text: '杂论', href: 'zalun.html' },
         { text: '杂史', href: 'zashi.html' },
         { text: '杂想', href: 'zaxiang.html' },
@@ -1281,5 +1280,163 @@
         idle(trackLater);
     } else {
         window.addEventListener('load', function () { idle(trackLater); });
+    }
+})();
+
+/* ============================================================
+ * 讲课模式庆祝（lecture party）
+ * 进入讲课模式后，杂技里的开局综合判断 / 棋形与禁手找茬 / VCF /
+ * 拍钟挑战答对时，叠加全屏彩带 + 大字横幅 + 号角音效，比平时浮夸。
+ * 模式标记存 sessionStorage：讲课页打开即生效，去其它页面自动解除。
+ * ============================================================ */
+(function () {
+    'use strict';
+    if (window.ZBX_LECTURE_PARTY) { return; }
+    window.ZBX_LECTURE_PARTY = true;
+
+    var KEY = 'zbx_lecture_mode';
+    var TOOLS = { 'shida.html': 1, 'jinzhao.html': 1, 'vcf.html': 1, 'paizhong.html': 1 };
+    var lastSig = '';
+
+    function page() {
+        var parts = location.pathname.split('/');
+        return parts[parts.length - 1] || 'index.html';
+    }
+    function flagOn() {
+        try { return window.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    }
+    function setFlag(on) {
+        try {
+            if (on) { window.sessionStorage.setItem(KEY, '1'); }
+            else { window.sessionStorage.removeItem(KEY); }
+        } catch (e) { /* 隐私模式 */ }
+    }
+    window.ZBX_LECTURE_FLAG_OFF = function () { setFlag(false); };
+    function visible(el) {
+        return !!(el && !el.hidden && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+    }
+
+    /* 各页面的成功信号：返回非空签名表示"此刻正处在答对状态" */
+    function successSig() {
+        var f = page();
+        var el, t;
+        if (f === 'paizhong.html') {
+            el = document.getElementById('pz-result');
+            t = el && document.getElementById('pz-result-title');
+            if (el && !el.hidden && t && /^挑战成功/.test(t.textContent || '')) {
+                return 'pz:' + (t.textContent || '');
+            }
+        } else if (f === 'jinzhao.html') {
+            el = document.querySelector('#jz-flash.is-on .jz-flash-chip');
+            if (el && visible(el) && !/is-bad/.test(el.className)) {
+                return 'jz:' + (el.textContent || '');
+            }
+        } else if (f === 'vcf.html') {
+            el = document.querySelector('#vcf-flash.is-on .vcf-flash-chip b');
+            if (el && visible(el) && /赢了/.test(el.textContent || '')) {
+                return 'vcf:' + (el.textContent || '');
+            }
+        } else if (f === 'shida.html') {
+            var list = document.querySelectorAll('.sd-verdict.ok');
+            el = list.length ? list[list.length - 1] : null;
+            if (el && visible(el)) { return 'sd:' + list.length + ':' + (el.textContent || ''); }
+        }
+        return '';
+    }
+
+    /* 号角音效：Web Audio 现场合成，不加载任何音频文件 */
+    var AC = null;
+    function fanfare() {
+        try {
+            var Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) { return; }
+            AC = AC || new Ctor();
+            if (AC.state === 'suspended') { AC.resume(); }
+            var t0 = AC.currentTime + 0.02;
+            var notes = [[523.25, 0], [659.25, 0.12], [783.99, 0.24], [1046.5, 0.38], [783.99, 0.58], [1046.5, 0.7], [1318.5, 0.86]];
+            notes.forEach(function (n) {
+                var o = AC.createOscillator();
+                var g = AC.createGain();
+                o.type = 'triangle';
+                o.frequency.value = n[0];
+                g.gain.setValueAtTime(0.0001, t0 + n[1]);
+                g.gain.linearRampToValueAtTime(0.32, t0 + n[1] + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.001, t0 + n[1] + 0.5);
+                o.connect(g);
+                g.connect(AC.destination);
+                o.start(t0 + n[1]);
+                o.stop(t0 + n[1] + 0.55);
+            });
+        } catch (e) { /* 无声环境不影响动画 */ }
+    }
+
+    function ensureStyle() {
+        if (document.getElementById('zbx-party-style')) { return; }
+        var st = document.createElement('style');
+        st.id = 'zbx-party-style';
+        st.textContent =
+            '#zbx-party-layer{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}' +
+            '.zbx-party-bit{position:absolute;top:-26px;display:block;animation:zbxPartyFall linear both}' +
+            '@keyframes zbxPartyFall{to{transform:translateY(112vh) rotate(720deg)}}' +
+            '.zbx-party-banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);' +
+            'font-size:min(9vw,84px);font-weight:900;letter-spacing:.04em;color:#fffdf7;' +
+            'text-shadow:0 3px 0 #8a5a00,0 8px 26px rgba(0,0,0,.4),0 0 34px rgba(255,204,64,.75);' +
+            'background:linear-gradient(135deg,#a3690b,#d9a514,#f3d27a);padding:.18em .6em;border-radius:.35em;' +
+            'animation:zbxPartyPop .5s cubic-bezier(.2,1.7,.4,1) both}' +
+            '@keyframes zbxPartyPop{from{transform:translate(-50%,-50%) scale(.15) rotate(-10deg);opacity:0}' +
+            'to{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1}}';
+        document.head.appendChild(st);
+    }
+
+    function celebrate() {
+        ensureStyle();
+        fanfare();
+        var layer = document.createElement('div');
+        layer.id = 'zbx-party-layer';
+        var banner = document.createElement('div');
+        banner.className = 'zbx-party-banner';
+        banner.textContent = '🎉 太棒了 🎉';
+        layer.appendChild(banner);
+        var reduce = false;
+        try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* 忽略 */ }
+        if (!reduce) {
+            var colors = ['#e74c3c', '#f39c12', '#f1c40f', '#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#fd79a8'];
+            for (var i = 0; i < 180; i += 1) {
+                var bit = document.createElement('i');
+                bit.className = 'zbx-party-bit';
+                var size = 6 + Math.random() * 9;
+                bit.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(1) + 'px;height:' +
+                    (size * (Math.random() < 0.5 ? 1 : 1.8)).toFixed(1) + 'px;background:' + colors[i % colors.length] +
+                    ';animation-duration:' + (1.5 + Math.random() * 1.8).toFixed(2) + 's;animation-delay:' +
+                    (Math.random() * 0.7).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 360) + 'deg)';
+                if (Math.random() < 0.4) { bit.style.borderRadius = '50%'; }
+                layer.appendChild(bit);
+            }
+        }
+        document.body.appendChild(layer);
+        window.setTimeout(function () {
+            if (layer.parentNode) { layer.parentNode.removeChild(layer); }
+        }, 4200);
+    }
+
+    function tick() {
+        var onLecture = !!document.getElementById('lec-ws-board');
+        var f = page();
+        if (onLecture) { setFlag(true); }
+        else if (!TOOLS[f]) { setFlag(false); }
+        if (!flagOn() || !TOOLS[f]) { lastSig = ''; return; }
+        var sig = successSig();
+        if (sig && sig !== lastSig) {
+            lastSig = sig;
+            celebrate();
+        } else if (!sig) {
+            lastSig = '';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { window.setInterval(tick, 350); });
+    } else {
+        window.setInterval(tick, 350);
     }
 })();
