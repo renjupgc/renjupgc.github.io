@@ -33,9 +33,11 @@
         return n;
     }
 
-    /* 站内资源都相对页面（zayu/ 下），data-base 由 layout.js 跟着换页更新 */
+    /* 站内资源都相对页面（zayu/ 下），data-base 由 layout.js 跟着换页更新；
+       棋谱 JSON 是静态文件，也要带缓存键，否则改了内容 CDN 还给旧的 */
     function asset(p) {
-        return (document.body.getAttribute('data-base') || '') + p;
+        var url = (document.body.getAttribute('data-base') || '') + p;
+        return window.ZBX_ASSET ? window.ZBX_ASSET(url) : url;
     }
 
     function pct(v) {
