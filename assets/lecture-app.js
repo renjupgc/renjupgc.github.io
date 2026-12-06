@@ -227,6 +227,7 @@
     /* ---------- ③ 开局图谱 ---------- */
     var opBoard = null;
     var opFamily = 'all';
+    var opCode = null;      /* 当前展示的开局，重摆时要用 */
 
     /* 强弱分色（课堂口径）：
        绿=平衡（疏星、瑞星）；青绿=黑稍优（丘月、斜月）；黄=白稍优（长星、流星）；
@@ -242,6 +243,9 @@
 
     function opTone(o) { return OP_TONE[o.name] || ['red', '黑胜']; }
 
+    /* 课堂重点局：列表与信息行加 ⭐ 标识 */
+    var OP_STARS = { '疏星': 1, '瑞星': 1, '丘月': 1, '斜月': 1 };
+
     function opBook() {
         var api = root.ZBX_OPENINGS;
         if (!api || !api.book) { return []; }
@@ -255,9 +259,10 @@
         var box = $('#lec-op-list');
         box.innerHTML = list.map(function (o) {
             var tone = opTone(o);
+            var star = OP_STARS[o.name] ? ' ⭐' : '';
             return '<button type="button" class="lec-op-item" data-tone="' + tone[0] +
                 '" data-code="' + o.code + '"><i class="lec-op-dot" data-tone="' + tone[0] +
-                '"></i>' + o.code + ' ' + o.name + '</button>';
+                '"></i>' + o.code + ' ' + o.name + star + '</button>';
         }).join('');
         if (list.length) { opShow(list[0].code); }
     }
@@ -274,13 +279,18 @@
     function opShow(code) {
         var o = opBook().filter(function (x) { return x.code === code; })[0];
         if (!o) { return; }
-        if (!opBoard) { opBoard = root.GomokuBoard.mount($('#lec-op-board')); }
+        opCode = code;
+        if (!opBoard) {
+            /* 可点棋盘：点空点黑白交替接着摆，双击某子退回到那一手 */
+            opBoard = root.GomokuBoard.mount($('#lec-op-board'), { editable: true, analysis: false });
+        }
         opBoard.setMoves((o.stones || []).slice(0, 3));
         opBoard.setMarks([]);
         opBoard.setNotes([]);
-        $('#lec-op-cap').textContent = '前三手 · 黑 1 天元，白 2，黑 3 定形';
+        $('#lec-op-cap').textContent = '前三手已摆好 · 直接点棋盘接着推演（黑白交替），双击某子退到那一手';
         var tone = opTone(o);
-        $('#lec-op-info').textContent = o.code + ' · ' + o.name + ' · ' + o.en +
+        var star = OP_STARS[o.name] ? ' ⭐' : '';
+        $('#lec-op-info').textContent = o.code + ' · ' + o.name + star + ' · ' + o.en +
             '（' + o.familyName + ' · ' + tone[1] + '）';
         $('#lec-op-note').textContent = OP_NOTES[o.code] ||
             (o.familyName + '开局「' + o.name + '」：黑 3 的落点决定局名，记住它落在天元的哪一侧、隔几格。');
@@ -331,6 +341,20 @@
             var fbBtn = e.target.closest ? e.target.closest('#lec-fb-picker .lec-btn') : null;
             if (fbBtn) {
                 fbLoad($$('#lec-fb-picker .lec-btn').indexOf(fbBtn));
+                return;
+            }
+            if (e.target.closest && e.target.closest('#lec-op-undo')) {
+                if (opBoard) { opBoard.undo(); }
+                return;
+            }
+            if (e.target.closest && e.target.closest('#lec-op-reset')) {
+                if (opCode) { opShow(opCode); }
+                return;
+            }
+            if (e.target.closest && e.target.closest('#lec-exit')) {
+                if (root.ZBX_LECTURE_FLAG_OFF) { root.ZBX_LECTURE_FLAG_OFF(); }
+                else { try { sessionStorage.removeItem('zbx_lecture_mode'); } catch (err) { /* 隐私模式 */ } }
+                location.href = 'index.html';
                 return;
             }
         });
