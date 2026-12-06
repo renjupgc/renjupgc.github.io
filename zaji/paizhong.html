@@ -66,19 +66,20 @@
 <div class="pz-clock" id="pz-user-clock"><label>你 · 白方</label><b id="pz-user-time">01:30</b></div>
 <div class="pz-clock" id="pz-bot-clock"><label>机器人 · 黑方</label><b id="pz-bot-time">10:00</b></div>
 </div>
-<div class="pz-meta"><span id="pz-status">准备开始</span><span id="pz-stones">151 / 225 子</span><span id="pz-rule">黑方禁手：三三、四四、长连</span></div>
+<div class="pz-meta"><span id="pz-status">准备开始</span><span id="pz-stones">151 / 225 子</span><span id="pz-source">局面取自 RenjuNet 实战</span><span id="pz-rule">黑方禁手：三三、四四、长连</span></div>
 <div class="pz-board-wrap"><div class="board" id="pz-board"></div></div>
 <div class="pz-actions">
 <button type="button" class="pz-btn pz-btn-main" id="pz-start">开始挑战</button>
 <button type="button" class="pz-btn" id="pz-pass" disabled>停一手（pass）</button>
 </div>
 <div class="pz-result" id="pz-result" hidden><h2 id="pz-result-title"></h2><p id="pz-result-text"></p></div>
-<p class="pz-help">棋钟只在轮到你时扣你的时间，机器人思考时扣机器人时间。停一手不增加棋子数，随后机器人落子。难度越高，初始棋子越多、你的时间越少，机器人也更强。</p>
+<p class="pz-help">局面取自 RenjuNet 150 手以上的真实对局，随机变换棋盘方向后从第 151 手前后接手，因此盘形和攻防节奏都与人类实战一致。棋钟只在轮到你时扣你的时间，机器人思考时扣机器人时间。停一手不增加棋子数，随后机器人落子。难度越高，初始棋子越多、你的时间越少，机器人也更强。</p>
 </section>
 </main>
 </div>
 <script src="../assets/layout.js?v=0.29.5"></script>
 <script src="../assets/board.js?v=0.29.5"></script>
-<script src="../assets/paizhong-app.js?v=0.29.8"></script>
+<script src="../assets/paizhong-games.js?v=0.29.9"></script>
+<script src="../assets/paizhong-app.js?v=0.29.9"></script>
 </body>
 </html>
