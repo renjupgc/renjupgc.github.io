@@ -8,7 +8,9 @@
     'use strict';
 
     var self = document.currentScript;
-    var appUrl = new URL('shida-app.mjs', self && self.src ? self.src : location.href).href;
+    var vm = self && self.src ? self.src.match(/[?&]v=([^&#]+)/) : null;
+    var appUrl = new URL('shida-app.mjs' + (vm ? '?v=' + vm[1] : ''),
+        self && self.src ? self.src : location.href).href;
     var app = null;
 
     function check() {
