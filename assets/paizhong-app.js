@@ -247,59 +247,184 @@
         return !!v && line.every(function (p) { return board[p] === v; });
     }
 
-    /* 随机 balanced 布子后交换异色点，消掉所有横竖斜五连；高密度后盘也能快速生成。 */
-    function generatePosition(target) {
-        var blackCount = Math.ceil(target / 2);
-        var whiteCount = Math.floor(target / 2);
-        for (var restart = 0; restart < 20; restart += 1) {
-            var board = emptyBoard();
-            var cells = [];
-            for (var p = 0; p < CELLS; p += 1) { cells.push(p); }
-            cells = shuffle(cells);
-            for (var n = 0; n < blackCount; n += 1) { board[cells[n]] = 1; }
-            for (var w = 0; w < whiteCount; w += 1) { board[cells[blackCount + w]] = 2; }
-            var blacks = [];
-            var whites = [];
-            board.forEach(function (v, p) { if (v === 1) { blacks.push(p); } else if (v === 2) { whites.push(p); } });
-            var bad = FIVES.filter(function (line) { return badLine(board, line); }).length;
-            for (var step = 0; step < 200000; step += 1) {
-                if (!bad) {
-                    var blackMoves = [];
-                    var whiteMoves = [];
-                    board.forEach(function (v, p) {
-                        if (!v) { return; }
-                        var move = { i: p % SIZE, j: Math.floor(p / SIZE), color: v };
-                        (v === 1 ? blackMoves : whiteMoves).push(move);
-                    });
-                    blackMoves = shuffle(blackMoves);
-                    whiteMoves = shuffle(whiteMoves);
-                    var moves = [];
-                    for (var k = 0; k < whiteCount; k += 1) { moves.push(blackMoves[k], whiteMoves[k]); }
-                    if (blackMoves.length > whiteCount) { moves.push(blackMoves[whiteCount]); }
-                    return { board: board, moves: moves };
-                }
-                var bi = Math.floor(Math.random() * blacks.length);
-                var wi = Math.floor(Math.random() * whites.length);
-                var bp = blacks[bi];
-                var wp = whites[wi];
-                var affected = LINE_AT[bp].concat(LINE_AT[wp]).filter(function (v, i, a) {
-                    return a.indexOf(v) === i;
-                });
-                var before = affected.filter(function (li) { return badLine(board, FIVES[li]); }).length;
-                board[bp] = 2;
-                board[wp] = 1;
-                var after = affected.filter(function (li) { return badLine(board, FIVES[li]); }).length;
-                var delta = after - before;
-                var temp = Math.max(0.05, 2 * (1 - step / 200000));
-                if (delta <= 0 || Math.random() < Math.exp(-delta / temp)) {
-                    bad += delta;
-                    blacks[bi] = wp;
-                    whites[wi] = bp;
-                } else {
-                    board[bp] = 1;
-                    board[wp] = 2;
-                }
+    /* 局面生成：模拟一盘从空盘交替落子的中后盘，棋形集中在中路、向边缘递减。
+       硬约束：双方均无连五；黑方无长连；任意一手后「能连五的点 ∪ 能成活四的点」总数 ≤ 1。
+       活四按站内口径：白 022220；黑 x011110y 且 x、y 不为 1（含边界）。 */
+    function genLineRun(board, i, j, c, dx, dy) {
+        var run = 1;
+        var k, x, y;
+        for (k = 1; k <= 5; k += 1) {
+            x = i - dx * k; y = j - dy * k;
+            if (!inBoard(x, y) || board[idxOf(x, y)] !== c) { break; }
+            run += 1;
+        }
+        for (k = 1; k <= 5; k += 1) {
+            x = i + dx * k; y = j + dy * k;
+            if (!inBoard(x, y) || board[idxOf(x, y)] !== c) { break; }
+            run += 1;
+        }
+        return run;
+    }
+    function genFiveAt(board, i, j, c) {
+        var r;
+        for (var k = 0; k < 4; k += 1) {
+            r = genLineRun(board, i, j, c, DIRS[k][0], DIRS[k][1]);
+            if (c === 1 ? r === 5 : r >= 5) { return true; }
+        }
+        return false;
+    }
+    function genOpenFourAt(board, i, j, c, dx, dy) {
+        var len = c === 1 ? 8 : 6;
+        var s, t, x, y, cells, ok, pos;
+        for (s = -(len - 1); s <= 0; s += 1) {
+            cells = []; ok = true;
+            for (t = 0; t < len; t += 1) {
+                x = i + dx * (s + t); y = j + dy * (s + t);
+                if (!inBoard(x, y)) { ok = false; break; }
+                cells.push(board[idxOf(x, y)]);
             }
+            if (!ok) { continue; }
+            pos = -s;
+            if (c === 2) {
+                if (pos >= 1 && pos <= 4 && cells[0] === 0 && cells[1] === 2 && cells[2] === 2
+                    && cells[3] === 2 && cells[4] === 2 && cells[5] === 0) { return true; }
+            } else if (pos >= 2 && pos <= 5 && cells[0] !== 1 && cells[1] === 0 && cells[2] === 1
+                && cells[3] === 1 && cells[4] === 1 && cells[5] === 1 && cells[6] === 0
+                && cells[7] !== 1) { return true; }
+        }
+        return false;
+    }
+    function genFourAt(board, i, j, c) {
+        for (var k = 0; k < 4; k += 1) {
+            if (genOpenFourAt(board, i, j, c, DIRS[k][0], DIRS[k][1])) { return true; }
+        }
+        return false;
+    }
+    function genIsThreat(board, p) {
+        var i = p % SIZE;
+        var j = Math.floor(p / SIZE);
+        var c, hit;
+        for (var n = 0; n < 2; n += 1) {
+            c = n === 0 ? 1 : 2;
+            board[p] = c;
+            hit = genFiveAt(board, i, j, c) || genFourAt(board, i, j, c);
+            board[p] = 0;
+            if (hit) { return true; }
+        }
+        return false;
+    }
+    function genThreatPoints(board) {
+        var out = [];
+        for (var p = 0; p < CELLS; p += 1) {
+            if (!board[p] && genIsThreat(board, p)) { out.push(p); }
+        }
+        return out;
+    }
+    function genAffectedBy(board, p) {
+        var i = p % SIZE;
+        var j = Math.floor(p / SIZE);
+        var seen = {};
+        var out = [];
+        var k, x, y, q;
+        for (var d = 0; d < 4; d += 1) {
+            for (k = -7; k <= 7; k += 1) {
+                x = i + DIRS[d][0] * k; y = j + DIRS[d][1] * k;
+                if (!inBoard(x, y)) { continue; }
+                q = idxOf(x, y);
+                if (q === p || seen[q] || board[q]) { continue; }
+                seen[q] = true; out.push(q);
+            }
+        }
+        return out;
+    }
+    function genResultingThreats(board, p, c, current) {
+        var affected = genAffectedBy(board, p);
+        var affSet = {};
+        var n;
+        for (n = 0; n < affected.length; n += 1) { affSet[affected[n]] = true; }
+        board[p] = c;
+        var out = [];
+        for (n = 0; n < current.length; n += 1) {
+            if (current[n] !== p && !affSet[current[n]]) { out.push(current[n]); }
+        }
+        for (n = 0; n < affected.length; n += 1) {
+            if (genIsThreat(board, affected[n])) { out.push(affected[n]); }
+        }
+        board[p] = 0;
+        return out;
+    }
+    function genShapeScore(board, i, j, c) {
+        var score = 0;
+        var old = board[idxOf(i, j)];
+        board[idxOf(i, j)] = c;
+        var five = genFiveAt(board, i, j, c);
+        var r;
+        for (var k = 0; k < 4; k += 1) {
+            r = genLineRun(board, i, j, c, DIRS[k][0], DIRS[k][1]);
+            if (five) { score -= 500000; }
+            else if (r === 4) { score += 5000; }
+            else if (r === 3) { score += 900; }
+            else if (r === 2) { score += 90; }
+        }
+        board[idxOf(i, j)] = old;
+        return score;
+    }
+
+    function generatePosition(target) {
+        for (var restart = 0; restart < 30; restart += 1) {
+            var board = emptyBoard();
+            var moves = [];
+            var c = 1;
+            var threatSet = [];
+            var failed = false;
+            for (var n = 0; n < target; n += 1) {
+                var opp = c === 1 ? 2 : 1;
+                var pool = threatSet.length ? threatSet.slice() : [];
+                var p, i, j, di, dj, x, y, near, center;
+                if (!pool.length) {
+                    for (p = 0; p < CELLS; p += 1) { if (!board[p]) { pool.push(p); } }
+                }
+                var scored = [];
+                for (var q = 0; q < pool.length; q += 1) {
+                    p = pool[q]; i = p % SIZE; j = Math.floor(p / SIZE);
+                    board[p] = c;
+                    var bad = genFiveAt(board, i, j, c)
+                        || (c === 1 && genFourAt(board, i, j, c))
+                        || (c === 1 && DIRS.some(function (d) {
+                            return genLineRun(board, i, j, 1, d[0], d[1]) > 5;
+                        }));
+                    board[p] = 0;
+                    if (bad) { continue; }
+                    near = 0;
+                    for (dj = -1; dj <= 1; dj += 1) {
+                        for (di = -1; di <= 1; di += 1) {
+                            if (!di && !dj) { continue; }
+                            x = i + di; y = j + dj;
+                            if (inBoard(x, y) && board[idxOf(x, y)]) { near += 1; }
+                        }
+                    }
+                    center = 14 - Math.abs(7 - i) - Math.abs(7 - j);
+                    var sc = genShapeScore(board, i, j, c) * 1.05
+                        + genShapeScore(board, i, j, opp) * 0.95
+                        + near * 30 + center * 4 + Math.random() * 400;
+                    scored.push({ p: p, sc: sc });
+                }
+                if (!scored.length) { failed = true; break; }
+                scored.sort(function (a, b) { return b.sc - a.sc; });
+                var pick = null;
+                var limit = Math.min(12, scored.length);
+                for (var m = 0; m < limit; m += 1) {
+                    var next = genResultingThreats(board, scored[m].p, c, threatSet);
+                    if (next.length <= 1) { pick = { p: scored[m].p, next: next }; break; }
+                }
+                if (!pick) { failed = true; break; }
+                board[pick.p] = c;
+                threatSet = pick.next;
+                moves.push({ i: pick.p % SIZE, j: Math.floor(pick.p / SIZE), color: c });
+                c = opp;
+            }
+            if (failed || threatSet.length > 1) { continue; }
+            return { board: board, moves: moves };
         }
         throw new Error('无法生成合法后盘局面');
     }
@@ -351,7 +476,12 @@
     }
 
     function moveResult(board, move) {
+        /* 调用方已落子；先临时清空该点再分析，否则 analyze 会因点被占据而误判禁手。 */
+        var p = idxOf(move.i, move.j);
+        var old = board[p];
+        board[p] = 0;
         var a = analyze(board, move.i, move.j, move.color);
+        board[p] = old;
         if (a.legal === false) { return { winner: move.color === 1 ? 2 : 1, reason: 'forbidden' }; }
         if (a.five) { return { winner: move.color, reason: 'five' }; }
         if (board.every(function (v) { return v !== 0; })) { return { winner: 0, reason: 'full' }; }
