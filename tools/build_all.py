@@ -53,7 +53,6 @@ def main():
         ('开局语料', ['tools/build_openings.py']),
         ('预测数据', ['tools/build_predict.py']),
     ]
-    steps.append(('术语对照表', ['tools/build_terms.py']))
     if a.with_english:
         steps.append(('连珠英语词库', ['tools/build_english_words.py']))
     if a.with_zalun:
