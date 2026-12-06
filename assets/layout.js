@@ -471,6 +471,76 @@
         MENU;
     document.body.appendChild(box);
 
+    /* 自由拖动：按住盒子拖到任意位置，位置记在 localStorage，换页保留。
+       位移超过 5px 才算拖动，避免吞掉播放/静音按钮的点击。 */
+    (function makeDraggable() {
+        var K_POS = 'zbx_music_pos';
+        var dragging = false, moved = false;
+        var sx = 0, sy = 0, ox = 0, oy = 0;
+
+        function clamp(x, y) {
+            var r = box.getBoundingClientRect();
+            var maxX = Math.max(0, window.innerWidth - r.width);
+            var maxY = Math.max(0, window.innerHeight - r.height);
+            return [Math.min(maxX, Math.max(0, x)), Math.min(maxY, Math.max(0, y))];
+        }
+        function place(x, y) {
+            var p = clamp(x, y);
+            box.style.left = p[0] + 'px';
+            box.style.top = p[1] + 'px';
+            box.style.right = 'auto';
+            box.style.bottom = 'auto';
+        }
+        function restore() {
+            try {
+                var pos = JSON.parse(window.localStorage.getItem(K_POS) || 'null');
+                if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
+                    place(pos.x, pos.y);
+                }
+            } catch (e) { /* 隐私模式忽略 */ }
+        }
+        box.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0 && e.pointerType === 'mouse') { return; }
+            var r = box.getBoundingClientRect();
+            dragging = true;
+            moved = false;
+            sx = e.clientX; sy = e.clientY;
+            ox = r.left; oy = r.top;
+            try { box.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+        });
+        box.addEventListener('pointermove', function (e) {
+            if (!dragging) { return; }
+            var dx = e.clientX - sx, dy = e.clientY - sy;
+            if (!moved && Math.abs(dx) + Math.abs(dy) < 5) { return; }
+            moved = true;
+            place(ox + dx, oy + dy);
+        });
+        function finish(e) {
+            if (!dragging) { return; }
+            dragging = false;
+            if (!moved) { return; }
+            try {
+                var r = box.getBoundingClientRect();
+                window.localStorage.setItem(K_POS, JSON.stringify({ x: r.left, y: r.top }));
+            } catch (err) { /* 忽略 */ }
+            /* 拖动结束时吞掉随后一次 click，防止误触播放/静音 */
+            var swallow = function (ev) {
+                ev.stopPropagation();
+                ev.preventDefault();
+                box.removeEventListener('click', swallow, true);
+            };
+            box.addEventListener('click', swallow, true);
+            window.setTimeout(function () { box.removeEventListener('click', swallow, true); }, 350);
+        }
+        box.addEventListener('pointerup', finish);
+        box.addEventListener('pointercancel', finish);
+        window.addEventListener('resize', function () {
+            if (box.style.left) { place(parseFloat(box.style.left), parseFloat(box.style.top)); }
+        });
+        if (document.readyState === 'complete') { restore(); }
+        else { window.addEventListener('load', restore); }
+    })();
+
     var audio = document.createElement('audio');
     audio.className = 'mb-audio';
     /* 只预取元数据：带声音的自动播放大多会被拦下，preload="auto" 却照样
@@ -1407,8 +1477,8 @@
                 var size = 6 + Math.random() * 9;
                 bit.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size.toFixed(1) + 'px;height:' +
                     (size * (Math.random() < 0.5 ? 1 : 1.8)).toFixed(1) + 'px;background:' + colors[i % colors.length] +
-                    ';animation-duration:' + (1.5 + Math.random() * 1.8).toFixed(2) + 's;animation-delay:' +
-                    (Math.random() * 0.7).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 360) + 'deg)';
+                    ';animation-duration:' + (0.9 + Math.random() * 0.8).toFixed(2) + 's;animation-delay:' +
+                    (Math.random() * 0.35).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 360) + 'deg)';
                 if (Math.random() < 0.4) { bit.style.borderRadius = '50%'; }
                 layer.appendChild(bit);
             }
@@ -1416,7 +1486,7 @@
         document.body.appendChild(layer);
         window.setTimeout(function () {
             if (layer.parentNode) { layer.parentNode.removeChild(layer); }
-        }, 4200);
+        }, 2000);
     }
 
     function tick() {
