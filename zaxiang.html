@@ -100,7 +100,7 @@
         if (note) { note.textContent = '正在载入杂想…'; }
         var link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = 'assets/zaxiang.css';
+        link.href = 'assets/zaxiang.css?v=0.29.15';
         document.head.appendChild(link);
         fetch('assets/zx-content.html', { credentials: 'same-origin' })
             .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
