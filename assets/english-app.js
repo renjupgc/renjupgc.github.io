@@ -47,6 +47,8 @@
         quiz: null,
         listFilter: 'all',
         listQuery: '',
+        termQuery: '',
+        termTag: 'all',
         listShown: LIST_STEP,
         listOpen: '',
         read: blankRead(),
@@ -361,8 +363,8 @@
     function buildQueue(kind) {
         var due = dueKeys();
         if (kind === 'review') { return due; }
-        var left = Math.max(0, state.data.goal - day().n);
-        return due.concat(newKeys(left));
+        /* 每日目标只是首组建议量；完成后继续进入「今日学习」仍可反复拿新词，不设总上限。 */
+        return due.concat(newKeys(Math.max(1, state.data.goal || 20)));
     }
 
     function mistakesList() {
@@ -608,6 +610,7 @@
             ['mistakes', '错词本', mist ? mist + ' 个待攻克' : '还没有错词'],
             ['reading', '阅读', '仔细阅读 + 长篇匹配'],
             ['stats', '统计', '曲线、分布与战绩'],
+            ['terms', '术语表', '212 条中英对照'],
             ['list', '词表', '检索与浏览']
         ];
         side.innerHTML = ''
@@ -720,6 +723,7 @@
         if (state.mode === 'quiz') { renderQuiz(main); return; }
         if (state.mode === 'reading') { renderReading(main); return; }
         if (state.mode === 'stats') { renderStats(main); return; }
+        if (state.mode === 'terms') { renderTerms(main); return; }
         renderCards(main);
     }
 
@@ -1490,6 +1494,57 @@
         if (body) { body.innerHTML = renderListBody(); }
     }
 
+    /* ---------- 术语对照表（由杂技独立页面并入） ---------- */
+
+    function matchedTerms() {
+        var q = state.termQuery.trim().toLowerCase();
+        return bookWords('renju').filter(function (w) {
+            if (state.termTag !== 'all' && w.tag !== state.termTag) { return false; }
+            if (!q) { return true; }
+            return (w.w + ' ' + w.tr + ' ' + (w.ph || '') + ' ' + (w.ex || '')).toLowerCase().indexOf(q) >= 0;
+        });
+    }
+
+    function termsBodyHtml() {
+        var list = matchedTerms();
+        var rows = list.map(function (w) {
+            return '<tr><td class="en-term-en"><b>' + esc(w.w) + '</b>'
+                + (w.ph ? '<i>/' + esc(w.ph) + '/</i>' : '') + '</td>'
+                + '<td>' + esc(w.tr) + '</td><td>' + esc(w.ex || '—') + '</td></tr>';
+        }).join('');
+        return '<p class="en-list-count">' + list.length + ' / ' + bookWords('renju').length + ' 条</p>'
+            + (rows ? '<div class="table-scroll"><table class="crosstab en-terms"><thead><tr>'
+                + '<th>英文</th><th>中文</th><th>例句</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+                : '<p class="en-empty">没有匹配的术语。</p>');
+    }
+
+    function renderTerms(main) {
+        var tags = [];
+        bookWords('renju').forEach(function (w) {
+            if (tags.indexOf(w.tag) < 0) { tags.push(w.tag); }
+        });
+        main.innerHTML = ''
+            + '<div class="en-list-head">'
+            + '  <input id="en-term-q" class="en-search" type="search" placeholder="搜英文、中文或例句" value="' + esc(state.termQuery) + '" autocomplete="off">'
+            + '  <div class="en-chips">'
+            + [['all', '全部']].concat(tags.map(function (t) { return [t, t]; })).map(function (c) {
+                return '<button type="button" class="en-chip' + (state.termTag === c[0] ? ' is-on' : '') + '" data-act="term-filter" data-tag="' + esc(c[0]) + '">' + esc(c[1]) + '</button>';
+            }).join('')
+            + '  </div>'
+            + '</div>'
+            + '<p class="en-hint-line">与背词卡共用同一份 212 条术语数据，不再单独展示。</p>'
+            + '<div id="en-term-body">' + termsBodyHtml() + '</div>';
+        var q = el('en-term-q');
+        if (q && state.termQuery) {
+            try { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } catch (err) { /* 忽略 */ }
+        }
+    }
+
+    function refreshTermsBody() {
+        var body = el('en-term-body');
+        if (body) { body.innerHTML = termsBodyHtml(); }
+    }
+
     function cardDo(what, k) {
         if (!k || !BYKEY[k]) { return; }
         if (what === 'say') { say(BYKEY[k].w, true); return; }
@@ -2051,6 +2106,11 @@
                 renderStage();
                 return;
             }
+            if (act === 'term-filter') {
+                state.termTag = btn.getAttribute('data-tag') || 'all';
+                renderStage();
+                return;
+            }
             if (act === 'list-more') {
                 state.listShown += LIST_STEP;
                 renderStage();
@@ -2152,6 +2212,10 @@
                 state.listShown = LIST_STEP;
                 state.listOpen = '';
                 refreshListBody();
+            } else if (t.id === 'en-term-q') {
+                if (t.value === state.termQuery) { return; }
+                state.termQuery = t.value;
+                refreshTermsBody();
             }
         });
 
