@@ -8,7 +8,10 @@
     'use strict';
 
     var self = document.currentScript;
-    var appUrl = new URL('dapu-app.mjs', self && self.src ? self.src : location.href).href;
+    /* new URL 会丢掉引导脚本上的 ?v=，模块必须自己带上缓存键 */
+    var vm = self && self.src ? self.src.match(/[?&]v=([^&#]+)/) : null;
+    var appUrl = new URL('dapu-app.mjs' + (vm ? '?v=' + vm[1] : ''),
+        self && self.src ? self.src : location.href).href;
     var app = null;
 
     function check() {
