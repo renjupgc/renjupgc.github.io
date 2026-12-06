@@ -32,6 +32,11 @@
 
     if (window.ZBX_ACCOUNT) { return; }
 
+    /* 动态 insert 的脚本不走 HTML 的 ?v=，得自己补缓存键，避免拿到 CDN 旧文件 */
+    function assetUrl(p) {
+        return window.ZBX_ASSET ? window.ZBX_ASSET(p) : p;
+    }
+
     var CACHE_KEY = 'zbx.account.cache';
     var STYLE_ID = 'zbx-account-style';
     var USER_RE = /^[一-龥A-Za-z0-9_-]{2,20}$/;
@@ -89,7 +94,7 @@
                 return;
             }
             var s = document.createElement('script');
-            s.src = base() + 'assets/supabase-config.js';
+            s.src = base() + assetUrl('assets/supabase-config.js');
             s.async = true;
             s.onload = function () { cfgLoaded = true; resolve(); };
             s.onerror = function () { cfgLoaded = true; resolve(); };
@@ -114,7 +119,7 @@
         if (!window.__zbxSbLoad && !window.__zbxSbLoaded) {
             window.__zbxSbLoad = true;
             var s = document.createElement('script');
-            s.src = base() + 'assets/supabase-client.js';
+            s.src = base() + assetUrl('assets/supabase-client.js');
             s.async = true;
             document.head.appendChild(s);
         }
