@@ -15,7 +15,7 @@
  */
 
 import { BLACK, WHITE, px, py } from './quintet-core.mjs';
-import { blackForbidden, classify, makesFive, fivePoints, OPEN_FOUR, FOUR, OPEN_THREE } from './vcf-gen.mjs';
+import { blackForbidden, classify, makesFive, fivePoints, liveThreeCountAt, OPEN_FOUR, FOUR, OPEN_THREE } from './vcf-gen.mjs';
 
 const DX = [1, 0, 1, 1], DY = [0, 1, 1, -1];
 const now = () => Date.now();
@@ -38,7 +38,7 @@ function mulberry32(a) {
 export function moveShapes(bd, k) {
     if (bd[k]) { return null; }
     bd[k] = BLACK;
-    let fours = 0, open4 = 0, threes = 0, over = 0, five = 0;
+    let fours = 0, open4 = 0, over = 0, five = 0;
     const dirs = [];
     for (let d = 0; d < 4; d++) {
         let run = 1;
@@ -67,9 +67,10 @@ export function moveShapes(bd, k) {
         const c = classify(m, e, BLACK);
         if (c === OPEN_FOUR) { fours++; open4++; dirs.push(d); }
         else if (c === FOUR) { fours++; dirs.push(d); }
-        else if (c === OPEN_THREE) { threes++; dirs.push(d); }
     }
     bd[k] = 0;
+    /* 活三必须真活：补一子成活四，且补点本身不是黑棋禁手。 */
+    const threes = liveThreeCountAt(bd, k);
     return { fours, open4, threes, over, five, dirs };
 }
 
@@ -82,7 +83,7 @@ export function moveShapes(bd, k) {
 export function describePoint(bd, k) {
     const s = moveShapes(bd, k);
     if (!s) { return null; }
-    const bad = !s.five && (s.over > 0 || s.fours >= 2 || s.threes >= 2);
+    const bad = blackForbidden(bd, k);
     let name;
     if (s.five) { name = '五连'; }
     else if (s.over > 0) { name = '长连'; }
