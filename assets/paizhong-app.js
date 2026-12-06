@@ -620,7 +620,10 @@
 
     function paintBoard() {
         if (!state.boardView) { return; }
-        state.boardView.setMoves(state.moves);
+        /* 棋盘组件认 'b'/'w'，模块内部用 1/2；此处必须转换，否则全盘渲染成白子。 */
+        state.boardView.setMoves(state.moves.map(function (m) {
+            return { i: m.i, j: m.j, color: m.color === 1 ? 'b' : 'w' };
+        }));
         state.boardView.editable = false;
     }
 
