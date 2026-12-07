@@ -1508,11 +1508,41 @@
         }, 2000);
     }
 
+    /* 青少年皮肤：讲课模式下给杂技各模块叠加的明快视觉（只改观感，不动逻辑） */
+    function applyYouth(on) {
+        if (on) {
+            if (!document.getElementById('zbx-youth-style')) {
+                var st = document.createElement('style');
+                st.id = 'zbx-youth-style';
+                st.textContent =
+                    'body.zbx-youth{background:radial-gradient(1100px 480px at 12% -8%,rgba(66,133,244,.13),transparent 60%),' +
+                    'radial-gradient(900px 460px at 92% -4%,rgba(255,122,69,.15),transparent 55%),' +
+                    'radial-gradient(1000px 520px at 50% 112%,rgba(32,191,107,.13),transparent 55%)}' +
+                    'body.zbx-youth .page-title::after{content:"";display:block;width:88px;height:6px;border-radius:999px;' +
+                    'margin-top:10px;background:linear-gradient(90deg,#ff9f43,#ff6b6b,#5c7cfa,#20bf6b)}' +
+                    'body.zbx-youth .eyebrow{color:#e8590c;font-weight:700}' +
+                    'body.zbx-youth main button{border-radius:999px;font-weight:700;' +
+                    'transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}' +
+                    'body.zbx-youth main button:hover{transform:translateY(-2px)}' +
+                    'body.zbx-youth main button:active{transform:translateY(0)}' +
+                    'body.zbx-youth .dj-btn-gold{background:linear-gradient(135deg,#ffa94d,#ff922b);border-color:#ff922b;color:#fff}' +
+                    'body.zbx-youth .ml-btn.is-primary{background:linear-gradient(135deg,#51cf66,#20bf6b);border-color:#20bf6b;color:#fff}' +
+                    'body.zbx-youth .board{border-radius:18px;box-shadow:0 10px 26px -14px rgba(31,74,128,.25)}';
+                document.head.appendChild(st);
+            }
+            document.body.classList.add('zbx-youth');
+        } else {
+            document.body.classList.remove('zbx-youth');
+        }
+    }
+
     function tick() {
         var onLecture = !!document.getElementById('lec-ws-board');
         var f = page();
+        var inZaji = location.pathname.indexOf('/zaji/') !== -1;
+        /* 讲课模式标记在整个杂技目录内都保留，方便从课堂直接逛各练习模块 */
         if (onLecture) { setFlag(true); }
-        else if (!TOOLS[f]) { setFlag(false); }
+        else if (!TOOLS[f] && !inZaji) { setFlag(false); }
 
         /* 讲课模式下音乐静默、隐藏音乐盒；离开讲课模式恢复显示（不自动续播） */
         (function applyMusic() {
@@ -1524,6 +1554,10 @@
                 mb.show();
             }
         })();
+
+        /* 讲课模式下给杂技各模块上青少年皮肤；讲课页自身另有皮肤，离开讲课模式还原 */
+        applyYouth(flagOn() && !onLecture);
+
         if (!flagOn() || !TOOLS[f]) { lastSig = ''; return; }
         var sig = successSig();
         if (sig && sig !== lastSig) {
