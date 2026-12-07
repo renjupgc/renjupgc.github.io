@@ -415,6 +415,120 @@ main.lec-large .lec-sub { font-size: 1.3em; }
     font-size: 12px;
     font-style: normal;
 }
+
+/* ==========================================================================
+   青少年友好版视觉：明快配色、圆润卡片、活泼按钮（叠加在上方样式之上）
+   ========================================================================== */
+
+/* 页面底色：柔和的天空/橘/草地光晕，明亮但不抢棋盘 */
+body {
+    background:
+        radial-gradient(1100px 480px at 12% -8%, rgba(66, 133, 244, 0.13), transparent 60%),
+        radial-gradient(900px 460px at 92% -4%, rgba(255, 122, 69, 0.15), transparent 55%),
+        radial-gradient(1000px 520px at 50% 112%, rgba(32, 191, 107, 0.13), transparent 55%);
+}
+
+/* 模块标签：四个模块四种亮色胶囊 */
+.lec-tabs {
+    gap: 12px;
+    border-bottom: 2px dashed rgba(31, 74, 128, 0.18);
+}
+
+.lec-tab {
+    font-size: 16px;
+    padding: 11px 22px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    box-shadow: 0 3px 0 rgba(31, 74, 128, 0.12);
+}
+
+.lec-tab:hover { transform: translateY(-2px); }
+.lec-tab[data-tab="ws"] { border-color: rgba(255, 122, 69, 0.45); }
+.lec-tab[data-tab="forbid"] { border-color: rgba(92, 124, 250, 0.4); }
+.lec-tab[data-tab="opening"] { border-color: rgba(32, 191, 107, 0.45); }
+.lec-tab[data-tab="tools"] { border-color: rgba(155, 89, 182, 0.4); }
+
+.lec-tab.is-on {
+    color: #fff;
+    border-width: 2px;
+    box-shadow: 0 4px 14px rgba(255, 122, 69, 0.3);
+    transform: none;
+}
+.lec-tab[data-tab="ws"].is-on { background: linear-gradient(135deg, #ff9f43, #ff6b6b); border-color: #ff6b6b; }
+.lec-tab[data-tab="forbid"].is-on { background: linear-gradient(135deg, #4dabf7, #5c7cfa); border-color: #5c7cfa; }
+.lec-tab[data-tab="opening"].is-on { background: linear-gradient(135deg, #51cf66, #20bf6b); border-color: #20bf6b; }
+.lec-tab[data-tab="tools"].is-on { background: linear-gradient(135deg, #b197fc, #9b59b6); border-color: #9b59b6; }
+
+/* 卡片：更大圆角、柔和投影 */
+.lec-card {
+    border-radius: 20px;
+    border-width: 2px;
+    box-shadow: 0 10px 26px -14px rgba(31, 74, 128, 0.28);
+}
+
+.lec-card-title { font-size: 26px; letter-spacing: 0.04em; }
+.lec-sub { font-size: 18px; letter-spacing: 0.04em; }
+.lec-say { font-size: 17px; }
+
+/* 重点词：荧光笔效果 */
+.lec-say strong {
+    background: linear-gradient(transparent 60%, rgba(255, 214, 102, 0.55) 60%);
+    padding: 0 2px;
+}
+
+/* 步骤条：糖果胶囊 */
+.lec-step {
+    border-radius: 999px;
+    background: rgba(66, 133, 244, 0.08);
+    font-weight: 600;
+}
+.lec-step.is-here {
+    background: linear-gradient(135deg, #fff3bf, #ffe8cc);
+    color: #d9480f;
+    border: 2px solid #ffa94d;
+}
+
+/* 按钮：圆润、hover 轻弹 */
+.lec-btn {
+    font-size: 15px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border-width: 2px;
+}
+.lec-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(31, 74, 128, 0.16);
+}
+.lec-btn-gold {
+    background: linear-gradient(135deg, #ffa94d, #ff922b);
+    border-color: #ff922b;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 146, 43, 0.35);
+}
+.lec-btn-gold:hover { background: linear-gradient(135deg, #ff922b, #ff8c00); color: #fff; }
+
+/* 答案条：更醒目 */
+.lec-answer {
+    border-radius: 14px;
+    border-left-width: 5px;
+    font-size: 16px;
+}
+
+/* 开局按钮 */
+.lec-op-item { border-radius: 10px; border-width: 2px; }
+.lec-op-item.is-on {
+    background: linear-gradient(135deg, #ffd43b, #ffc078);
+    border-color: #ffa94d;
+    color: #4a2e00;
+    box-shadow: 0 3px 10px rgba(255, 169, 77, 0.35);
+}
+
+/* 棋盘容器 */
+.lec-board-wrap {
+    border-radius: 20px;
+    border-width: 2px;
+    box-shadow: 0 10px 26px -14px rgba(31, 74, 128, 0.25);
+}
 </style>
 </head>
 
