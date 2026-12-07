@@ -912,9 +912,28 @@
     setTrack(idx);
     applySeek();
 
+    /* 讲课模式下：不自动播放，音乐盒直接隐藏（离开讲课模式时由庆祝模块恢复显示） */
+    function lectureOn() {
+        try { return window.sessionStorage.getItem('zbx_lecture_mode') === '1'; } catch (e) { return false; }
+    }
+    if (lectureOn()) {
+        box.style.display = 'none';
+        stopped = true;
+    }
+
     if (!muted && !stopped) {
         play();
     }
+
+    /* 给讲课模式的常驻检查用：随时暂停/隐藏/恢复音乐盒 */
+    window.ZBX_MUSIC_BOX = {
+        el: box,
+        hide: function () {
+            try { pause(); } catch (e) { /* 忽略 */ }
+            box.style.display = 'none';
+        },
+        show: function () { box.style.display = ''; }
+    };
 })();
 
 /*
@@ -1494,6 +1513,17 @@
         var f = page();
         if (onLecture) { setFlag(true); }
         else if (!TOOLS[f]) { setFlag(false); }
+
+        /* 讲课模式下音乐静默、隐藏音乐盒；离开讲课模式恢复显示（不自动续播） */
+        (function applyMusic() {
+            var mb = window.ZBX_MUSIC_BOX;
+            if (!mb || !mb.el) { return; }
+            if (flagOn()) {
+                if (mb.el.style.display !== 'none') { mb.hide(); }
+            } else if (mb.el.style.display === 'none') {
+                mb.show();
+            }
+        })();
         if (!flagOn() || !TOOLS[f]) { lastSig = ''; return; }
         var sig = successSig();
         if (sig && sig !== lastSig) {
