@@ -475,8 +475,8 @@
        位移超过 5px 才算拖动，避免吞掉播放/静音按钮的点击。 */
     (function makeDraggable() {
         var K_POS = 'zbx_music_pos';
-        var dragging = false, moved = false;
-        var sx = 0, sy = 0, ox = 0, oy = 0;
+        var pressing = false, dragging = false, moved = false;
+        var sx = 0, sy = 0, ox = 0, oy = 0, pid = null;
 
         function clamp(x, y) {
             var r = box.getBoundingClientRect();
@@ -499,31 +499,51 @@
                 }
             } catch (e) { /* 隐私模式忽略 */ }
         }
+
+        /* 只在真的拖动起来后才 setPointerCapture。
+           早先在 pointerdown 就抓指针，click 会被重定向到盒子本身，
+           静音、选曲这些按钮的 click 就收不到了。 */
         box.addEventListener('pointerdown', function (e) {
             if (e.button !== 0 && e.pointerType === 'mouse') { return; }
-            var r = box.getBoundingClientRect();
-            dragging = true;
+            if (e.target && e.target.closest && e.target.closest('.mb-menu')) { return; }
+            pressing = true;
+            dragging = false;
             moved = false;
-            sx = e.clientX; sy = e.clientY;
-            ox = r.left; oy = r.top;
-            try { box.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+            sx = e.clientX;
+            sy = e.clientY;
+            pid = e.pointerId;
+            var r = box.getBoundingClientRect();
+            ox = r.left;
+            oy = r.top;
         });
-        box.addEventListener('pointermove', function (e) {
-            if (!dragging) { return; }
+
+        document.addEventListener('pointermove', function (e) {
+            if (!pressing) { return; }
             var dx = e.clientX - sx, dy = e.clientY - sy;
-            if (!moved && Math.abs(dx) + Math.abs(dy) < 5) { return; }
+            if (!dragging && Math.abs(dx) + Math.abs(dy) < 5) { return; }
+            if (!dragging) {
+                dragging = true;
+                try { box.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
+            }
             moved = true;
             place(ox + dx, oy + dy);
-        });
-        function finish(e) {
-            if (!dragging) { return; }
+        }, true);
+
+        function finish() {
+            if (!pressing) { return; }
+            pressing = false;
+            if (!dragging) { pid = null; return; }
             dragging = false;
-            if (!moved) { return; }
+            try {
+                if (pid != null && box.hasPointerCapture && box.hasPointerCapture(pid)) {
+                    box.releasePointerCapture(pid);
+                }
+            } catch (err) { /* 忽略 */ }
+            pid = null;
             try {
                 var r = box.getBoundingClientRect();
                 window.localStorage.setItem(K_POS, JSON.stringify({ x: r.left, y: r.top }));
             } catch (err) { /* 忽略 */ }
-            /* 拖动结束时吞掉随后一次 click，防止误触播放/静音 */
             var swallow = function (ev) {
                 ev.stopPropagation();
                 ev.preventDefault();
@@ -532,8 +552,9 @@
             box.addEventListener('click', swallow, true);
             window.setTimeout(function () { box.removeEventListener('click', swallow, true); }, 350);
         }
-        box.addEventListener('pointerup', finish);
-        box.addEventListener('pointercancel', finish);
+        document.addEventListener('pointerup', finish, true);
+        document.addEventListener('pointercancel', finish, true);
+
         window.addEventListener('resize', function () {
             if (box.style.left) { place(parseFloat(box.style.left), parseFloat(box.style.top)); }
         });
@@ -642,7 +663,7 @@
                 play();
                 return;
             }
-            switchTo(i);
+            switchTo(i, false);
             play();
         });
     });
@@ -669,13 +690,13 @@
         return -1;
     }
 
-    function switchTo(j) {
+    function switchTo(j, keepPlaying) {
         if (j < 0 || j === idx) { return; }
         savedPos = 0;
         seekTries = 0;
         setTrack(j);
         write('sessionStorage', timeKey(), '0');
-        if (intent) { play(); }
+        if (keepPlaying && intent) { play(); }
     }
 
     /*
@@ -763,9 +784,6 @@
     function toggleMute() {
         audio.muted = !audio.muted;
         write('localStorage', K_MUTED, audio.muted ? '1' : '0');
-        if (!audio.muted && audio.paused) {
-            play();
-        }
         render();
     }
 
@@ -821,12 +839,12 @@
     /* 一首放完接下一首；某首加载不出来就跳过，不至于安静掉 */
     audio.addEventListener('ended', function () {
         var j = nextAlive(idx);
-        switchTo(j < 0 ? (idx + 1) % TRACKS.length : j);
+        switchTo(j < 0 ? (idx + 1) % TRACKS.length : j, true);
     });
     audio.addEventListener('error', function () {
         dead[idx] = 1;
         var j = nextAlive(idx);
-        switchTo(j);
+        switchTo(j, true);
         if (j < 0) {
             subEl.textContent = '这首暂时放不出来';
         }

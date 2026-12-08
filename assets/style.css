@@ -6467,10 +6467,8 @@ table.ratings .r-name a:hover {
 }
 
 .en-article {
-    max-height: 330px;
     margin: 14px 0 0;
     padding: 18px 24px 8px;
-    overflow-y: auto;
     background: var(--surface-2);
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
@@ -6637,7 +6635,6 @@ table.ratings .r-name a:hover {
 }
 
 .en-article.en-sections {
-    max-height: 54vh;
     min-height: 220px;
 }
 
@@ -6827,6 +6824,7 @@ table.ratings .r-name a:hover {
     .en-article {
         padding: 14px 16px 4px;
         max-height: 290px;
+        overflow-y: auto;
     }
 
     .en-gloss .en-btn {
