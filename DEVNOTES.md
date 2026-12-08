@@ -2,7 +2,7 @@
 
 连珠（五子棋）爱好者的资料站点：赛事报道与赛后记、比赛成绩与对局记录、等级分，外加几个自己用得上的小工具。
 
-纯静态站，托管在 GitHub Pages，直接以 `main` 分支根目录发布。没有框架、没有打包步骤，页面是手写的 HTML，重复的部分（页头、导航、页脚、落子音悬浮盒、无刷新跳转）由 `assets/layout.js` 在运行时注入。
+纯静态站，托管在 GitHub Pages，直接以 `main` 分支根目录发布。没有框架、没有打包步骤，页面是手写的 HTML，重复的部分（页头、导航、页脚、音乐盒、无刷新跳转）由 `assets/layout.js` 在运行时注入。
 
 在线地址：<https://renjupgc.github.io/>
 
@@ -52,7 +52,7 @@ admin/zayu.html       杂豫内容管理（暗门）
 admin/zalun.html      杂论词云：给 data/zalun-words.json 里的词条开开关，决定哪些进词云（暗门）
 assets/
   style.css           全站样式（唯一一份）
-  layout.js           页头/页脚/落子音悬浮盒/无刷新跳转，顺带注入访问统计
+  layout.js           页头/页脚/音乐盒/无刷新跳转，顺带注入访问统计
   visit-log.js        访问统计埋点：浏览 / 点击 / 搜索 / 停留，发到 ntfy 通道
   account.js          全站账号：右上角登录 / 注册 / 会话 / 进度，后端是 Supabase
   supabase-config.js  Supabase 的 url 与 anon key（唯一需要填的配置）
@@ -81,7 +81,7 @@ assets/
                       条线上算，不截 9 格窗口）
   engine/             Rapfi 引擎 wasm
   vendor/sqljs/       浏览器端 SQLite
-  img/                配图（声音由 Web Audio 现场合成，不再放音频文件）
+  img/  audio/        配图与音乐
 
 data/
   renju.db            赛事主库：tournaments / matches / ratings / players

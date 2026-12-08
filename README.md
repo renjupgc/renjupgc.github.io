@@ -31,7 +31,7 @@ zayu.html  zayu/      杂豫：赛事成绩、棋手主页、等级分总表与�
 zaji.html  zaji/      杂技：打谱、末轮计算、胜率预测、VCF、连珠英语等工具
 yuce.html             胜率与落子预测
 posts/                文章页
-assets/               样式、脚本、图片、搜索索引（落子音由 Web Audio 现场合成）
+assets/               样式、脚本、图片、搜索索引、音乐
 data/                 数据库、词表、名册与统计素材
 api/                  只读 JSON 接口（由 Actions 定时生成）
 tools/                生成页面与数据的脚本
