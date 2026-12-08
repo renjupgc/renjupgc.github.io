@@ -359,146 +359,63 @@
 })();
 
 /*
- * 音乐盒
+ * 落子音
  * ------------------------------------------------------------
- * 全站常驻的悬浮音乐盒，进站尝试自动播放，可随时暂停或静音。
- *
- * - 浏览器禁止带声音的自动播放时，盒子转成提示态，首次点击页面即开始；
- * - 静音与"手动暂停"分别记在 localStorage 与 sessionStorage，
- *   因此在站内翻页不会反复响起，换标签页再进站则自动播放；
- * - 翻页时记住播放位置（sessionStorage），接着往下听。
+ * 原来的音乐盒托管三首带版权的完整音轨，仓库里占 20MB，进站自动播放
+ * 又几乎总被浏览器拦下，代价大、收益小。0.30 起改成 Web Audio 现场合成
+ * 的一声落子音：不下载音频文件、不自动播放、不涉及授权，点一下响一下。
+ * 保留悬浮位置与内部 API（hide/show），讲课模式照旧能把它藏起来。
  */
 (function () {
     'use strict';
 
-    if (document.querySelector('.music-box')) {
-        return;
-    }
-
-    /* 播放列表：按顺序放，最后一首播完回到第一首 */
-    var TRACKS = [
-        {
-            src: 'assets/audio/chengshi-zhiguang.mp3',
-            cover: 'assets/img/music-cover-born-in-hesitation.jpg',
-            title: '城市之光',
-            artist: '汪峰',
-            album: '生来彷徨',
-            volume: 0.5
-        },
-        {
-            src: 'assets/audio/qingbawo-zailushang-jiaoxing.mp3',
-            cover: 'assets/img/music-cover-born-in-hesitation.jpg',
-            title: '请把我在路上叫醒',
-            artist: '汪峰',
-            album: '生来彷徨',
-            volume: 0.5
-        },
-        {
-            src: 'assets/audio/bowu.mp3',
-            cover: 'assets/img/music-cover-born-in-hesitation.jpg',
-            title: '薄雾',
-            artist: '汪峰',
-            album: '生来彷徨',
-            volume: 0.5
-        }
-    ];
-
-    var K_MUTED = 'zbx_music_muted';
-    var K_OFF = 'zbx_music_off';
-    var K_TIME = 'zbx_music_time';
-    var K_TRACK = 'zbx_music_track';
-
-    var base = document.body.getAttribute('data-base') || '';
-
-    function read(area, key) {
-        try {
-            return window[area].getItem(key);
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function write(area, key, val) {
-        try {
-            window[area].setItem(key, val);
-        } catch (e) {
-            /* 隐私模式下忽略 */
-        }
-    }
+    if (document.querySelector('.music-box')) { return; }
 
     var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 5.6v12.8L18.6 12z" fill="currentColor"/></svg>';
-    var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="5.2" width="3.4" height="13.6" rx="1" fill="currentColor"/><rect x="13.4" y="5.2" width="3.4" height="13.6" rx="1" fill="currentColor"/></svg>';
     var ICON_SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 9.5h3.1L12 5.1v13.8L7.3 14.5H4.2z" fill="currentColor"/><path d="M15.4 8.7a5 5 0 0 1 0 6.6M17.8 6.4a8.3 8.3 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
     var ICON_MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 9.5h3.1L12 5.1v13.8L7.3 14.5H4.2z" fill="currentColor"/><path d="M15.6 9.7l5 4.6m0-4.6l-5 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-
-    /* 唱片用专辑封面：播放时缓缓转动，暂停时停在原角度 */
-    var DISC = [
-        '<span class="mb-rotor">',
-        '<img class="mb-cover" alt="" draggable="false">',
-        '</span>'
-    ].join('');
 
     var box = document.createElement('div');
     box.className = 'music-box is-paused';
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', '背景音乐 · 音乐盒');
-    var MENU = '<div class="mb-menu" hidden aria-label="曲目列表">' +
-        '<p class="mb-menu-head">曲目</p>' +
-        TRACKS.map(function (t, i) {
-            return '<button class="mb-item" type="button" data-i="' + i + '">' +
-                '<span class="mb-item-t">' + t.title + '</span>' +
-                '<span class="mb-item-s">' + t.artist + ' · ' + t.album + '</span>' +
-                '</button>';
-        }).join('') +
-        '</div>';
-
+    box.setAttribute('aria-label', '落子音 · 点击试听');
     box.innerHTML =
-        '<button class="mb-disc" type="button" aria-label="播放或暂停">' + DISC + '</button>' +
-        '<button class="mb-meta" type="button" aria-haspopup="true" aria-expanded="false" aria-label="选择曲目">' +
-        '<span class="mb-title"></span>' +
-        '<span class="mb-sub"></span>' +
+        '<button class="mb-disc" type="button" aria-label="试听落子音">' +
+        '<span class="mb-rotor"><span class="mb-cover stone" aria-hidden="true"></span></span>' +
+        '</button>' +
+        '<button class="mb-meta" type="button" aria-label="试听落子音">' +
+        '<span class="mb-title">落子音</span>' +
+        '<span class="mb-sub">点一下，听一枚棋子落下</span>' +
         '</button>' +
         '<span class="mb-actions">' +
-        '<button class="mb-btn mb-play" type="button" aria-label="播放">' +
-        '<span class="ico ico-play">' + ICON_PLAY + '</span>' +
-        '<span class="ico ico-pause">' + ICON_PAUSE + '</span>' +
-        '</button>' +
+        '<button class="mb-btn mb-play" type="button" aria-label="试听落子音">' +
+        '<span class="ico ico-play">' + ICON_PLAY + '</span></button>' +
         '<button class="mb-btn mb-mute" type="button" aria-label="静音" aria-pressed="false">' +
         '<span class="ico ico-sound">' + ICON_SOUND + '</span>' +
         '<span class="ico ico-mute">' + ICON_MUTE + '</span>' +
         '</button>' +
-        '</span>' +
-        MENU;
+        '</span>';
     document.body.appendChild(box);
 
-    /* 自由拖动：按住盒子拖到任意位置，位置记在 localStorage，换页保留。
-       位移超过 5px 才算拖动，避免吞掉播放/静音按钮的点击。 */
+    /* 位置照样可以拖，记在 localStorage，翻页保留 */
     (function makeDraggable() {
         var K_POS = 'zbx_music_pos';
-        var dragging = false, moved = false;
-        var sx = 0, sy = 0, ox = 0, oy = 0;
+        var dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
 
-        function clamp(x, y) {
-            var r = box.getBoundingClientRect();
-            var maxX = Math.max(0, window.innerWidth - r.width);
-            var maxY = Math.max(0, window.innerHeight - r.height);
-            return [Math.min(maxX, Math.max(0, x)), Math.min(maxY, Math.max(0, y))];
-        }
         function place(x, y) {
-            var p = clamp(x, y);
-            box.style.left = p[0] + 'px';
-            box.style.top = p[1] + 'px';
+            var r = box.getBoundingClientRect();
+            var px = Math.min(Math.max(0, window.innerWidth - r.width), Math.max(0, x));
+            var py = Math.min(Math.max(0, window.innerHeight - r.height), Math.max(0, y));
+            box.style.left = px + 'px';
+            box.style.top = py + 'px';
             box.style.right = 'auto';
             box.style.bottom = 'auto';
         }
-        function restore() {
-            try {
-                var pos = JSON.parse(window.localStorage.getItem(K_POS) || 'null');
-                if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
-                    place(pos.x, pos.y);
-                }
-            } catch (e) { /* 隐私模式忽略 */ }
-        }
+        try {
+            var pos = JSON.parse(window.localStorage.getItem(K_POS) || 'null');
+            if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') { place(pos.x, pos.y); }
+        } catch (e) { /* 隐私模式忽略 */ }
+
         box.addEventListener('pointerdown', function (e) {
             if (e.button !== 0 && e.pointerType === 'mouse') { return; }
             var r = box.getBoundingClientRect();
@@ -515,7 +432,7 @@
             moved = true;
             place(ox + dx, oy + dy);
         });
-        function finish(e) {
+        function finish() {
             if (!dragging) { return; }
             dragging = false;
             if (!moved) { return; }
@@ -523,7 +440,6 @@
                 var r = box.getBoundingClientRect();
                 window.localStorage.setItem(K_POS, JSON.stringify({ x: r.left, y: r.top }));
             } catch (err) { /* 忽略 */ }
-            /* 拖动结束时吞掉随后一次 click，防止误触播放/静音 */
             var swallow = function (ev) {
                 ev.stopPropagation();
                 ev.preventDefault();
@@ -537,401 +453,98 @@
         window.addEventListener('resize', function () {
             if (box.style.left) { place(parseFloat(box.style.left), parseFloat(box.style.top)); }
         });
-        if (document.readyState === 'complete') { restore(); }
-        else { window.addEventListener('load', restore); }
     })();
 
-    var audio = document.createElement('audio');
-    audio.className = 'mb-audio';
-    /* 只预取元数据：带声音的自动播放大多会被拦下，preload="auto" 却照样
-       把整首歌拉完（单曲近 10MB），白费流量。真播起来时浏览器自会缓冲。 */
-    audio.preload = 'metadata';
-    audio.setAttribute('playsinline', '');
-    audio.muted = read('localStorage', K_MUTED) === '1';
-    document.body.appendChild(audio);
+    var K_MUTED = 'zbx_music_muted';
+    var muted = false;
+    try { muted = window.localStorage.getItem(K_MUTED) === '1'; } catch (e) { /* 忽略 */ }
 
-    var discBtn = box.querySelector('.mb-disc');
-    var playBtn = box.querySelector('.mb-play');
-    var muteBtn = box.querySelector('.mb-mute');
     var subEl = box.querySelector('.mb-sub');
-    var titleEl = box.querySelector('.mb-title');
-    var coverEl = box.querySelector('.mb-cover');
-    var metaBtn = box.querySelector('.mb-meta');
-    var menu = box.querySelector('.mb-menu');
-    var items = Array.prototype.slice.call(box.querySelectorAll('.mb-item'));
-    var subText = '';
-    var hinting = false;
-    var armed = false;
-    var intent = false;      /* 是否本来就该播着 */
-    var dead = {};           /* 加载不出来的曲目 */
+    var muteBtn = box.querySelector('.mb-mute');
+    var AC = null;
+    var flash = 0;
 
-    /* 当前曲目下标，翻页记住听到哪首 */
-    var savedIdx = parseInt(read('sessionStorage', K_TRACK) || '0', 10);
-    var idx = (savedIdx >= 0 && savedIdx < TRACKS.length) ? savedIdx : 0;
-
-    function timeKey() {
-        return K_TIME + '_' + idx;
+    function sync() {
+        box.classList.toggle('is-muted', muted);
+        muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', muted ? '取消静音' : '静音');
+        subEl.textContent = muted ? '已静音 · 点喇叭恢复' : '点一下，听一枚棋子落下';
     }
 
-    function updateMeta(t) {
-        if (!('mediaSession' in navigator) || typeof window.MediaMetadata !== 'function') {
-            return;
+    function noise(ctx, dur) {
+        var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / len);
         }
-        try {
-            navigator.mediaSession.metadata = new window.MediaMetadata({
-                title: t.title,
-                artist: t.artist,
-                album: t.album,
-                artwork: [{ src: base + t.cover, sizes: '220x220', type: 'image/jpeg' }]
-            });
-        } catch (e) {
-            /* 忽略 */
-        }
-    }
-
-    function setTrack(i) {
-        idx = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
-        var t = TRACKS[idx];
-        var next = base + t.src;
-        if (audio.getAttribute('src') !== next) {
-            audio.src = next;
-        }
-        audio.volume = t.volume;
-        coverEl.setAttribute('src', base + t.cover);
-        titleEl.textContent = t.title;
-        subText = t.artist + ' · 音乐盒';
-        write('sessionStorage', K_TRACK, String(idx));
-        updateMeta(t);
-        syncMenu();
-        render();
-    }
-
-    /* 曲目面板：点标题展开，选一首就切过去 */
-    function syncMenu() {
-        items.forEach(function (b, i) {
-            b.classList.toggle('is-current', i === idx);
-            b.setAttribute('aria-current', i === idx ? 'true' : 'false');
-        });
-    }
-
-    function menuOpen() {
-        return !menu.hasAttribute('hidden');
-    }
-
-    function toggleMenu(open) {
-        var want = typeof open === 'boolean' ? open : !menuOpen();
-        if (want === menuOpen()) { return; }
-        if (want) {
-            menu.removeAttribute('hidden');
-            syncMenu();
-        } else {
-            menu.setAttribute('hidden', '');
-        }
-        metaBtn.setAttribute('aria-expanded', want ? 'true' : 'false');
-    }
-
-    metaBtn.addEventListener('click', function () {
-        toggleMenu();
-    });
-
-    items.forEach(function (b) {
-        b.addEventListener('click', function () {
-            var i = parseInt(b.getAttribute('data-i'), 10);
-            toggleMenu(false);
-            if (i === idx) {
-                play();
-                return;
-            }
-            switchTo(i);
-            play();
-        });
-    });
-
-    document.addEventListener('pointerdown', function (e) {
-        if (!menuOpen()) { return; }
-        if (e.target && box.contains(e.target)) { return; }
-        toggleMenu(false);
-    }, true);
-
-    document.addEventListener('keydown', function (e) {
-        if (!menuOpen()) { return; }
-        if (e.key === 'Escape' || e.key === 'Esc') {
-            toggleMenu(false);
-            metaBtn.focus();
-        }
-    });
-
-    function nextAlive(from) {
-        for (var i = 1; i <= TRACKS.length; i++) {
-            var c = (from + i) % TRACKS.length;
-            if (!dead[c]) { return c; }
-        }
-        return -1;
-    }
-
-    function switchTo(j) {
-        if (j < 0 || j === idx) { return; }
-        savedPos = 0;
-        seekTries = 0;
-        setTrack(j);
-        write('sessionStorage', timeKey(), '0');
-        if (intent) { play(); }
-    }
-
-    /*
-     * 只切 class 与 aria 属性，不动 innerHTML。
-     * 早先这里是重写按钮的 innerHTML 来换图标，结果点击时事件目标
-     * （按钮里的 <svg>）被换掉、脱离文档，冒泡到盒子时 e.target.closest('button')
-     * 已经查不到祖先，盒子误判成「点了空白」又 toggle 一次——暂停刚生效就被重新 play。
-     */
-    function render() {
-        var playing = !audio.paused;
-        box.classList.toggle('is-playing', playing);
-        box.classList.toggle('is-paused', !playing);
-        box.classList.toggle('is-muted', audio.muted);
-        playBtn.setAttribute('aria-label', playing ? '暂停' : '播放');
-        playBtn.setAttribute('title', playing ? '暂停' : '播放');
-        muteBtn.setAttribute('aria-label', audio.muted ? '取消静音' : '静音');
-        muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
-        muteBtn.setAttribute('title', audio.muted ? '取消静音' : '静音');
-        subEl.textContent = audio.muted ? '已静音 · 点喇叭' : (hinting ? '轻触开始播放' : subText);
-    }
-
-    function disarm() {
-        if (!armed) {
-            return;
-        }
-        armed = false;
-        GESTURES.forEach(function (type) {
-            document.removeEventListener(type, unlock, true);
-        });
-    }
-
-    function clearHint() {
-        hinting = false;
-        box.classList.remove('is-hint');
-        disarm();
-        render();
-    }
-
-    function showHint() {
-        if (hinting) {
-            return;
-        }
-        hinting = true;
-        box.classList.add('is-hint');
-        arm();
-        render();
+        return buf;
     }
 
     function play() {
-        intent = true;
-        var promise;
-        try {
-            promise = audio.play();
-        } catch (e) {
-            showHint();
+        if (muted) { return; }
+        var Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) {
+            subEl.textContent = '当前浏览器不支持音频';
             return;
         }
-        if (promise && typeof promise.then === 'function') {
-            promise.then(function () {
-                write('sessionStorage', K_OFF, '0');
-                clearHint();
-                render();
-            }).catch(function () {
-                showHint();
-                render();
-            });
-        }
-    }
+        try {
+            AC = AC || new Ctor();
+            if (AC.state === 'suspended') { AC.resume(); }
+            var t = AC.currentTime + 0.01;
 
-    function pause() {
-        intent = false;
-        audio.pause();
-        write('sessionStorage', K_OFF, '1');
-        render();
-    }
+            /* 清脆的撞击：短噪声过带通 */
+            var src = AC.createBufferSource();
+            src.buffer = noise(AC, 0.06);
+            var bp = AC.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1750;
+            bp.Q.value = 0.9;
+            var g = AC.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.24, t + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            src.connect(bp); bp.connect(g); g.connect(AC.destination);
+            src.start(t);
 
-    function togglePlay() {
-        if (audio.paused) {
-            play();
-        } else {
-            pause();
+            /* 木质的余韵：一记快速下滑的低频正弦 */
+            var o = AC.createOscillator();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(430, t);
+            o.frequency.exponentialRampToValueAtTime(150, t + 0.09);
+            var g2 = AC.createGain();
+            g2.gain.setValueAtTime(0.0001, t);
+            g2.gain.exponentialRampToValueAtTime(0.16, t + 0.006);
+            g2.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+            o.connect(g2); g2.connect(AC.destination);
+            o.start(t); o.stop(t + 0.14);
+
+            box.classList.add('is-playing');
+            window.clearTimeout(flash);
+            flash = window.setTimeout(function () { box.classList.remove('is-playing'); }, 700);
+        } catch (e) {
+            subEl.textContent = '声音暂时放不出来';
         }
     }
 
     function toggleMute() {
-        audio.muted = !audio.muted;
-        write('localStorage', K_MUTED, audio.muted ? '1' : '0');
-        if (!audio.muted && audio.paused) {
-            play();
-        }
-        render();
+        muted = !muted;
+        try { window.localStorage.setItem(K_MUTED, muted ? '1' : '0'); } catch (e) { /* 忽略 */ }
+        sync();
+        if (!muted) { play(); }
     }
 
-    var GESTURES = ['pointerdown', 'touchstart', 'keydown'];
-
-    function unlock(e) {
-        if (e && e.target && e.target.closest && e.target.closest('.music-box')) {
-            return;
-        }
-        if (audio.muted) {
-            return;
-        }
-        play();
-    }
-
-    function arm() {
-        if (armed) {
-            return;
-        }
-        armed = true;
-        GESTURES.forEach(function (type) {
-            document.addEventListener(type, unlock, true);
-        });
-    }
-
-    discBtn.addEventListener('click', togglePlay);
-    playBtn.addEventListener('click', togglePlay);
+    box.querySelector('.mb-disc').addEventListener('click', play);
+    box.querySelector('.mb-meta').addEventListener('click', play);
+    box.querySelector('.mb-play').addEventListener('click', play);
     muteBtn.addEventListener('click', toggleMute);
 
-    /* 点盒子的空白或文字区域也算播放/暂停（按钮各管各的） */
-    box.addEventListener('click', function (e) {
-        /* 用 composedPath 判断：按钮自己的处理函数可能已经改过 DOM，
-           e.target 有可能已脱离文档，closest 就不准了 */
-        var path = e.composedPath ? e.composedPath() : [];
-        for (var i = 0; i < path.length; i++) {
-            if (path[i] === menu) {
-                return;
-            }
-            if (path[i] && path[i].nodeName === 'BUTTON') {
-                return;
-            }
-        }
-        if (e.target && e.target.closest && e.target.closest('button')) {
-            return;
-        }
-        togglePlay();
-    });
+    sync();
 
-    audio.addEventListener('play', render);
-    audio.addEventListener('pause', render);
-    audio.addEventListener('volumechange', render);
-
-    /* 一首放完接下一首；某首加载不出来就跳过，不至于安静掉 */
-    audio.addEventListener('ended', function () {
-        var j = nextAlive(idx);
-        switchTo(j < 0 ? (idx + 1) % TRACKS.length : j);
-    });
-    audio.addEventListener('error', function () {
-        dead[idx] = 1;
-        var j = nextAlive(idx);
-        switchTo(j);
-        if (j < 0) {
-            subEl.textContent = '这首暂时放不出来';
-        }
-    });
-
-    /*
-     * 播放位置：边播边存，翻页接着放
-     * ------------------------------------------------------------
-     * 只在 pagehide 保存是不够的——页面卸载的瞬间，部分浏览器已经把
-     * currentTime 复位成 0，反而会把刚存好的位置覆盖掉，导致翻页后重播。
-     * 所以改为播放中即时记录，离开时只补最后一笔，并且拒绝用 0 覆盖进度。
-     */
-
-    var savedPos = parseFloat(read('sessionStorage', timeKey()) || '0') || 0;
-    var lastWrite = -1;
-    var seekTries = 0;
-
-    function applySeek() {
-        if (!(savedPos > 2) || !isFinite(savedPos)) {
-            return;
-        }
-        var total = audio.duration;
-        if (!total || !isFinite(total) || savedPos > total - 3) {
-            return;
-        }
-        if (audio.currentTime > savedPos - 1) {
-            return; /* 已在这个位置之后，不往回拉 */
-        }
-        if (seekTries >= 4) {
-            return; /* 媒体不可定位时不要反复试 */
-        }
-        seekTries++;
-        try {
-            audio.currentTime = savedPos;
-        } catch (e) {
-            /* 忽略 */
-        }
-    }
-
-    function saveTime(force) {
-        var t = audio.currentTime;
-        if (!t || !isFinite(t) || t <= 0.5) {
-            return; /* 不用 0 覆盖已有进度 */
-        }
-        if (!force && Math.abs(t - lastWrite) < 1.5) {
-            return;
-        }
-        lastWrite = t;
-        write('sessionStorage', timeKey(), String(Math.floor(t)));
-    }
-
-    audio.addEventListener('loadedmetadata', applySeek);
-    audio.addEventListener('canplay', applySeek);
-    audio.addEventListener('playing', applySeek);
-    audio.addEventListener('timeupdate', function () {
-        saveTime(false);
-    });
-    window.setInterval(function () {
-        saveTime(false);
-    }, 1000);
-
-    window.addEventListener('pagehide', function () {
-        saveTime(true);
-    });
-    document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-            saveTime(true);
-        }
-    });
-
-    if ('mediaSession' in navigator) {
-        try {
-            navigator.mediaSession.setActionHandler('play', play);
-            navigator.mediaSession.setActionHandler('pause', pause);
-        } catch (e) {
-            /* 忽略 */
-        }
-    }
-
-    var muted = read('localStorage', K_MUTED) === '1';
-    var stopped = read('sessionStorage', K_OFF) === '1';
-
-    setTrack(idx);
-    applySeek();
-
-    /* 讲课模式下：不自动播放，音乐盒直接隐藏（离开讲课模式时由庆祝模块恢复显示） */
-    function lectureOn() {
-        try { return window.sessionStorage.getItem('zbx_lecture_mode') === '1'; } catch (e) { return false; }
-    }
-    if (lectureOn()) {
-        box.style.display = 'none';
-        stopped = true;
-    }
-
-    if (!muted && !stopped) {
-        play();
-    }
-
-    /* 给讲课模式的常驻检查用：随时暂停/隐藏/恢复音乐盒 */
     window.ZBX_MUSIC_BOX = {
         el: box,
-        hide: function () {
-            try { pause(); } catch (e) { /* 忽略 */ }
-            box.style.display = 'none';
-        },
+        play: play,
+        hide: function () { box.style.display = 'none'; },
         show: function () { box.style.display = ''; }
     };
 })();

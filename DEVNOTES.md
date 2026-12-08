@@ -2,14 +2,14 @@
 
 连珠（五子棋）爱好者的资料站点：赛事报道与赛后记、比赛成绩与对局记录、等级分，外加几个自己用得上的小工具。
 
-纯静态站，托管在 GitHub Pages，直接以 `main` 分支根目录发布。没有框架、没有打包步骤，页面是手写的 HTML，重复的部分（页头、导航、页脚、音乐盒、无刷新跳转）由 `assets/layout.js` 在运行时注入。
+纯静态站，托管在 GitHub Pages，直接以 `main` 分支根目录发布。没有框架、没有打包步骤，页面是手写的 HTML，重复的部分（页头、导航、页脚、落子音悬浮盒、无刷新跳转）由 `assets/layout.js` 在运行时注入。
 
 在线地址：<https://renjupgc.github.io/>
 
 ## 目录
 
 ```
-index.html            首页：棋手搜索、公告、最近更新
+index.html            首页：全站搜索（棋手 / 文章 / 赛事）、公告、最近更新
 zalun.html  zashi.html  zaxiang.html  zayu.html  zaji.html   五个栏目页（杂论 / 杂史 / 杂想 / 杂豫 / 杂技）
 yuce.html             胜率与落子预测（挂在杂技栏目下，独立一级页面）
 404.html              找不到页面时的兜底
@@ -52,7 +52,7 @@ admin/zayu.html       杂豫内容管理（暗门）
 admin/zalun.html      杂论词云：给 data/zalun-words.json 里的词条开开关，决定哪些进词云（暗门）
 assets/
   style.css           全站样式（唯一一份）
-  layout.js           页头/页脚/音乐盒/无刷新跳转，顺带注入访问统计
+  layout.js           页头/页脚/落子音悬浮盒/无刷新跳转，顺带注入访问统计
   visit-log.js        访问统计埋点：浏览 / 点击 / 搜索 / 停留，发到 ntfy 通道
   account.js          全站账号：右上角登录 / 注册 / 会话 / 进度，后端是 Supabase
   supabase-config.js  Supabase 的 url 与 anon key（唯一需要填的配置）
@@ -61,6 +61,7 @@ assets/
   wrongbook.js        错题本面板（三个做题页共用：列条目、重做、删一条）
   board.js            棋盘渲染与交互
   players.js          棋手搜索索引（脚本生成）
+  search-index.js     文章与赛事搜索索引（脚本生成，约 17KB）
   rating-history.js   等级分时序，时光机与棋手曲线共用（脚本生成）
   openings-data.js    有手顺的对局语料，开局与同型检索用（脚本生成）
   openings.js         26 开局命名 + 225 维向量同型检索
@@ -80,7 +81,7 @@ assets/
                       条线上算，不截 9 格窗口）
   engine/             Rapfi 引擎 wasm
   vendor/sqljs/       浏览器端 SQLite
-  img/  audio/        配图与音乐
+  img/                配图（声音由 Web Audio 现场合成，不再放音频文件）
 
 data/
   renju.db            赛事主库：tournaments / matches / ratings / players
@@ -98,11 +99,13 @@ data/
 
 tools/                构建脚本（见下）
   build_all.py        按固定顺序重出全站，末尾跑 check.py
+  build_search_index.py 文章与赛事的轻量搜索索引（首页搜索用）
   check.py            只读校验：死链 / 布局结构 / sitemap / canonical / 图片属性
 renju/                第三方 Otter Renju 的静态构建（原样放在这里，页面只取其中的
                       ort/ 运行时与 katagomo_renju15.onnx 模型给 zaji/katago.html 用）
 labs/                 未上线的试验页，不进导航也不进 sitemap
   allie.html          Renju Allie：浏览器内跑 allie_renju.onnx 的局面分析（早期实验）
+CHANGELOG.md          每个版本改了什么
 docs/ROADMAP.md       改进建议与创意清单
 docs/SUPABASE_SETUP.md  账号后端接入指南（建项目 / 跑 SQL / 填配置 / 报错对照）
 docs/final_state_stats.txt  末轮状态分档的统计底稿（一次性分析产物）
@@ -141,6 +144,7 @@ python tools/check.py --strict # 有警告也返回非零，适合放进 CI
 python tools/build_zayu.py --rebuild  # 赛事页 + 等级分表 + zayu.html
 python tools/build_rating_history.py  # 按比赛日先验重放，导出等级分时序 JSON
 python tools/build_players.py         # 棋手主页（含走势图），并给等级分表里的姓名补内链
+python tools/build_search_index.py    # 文章与赛事搜索索引
 python tools/build_qipu.py            # 从 matches.board_record 导出棋谱 JSON（--no-eval 跳过引擎）
 python tools/build_openings.py        # 导出有手顺的对局语料（开局命名 / 同型检索）
 python tools/build_predict.py    # 预测页的模型参数与交手记录

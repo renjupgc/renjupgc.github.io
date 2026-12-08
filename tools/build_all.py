@@ -49,6 +49,7 @@ def main():
         ('赛事页与等级分表', ['tools/build_zayu.py', '--rebuild']),
         ('等级分时序', ['tools/build_rating_history.py']),
         ('棋手主页与搜索索引', ['tools/build_players.py']),
+        ('文章与赛事搜索索引', ['tools/build_search_index.py']),
         ('棋谱数据', ['tools/build_qipu.py'] + ([] if a.with_eval else ['--no-eval'])),
         ('开局语料', ['tools/build_openings.py']),
         ('预测数据', ['tools/build_predict.py']),

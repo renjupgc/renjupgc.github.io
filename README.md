@@ -1,7 +1,7 @@
 # 连珠杂箱
 
 连珠（五子棋）爱好者的资料站点：赛事报道与赛后记、比赛成绩与对局记录、等级分，
-外加几个自己用得上的小工具。
+外加几个自己用得上的小工具。首页搜索可查棋手、文章与赛事。
 
 线上地址：<https://renjupgc.github.io/>
 
@@ -18,6 +18,7 @@
 | 改了赛事数据要重新生成页面 | [DEVNOTES.md 的「构建」一节](DEVNOTES.md#构建) |
 | 接账号 / 云端进度 | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
 | 还没做的想法 | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| 每个版本改了什么 | [CHANGELOG.md](CHANGELOG.md) |
 
 ## 目录一览
 
@@ -30,7 +31,7 @@ zayu.html  zayu/      杂豫：赛事成绩、棋手主页、等级分总表与�
 zaji.html  zaji/      杂技：打谱、末轮计算、胜率预测、VCF、连珠英语等工具
 yuce.html             胜率与落子预测
 posts/                文章页
-assets/               样式、脚本、图片、音乐
+assets/               样式、脚本、图片、搜索索引（落子音由 Web Audio 现场合成）
 data/                 数据库、词表、名册与统计素材
 api/                  只读 JSON 接口（由 Actions 定时生成）
 tools/                生成页面与数据的脚本
