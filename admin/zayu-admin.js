@@ -26,6 +26,17 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function clone(o) { return JSON.parse(JSON.stringify(o == null ? {} : o)); }
+  /* 基准内容指纹：用来识别云端还停在上一次的旧页面数据。
+   * 管理员改过的文档会带上当前指纹并写回，不会被误判为旧数据。 */
+  function sigOf(data) {
+    var s = JSON.stringify(data || {});
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h.toString(36);
+  }
   /* 主页链接在数据里是 URL 编码的，直接显示一长串 %E5 没法看，转成能读的形式 */
   function friendlyHref(href) {
     var s = String(href || '');
@@ -106,26 +117,32 @@
     msg('正在读取云端内容…');
     return fetchDocs().then(function (rows) {
       applyRows(rows);
-      return autoFill();
-    }).then(function (filled) {
-      return filled ? fetchDocs().then(applyRows) : null;
+      return syncBaseline();
+    }).then(function (changed) {
+      S.lastSync = changed || 0;
+      return changed ? fetchDocs().then(applyRows) : null;
     }).then(function () {
       renderStat(); renderList();
       if (S.cur) { selectDoc(S.cur); }
       if (S.fillErr) {
-        msg('部分内容自动准备失败：' + errText(S.fillErr) + '，请点「重新读取」重试。', 'err');
+        msg('部分内容同步失败：' + errText(S.fillErr) + '，请点「重新读取」重试。', 'err');
         S.fillErr = null;
       } else {
-        msg('已读取云端内容。点左侧任意一条即可修改。', 'ok');
+        msg(S.lastSync
+          ? '已按仓库最新页面同步 ' + S.lastSync + ' 条内容，选中左侧任意一条即可修改。'
+          : '已读取云端内容，与仓库最新页面一致。点左侧任意一条即可修改。', 'ok');
       }
     });
   }
 
-  /* ---------- 自动补齐：打开后台就把全量内容放进云端，不用点任何按钮 ----------
-   * 只补「云端还缺的」条目，绝不覆盖管理员已经改过的内容。
-   * 某类数量已经足够时完全跳过，避免每次打开都重算。 */
-  var MIN_COUNT = { competition: 5, qipu: 5, person: 5, rating: 5, person_page: 100 };
+  /* ---------- 基准同步：打开后台就把云端内容与仓库最新页面对齐 ----------
+   * 旧逻辑只在「数量不足」时补条目，云端已有旧比赛数据就一直留着，
+   * 于是后台信息表单停在上一版。现在每条文档带 _seed 指纹：
+   *   - 云端缺的：按仓库补进来；
+   *   - 云端旧 fingerprint 与仓库不一致：用仓库最新内容刷新；
+   *   - 管理员改过并保存：保存时写入当前 fingerprint，之后不再被刷掉。 */
   var _baseline = null;
+  var _baseSig = {};
   function loadBaseline() {
     if (_baseline) { return Promise.resolve(_baseline); }
     function getJson(u, dft) {
@@ -146,73 +163,77 @@
         rating: full.ratings || [],
         person_page: pages
       };
+      KINDS.forEach(function (kind) {
+        _baseSig[kind] = {};
+        (_baseline[kind] || []).forEach(function (x, i) {
+          _baseSig[kind][docId(kind, x, i)] = sigOf(x);
+        });
+      });
       return _baseline;
     });
   }
-  /* 只有真正缺数据时才去拉基准文件（约 700KB），平时打开后台零额外请求 */
-  function needBaseline() {
-    if (KINDS.some(function (k) { return (S.docs[k] || []).length < (MIN_COUNT[k] || 0); })) {
-      return true;
-    }
-    return (S.docs.person_page || []).some(function (d) {
-      return !(d.data && Array.isArray(d.data.stats) && d.data.stats.length);
-    });
+  function docId(kind, x, i) {
+    return (kind === 'rating' || kind === 'person_page')
+      ? String(x.name) : String(x.id != null ? x.id : i);
   }
-  function autoFill() {
-    if (!needBaseline()) { return Promise.resolve(false); }
+  function syncBaseline() {
     return loadBaseline().then(function (base) {
-      var jobs = [], filled = false;
+      var jobs = [], added = 0, refreshed = 0;
       KINDS.forEach(function (kind) {
         var remote = S.docs[kind] || [];
         var list = base[kind] || [];
-        /* 数量已足够就跳过；person_page 每次都检查字段是否完整 */
-        if (remote.length >= (MIN_COUNT[kind] || 0) && kind !== 'person_page') { return; }
-        var have = {};
+        var byId = {}, have = {};
+        list.forEach(function (x, i) { byId[docId(kind, x, i)] = x; });
         remote.forEach(function (d) { have[d.doc_id] = true; });
         var write = [];
-        /* 1) 云端缺的，补进来 */
-        list.forEach(function (x, i) {
-          var id = (kind === 'rating' || kind === 'person_page')
-            ? String(x.name) : String(x.id != null ? x.id : i);
-          if (!have[id]) { write.push({ doc_id: id, data: x, ord: i }); }
+        /* 1) 云端已有但停在旧基准：刷新成仓库最新内容 */
+        remote.forEach(function (d) {
+          var b = byId[d.doc_id];
+          if (!b) { return; }
+          var bs = (_baseSig[kind] || {})[d.doc_id] || sigOf(b);
+          var data = d.data || {};
+          if (data._seed === bs) { return; }
+          var next;
+          if (kind === 'person_page' && Array.isArray(data.stats) && data.stats.length) {
+            /* 已有完整正文的早期人物页：只补字段，不覆盖 bio */
+            next = clone(data);
+            next.region = data.region || b.region || '';
+            next.unit = data.unit || b.unit || '';
+            next.dan = data.dan || b.dan || '';
+          } else {
+            next = clone(b);
+          }
+          next._seed = bs;
+          write.push({ doc_id: d.doc_id, data: next, ord: d.ord });
+          refreshed += 1;
         });
-        /* 2) 云端已有但字段不全的（早期人物页只有 bio），补字段、不动正文 */
-        if (kind === 'person_page') {
-          var byId = {};
-          list.forEach(function (x) { byId[String(x.name)] = x; });
-          remote.forEach(function (d) {
-            var b = byId[d.doc_id];
-            if (!b) { return; }
-            var data = d.data || {};
-            if (Array.isArray(data.stats) && data.stats.length) { return; }
-            var merged = {};
-            Object.keys(data).forEach(function (k) { merged[k] = data[k]; });
-            merged.region = data.region || b.region || '';
-            merged.unit = data.unit || b.unit || '';
-            merged.dan = data.dan || b.dan || '';
-            merged.stats = b.stats || [];
-            write.push({ doc_id: d.doc_id, data: merged, ord: d.ord });
-          });
-        }
+        /* 2) 云端缺的：按仓库补进来 */
+        list.forEach(function (x, i) {
+          var id = docId(kind, x, i);
+          if (have[id]) { return; }
+          var seed = clone(x);
+          seed._seed = (_baseSig[kind] || {})[id] || sigOf(x);
+          write.push({ doc_id: id, data: seed, ord: i });
+          added += 1;
+        });
         if (!write.length) { return; }
-        filled = true;
-        msg('正在准备' + LABEL[kind] + '（' + write.length + ' 条），首次打开稍等…');
+        msg('正在同步' + LABEL[kind] + '（' + write.length + ' 条），稍等…');
         for (var s = 0; s < write.length; s += 40) {
           (function (chunk) {
             jobs.push(function () {
               return rpc('zbx_admin_save_docs', {
                 p_token: token(), p_kind: kind, p_rows: chunk
               }).then(function (res) {
-                if (!res || !res.ok) { throw new Error(LABEL[kind] + ' 准备失败'); }
+                if (!res || !res.ok) { throw new Error(LABEL[kind] + ' 同步失败'); }
               });
             });
           })(write.slice(s, s + 40));
         }
       });
-      if (!filled) { return false; }
+      if (!jobs.length) { return 0; }
       return jobs.reduce(function (p, fn) { return p.then(fn); }, Promise.resolve())
-        .then(function () { return true; });
-    }).catch(function (e) { S.fillErr = e; return false; });
+        .then(function () { return added + refreshed; });
+    }).catch(function (e) { S.fillErr = e; return 0; });
   }
 
   function renderStat() {

@@ -40,7 +40,7 @@
 
     var SITE = {
         title: '连珠杂箱',
-        sub: '连珠 · 五子棋'
+        sub: '文化 · 知识 · 棋理'
     };
 
     /* 站标：棋枰上的一子，页头与 favicon 共用同一套线条 */
@@ -81,6 +81,7 @@
         { text: '杂想', href: 'zaxiang.html' },
         { text: '杂豫', href: 'zayu.html' },
         { text: '杂技', href: 'zaji.html' },
+        { text: '学堂', href: 'xuetang.html' },
         { text: '关于', href: 'index.html#about' }
     ];
 

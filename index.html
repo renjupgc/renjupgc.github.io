@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>连珠杂箱</title>
-<meta name="description" content="连珠（五子棋）爱好者的工具箱，收录相关文章与比赛记录。">
+<meta name="description" content="连珠（五子棋）文化与知识学习资料站：规则、术语、棋理、源流、对局与语言学习，一并收好。">
 <!-- zbx:seo -->
 <link rel="canonical" href="https://renjupgc.github.io/">
 <meta property="og:site_name" content="连珠杂箱">
 <meta property="og:type" content="website">
 <meta property="og:title" content="连珠杂箱">
-<meta property="og:description" content="连珠（五子棋）爱好者的工具箱，收录相关文章与比赛记录。">
+<meta property="og:description" content="连珠（五子棋）文化与知识学习资料站：规则、术语、棋理、源流、对局与语言学习，一并收好。">
 <meta property="og:url" content="https://renjupgc.github.io/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="连珠杂箱">
-<meta name="twitter:description" content="连珠（五子棋）爱好者的工具箱，收录相关文章与比赛记录。">
+<meta name="twitter:description" content="连珠（五子棋）文化与知识学习资料站：规则、术语、棋理、源流、对局与语言学习，一并收好。">
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=0.31.1">
+<link rel="stylesheet" href="assets/style.css?v=1.0.0">
 <style data-zbx-page="home-lecture">
 /* 首页讲课模式入口 */
 .lec-entry{display:block;margin:18px 0 2px;padding:15px 18px;border:1px solid var(--gold);
@@ -34,6 +34,18 @@
 /* 全站搜索：结果分组小标签 */
 .hs-g{display:inline-block;min-width:42px;font:600 11px var(--sans);color:var(--gold-deep);letter-spacing:.06em}
 .hs-item.is-doc .hs-s{font-family:var(--sans);font-size:12px}
+/* 知识入口：把学习路径放在动态之前 */
+.home-knowledge{margin:26px 0 30px}
+.home-knowledge-sub{margin:-6px 0 16px;color:var(--ink-3);font:14px/1.7 var(--sans)}
+.home-knowledge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-knowledge-grid a{display:block;padding:16px 16px 15px;text-decoration:none;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  transition:transform .18s ease,border-color .18s ease}
+.home-knowledge-grid a:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--gold)}
+.home-knowledge-grid b{display:block;font:600 16px/1.5 var(--serif);color:var(--ink)}
+.home-knowledge-grid span{display:block;margin-top:5px;font:12.5px/1.6 var(--sans);color:var(--ink-3)}
+@media(max-width:760px){.home-knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.home-knowledge-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -49,7 +61,7 @@
             <div class="hero-copy">
                 <p class="eyebrow">连珠 · 五子棋</p>
                 <h1 class="hero-title">连珠杂箱</h1>
-                <p class="hero-desc">连珠爱好者们的百宝箱，收录相关文章与比赛记录。</p>
+                <p class="hero-desc">不止于对局：把连珠的规则、源流、棋理与表达，整理成一处可查可学的资料馆。</p>
 
                 <!-- 棋手搜索：索引在 assets/players.js，脚本见本页末尾 -->
                 <div class="hero-search" id="player-search">
@@ -62,32 +74,35 @@
                             </svg>
                         </span>
                         <input class="hs-input" type="search" inputmode="search"
-                               placeholder="搜索棋手、文章或赛事" aria-label="全站搜索"
+                               placeholder="搜索棋手、术语、文章或赛事" aria-label="全站搜索"
                                aria-autocomplete="list" aria-controls="hs-panel">
                         <button class="hs-btn" type="submit">搜索</button>
                     </form>
                     <div class="hs-panel" id="hs-panel" role="listbox" aria-label="搜索结果"></div>
-                    <p class="hs-tip">输入姓名、文章标题或赛事名称，回车直达。</p>
+                    <p class="hs-tip">输入姓名、术语、文章标题或赛事名称，回车直达。</p>
                 </div>
 
-                <a class="lec-entry" href="lecture.html">
-                    <span class="lec-entry-tag">讲课模式</span>
-                    <b>要开课了？五手两打、禁手、开局，一页一个模块</b>
-                    <span class="lec-entry-sub">大棋盘、边讲边点，投影和触控屏都能用 →</span>
+                <a class="lec-entry" href="xuetang.html">
+                    <span class="lec-entry-tag">连珠学堂</span>
+                    <b>从规则、术语到开局与棋形，按次序把连珠学明白</b>
+                    <span class="lec-entry-sub">一处收拢学习入口，点开就能读、能练 →</span>
                 </a>
 
                 <div class="hero-links">
+                    <a class="hero-link" href="xuetang.html">
+                        <b>学堂</b><span>规则与棋理</span>
+                    </a>
                     <a class="hero-link" href="zalun.html">
-                        <b>杂论</b><span>赛后记与随笔</span>
+                        <b>杂论</b><span>思辨与随笔</span>
                     </a>
                     <a class="hero-link" href="zashi.html">
-                        <b>杂史</b><span>赛事报道</span>
+                        <b>杂史</b><span>源流与纪事</span>
                     </a>
                     <a class="hero-link" href="zayu.html">
-                        <b>杂豫</b><span>赛事与对局</span>
+                        <b>杂豫</b><span>棋谱与档案</span>
                     </a>
                     <a class="hero-link" href="zaji.html">
-                        <b>杂技</b><span>连珠工具箱</span>
+                        <b>杂技</b><span>学习工具</span>
                     </a>
                 </div>
             </div>
@@ -110,9 +125,20 @@
             </div>
         </section>
 
+        <section class="home-knowledge" aria-label="知识入口">
+            <h2>从这里读起</h2>
+            <p class="home-knowledge-sub">连珠先是一门学问，再是一场比赛。挑一条线进去，慢慢读。</p>
+            <div class="home-knowledge-grid">
+                <a href="xuetang.html"><b>连珠学堂</b><span>规则 · 术语 · 开局 · 棋形，按顺序学</span></a>
+                <a href="zaji/english.html"><b>连珠英语</b><span>高频重点词与阅读题库，边读边认词</span></a>
+                <a href="zaji/terms.html"><b>术语对照</b><span>把行话讲清楚，读棋谱不再卡住</span></a>
+                <a href="zashi.html"><b>杂史</b><span>棋坛旧闻与源流，附原文出处</span></a>
+            </div>
+        </section>
+
         <!-- 滚动公告：新闻正文只写一遍，多出来的复本由页脚脚本按视口宽度补齐 -->
-        <section class="news-ticker" aria-label="赛事公告">
-            <span class="nt-label">公告</span>
+        <section class="news-ticker" aria-label="站内动态">
+            <span class="nt-label">动态</span>
             <div class="nt-viewport">
                 <div class="nt-track">
                     <a class="nt-item" href="zayu/t121.html">河南省第六届全国智力运动会集训队选拔赛将于11月27日至11月29日在郑州举办</a>
@@ -121,7 +147,8 @@
         </section>
 
         <section>
-            <h2>最近更新</h2>
+            <h2>馆藏新篇</h2>
+            <p class="home-knowledge-sub">赛事纪事与人物故事照旧留存，作为史料与读本，不只是比分。</p>
             <ul class="post-list">
                 <li>
                     <a href="posts/2026-luoyang-jinqiu.html">金秋对弈，棋竞桂冠——2026金秋五子棋棋王海选赛王府井站圆满落幕</a>
@@ -168,7 +195,7 @@
 
         <section class="about" id="about">
             <h2>关于</h2>
-            <p>连珠杂箱是连珠（五子棋）个人整理站：文章汇编各公众号的赛事报道与赛后记，成绩表、对局记录与等级分依据比赛资料整理，供棋友查阅。</p>
+            <p>连珠杂箱是一份个人整理的连珠知识档案：规则与术语、棋理与源流、对局与人物、文章与译读，按可查、可学、可复盘的次序摆放。比分与名次只是其中一层，落子背后的道理和来路更值得留下。</p>
             <p>站内文字与图片版权归原作者所有，引用请注明出处。</p>
         </section>
 
@@ -176,7 +203,7 @@
 
 </div>
 
-<script src="assets/layout.js?v=0.31.1"></script>
+<script src="assets/layout.js?v=1.0.0"></script>
 <script>
 (function () {
     'use strict';

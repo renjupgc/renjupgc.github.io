@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>胜率与落子预测 - 连珠杂箱</title>
-<meta name="description" content="赛前与赛中同一模型：给出两位棋手的胜平负概率与下一手概率分布（含开局交换动作），空棋盘即赛前预测。">
+<meta name="description" content="依据等级分与对局记录，给出对局倾向与下一手概率分布（含开局交换动作）；空棋盘即从零起算。">
 <!-- zbx:seo -->
 <link rel="canonical" href="https://renjupgc.github.io/yuce.html">
 <meta property="og:site_name" content="连珠杂箱">
 <meta property="og:type" content="website">
 <meta property="og:title" content="胜率与落子预测">
-<meta property="og:description" content="赛前与赛中同一模型：给出两位棋手的胜平负概率与下一手概率分布（含开局交换动作），空棋盘即赛前预测。">
+<meta property="og:description" content="依据等级分与对局记录，给出对局倾向与下一手概率分布（含开局交换动作）；空棋盘即从零起算。">
 <meta property="og:url" content="https://renjupgc.github.io/yuce.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="胜率与落子预测">
-<meta name="twitter:description" content="赛前与赛中同一模型：给出两位棋手的胜平负概率与下一手概率分布（含开局交换动作），空棋盘即赛前预测。">
+<meta name="twitter:description" content="依据等级分与对局记录，给出对局倾向与下一手概率分布（含开局交换动作）；空棋盘即从零起算。">
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=0.31.1">
+<link rel="stylesheet" href="assets/style.css?v=1.0.0">
 <style>
 /* 胜率与落子预测 —— 页内切换 */
 .pc-tabs {
@@ -399,7 +399,7 @@
 
 </div>
 
-<script src="assets/layout.js?v=0.31.1"></script>
+<script src="assets/layout.js?v=1.0.0"></script>
 <script>
 (function () {
     'use strict';
@@ -410,7 +410,7 @@
         if (window.ZBX_PREDICT || window.__zbxPredictLoading) { return; }
         window.__zbxPredictLoading = 1;
         var s = document.createElement('script');
-        s.src = 'assets/predict.js?v=0.31.1';
+        s.src = 'assets/predict.js?v=1.0.0';
         s.onload = function () { if (window.ZBX_WP_INIT) { window.ZBX_WP_INIT(); } };
         document.head.appendChild(s);
     }
@@ -429,7 +429,7 @@
     }
 })();
 </script>
-<script src="assets/predict-app.js?v=0.31.1"></script>
+<script src="assets/predict-app.js?v=1.0.0"></script>
 <script>
 (function () {
     'use strict';
