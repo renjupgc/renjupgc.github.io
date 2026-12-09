@@ -12,8 +12,11 @@
 
 格式用「数组的数组」而不是对象，省掉一半键名，4500 词的体积能压到 200 KB 上下：
 
-    {name, count, words: [[词, 音标, 释义], ...]}            四级
-    {name, count, words: [[词, 音标, 释义, 分类, 例句], ...]}  术语
+    {name, count, words: [[词, 音标, 释义, 标记, 词频序], ...]}  四级（H=高频 K=重点）
+    {name, count, words: [[词, 音标, 释义, 分类, 例句], ...]}     术语
+
+    高频 / 重点来自 data/english/cet4_focus.json：常用词频前 1200 标 H，
+    1201–3000 与人工整理的考点词标 K；词频序留作排序用。
 
 用法：
     python tools/build_english_words.py
@@ -24,6 +27,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_CET4 = os.path.join(ROOT, 'data', 'english', 'cet4.txt')
+SRC_FOCUS = os.path.join(ROOT, 'data', 'english', 'cet4_focus.json')
 SRC_RENJU = os.path.join(ROOT, 'data', 'english', 'renju_terms.json')
 OUT_CET4 = os.path.join(ROOT, 'assets', 'words-cet4.js')
 OUT_RENJU = os.path.join(ROOT, 'assets', 'words-renju.js')
@@ -74,6 +78,29 @@ def parse_cet4():
     return [merged[k] for k in order], dropped
 
 
+def apply_focus(cet4):
+    """给四级词条追加 [标记, 词频序]：H 高频，K 重点，空串为普通词。"""
+    with open(SRC_FOCUS, encoding='utf-8') as f:
+        focus = json.load(f)
+    rank = focus.get('rank', {})
+    extra = set(focus.get('keyExtra', []))
+    hi = int(focus.get('highRank', 1200))
+    key = int(focus.get('keyRank', 3000))
+    n_hi = n_key = 0
+    for row in cet4:
+        w = row[0].lower()
+        r = int(rank.get(w, 0) or 0)
+        flag = ''
+        if r and r <= hi:
+            flag = 'H'
+            n_hi += 1
+        elif (r and r <= key) or w in extra:
+            flag = 'K'
+            n_key += 1
+        row.extend([flag, r])
+    return n_hi, n_key
+
+
 def parse_renju():
     with open(SRC_RENJU, encoding='utf-8') as f:
         rows = json.load(f)
@@ -96,6 +123,7 @@ def write_js(path, var, name, words, extra=None):
 
 def main():
     cet4, dropped = parse_cet4()
+    n_hi, n_key = apply_focus(cet4)
     renju = parse_renju()
     n1 = write_js(OUT_CET4, 'ZBX_WORDS_CET4', '大学英语四级大纲词汇', cet4,
                   {'source': '《大学英语四级考试大纲》词汇表'})
@@ -107,6 +135,7 @@ def main():
     n3 = write_js(OUT_READING, 'ZBX_READING', reading['name'], reading['passages'],
                   {'source': reading.get('source', '')})
     print('四级 %d 词 -> %s（%.1f KB）' % (len(cet4), os.path.relpath(OUT_CET4, ROOT), n1 / 1024))
+    print('  其中高频 %d 词、重点 %d 词' % (n_hi, n_key))
     print('术语 %d 条 -> %s（%.1f KB）' % (len(renju), os.path.relpath(OUT_RENJU, ROOT), n2 / 1024))
     print('阅读 %d 篇 -> %s（%.1f KB）' % (len(reading['passages']), os.path.relpath(OUT_READING, ROOT), n3 / 1024))
     if dropped:
