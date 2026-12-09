@@ -1,7 +1,7 @@
 {
   "name": "五子棋英语阅读",
-  "count": 18,
-  "source": "renju.net / RIF International Rules of Renju",
+  "count": 21,
+  "source": "renju.net / RIF 规则文章 ＋ 新东方在线公开的大学英语四级阅读题库文章",
   "passages": [
     {
       "id": "r01",
@@ -1857,6 +1857,314 @@
           "entry list",
           "报名表"
         ]
+      ]
+    },
+    {
+      "id": "c01",
+      "title": "Women's Roles in Indonesian Ethnic Communities",
+      "topic": "四级真题",
+      "source": "新东方在线·英语四级阅读真题及答案（公开题库页）；原文明显拼写错误已校正（42）",
+      "level": "CET-4",
+      "text": [
+        "In many traditional societies a woman's role is restricted to that of mother, and she is confined to family and household activities, including helping out in the field and market. In some ethnic communities in Indonesia, even today, women are supposed to do the hard labor in the rice fields, while men take it easy in their coffee shops.",
+        "When I visited the island of Timor in eastern Indonesia in 1987, I was told by friends that in the interior of the islands, where roads are still non-existent, villagers traveled to market either on foot or on horseback. It was a common sight to see the husband riding a horse, with his wife walking behind him carrying a heavy bundle of produce on her head to the market. On the island of Alor, also in eastern Indonesia, I met an old man aged about 80 years, proudly boasting to me that he had nine wives. But you are a Catholic, I said to him. How could you have nine wives? He smiled, and said: I married only once in church, but the other eight wives I married according to our traditional laws. In many ethnic communities in Indonesia the good wife is one who obeys her husband, who does not go around gossiping, who cleans her home and cooks good food for the family, who is diligent in the field, who does not visit friends too much, and who gives birth to lots of children, especially boys.",
+        "In Indonesia many years ago the wives of government workers or members of the armed forces were organized into women's organizations. The leadership of these women's organizations was set up according to the hierarchical positions of their husbands. For example, the organization of wives of government ministry personnel would automatically have as its chairperson the wife of the minister at the national level, and the chairperson of the provincial organization would be the wife of the governor, and so on down to the lower administrative levels. It is amazing how a woman who may have an interest in being a leader nevertheless automatically becomes a chairperson because of the official position of her husband. When the husband is no longer minister or governor, she also automatically loses her position. Many of these women have complained to me that they feel this is a straitjacket imposed on them, but they feel they have to accept the role for the sake of safeguarding their husbands' careers."
+      ],
+      "gloss": [
+        [
+          "be restricted to",
+          "被限制在"
+        ],
+        [
+          "be confined to",
+          "被局限在"
+        ],
+        [
+          "ethnic community",
+          "族群，民族社群"
+        ],
+        [
+          "hierarchical",
+          "等级制度的"
+        ],
+        [
+          "straitjacket",
+          "束缚，约束物"
+        ],
+        [
+          "for the sake of",
+          "为了"
+        ],
+        [
+          "safeguard",
+          "维护，保障"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "In some ethnic districts in Indonesia women should ______.",
+          "options": [
+            "do household activities",
+            "give birth to children",
+            "do the hard labor in the fields",
+            "all of the above"
+          ],
+          "a": 3,
+          "why": "第一段与第二段分别提到家务、生育和田间重活，三项都包括，故选 D。"
+        },
+        {
+          "q": "In the second paragraph, \"roads\" means ______.",
+          "options": [
+            "some roads",
+            "highways",
+            "country roads",
+            "heavy roads"
+          ],
+          "a": 1,
+          "why": "文中说内陆道路尚不存在，村民只能步行或骑马，此处 roads 指可供车马通行的公路（highways），而非一般小径。"
+        },
+        {
+          "q": "What does the question \"How could you have nine wives?\" imply?",
+          "options": [
+            "The old man is too old to have nine wives.",
+            "The old man shouldn't have had nine wives.",
+            "The old man could marry only once because he is a member of the Church of Rome.",
+            "The old man could have only one wife for he is a Christian."
+          ],
+          "a": 2,
+          "why": "作者以天主教徒身份提出质疑， imply 的是按教会规定只能娶一次；老人自己也说只在教堂结了一次婚。"
+        },
+        {
+          "q": "Which of the following is NOT TRUE according to Paragraph 3?",
+          "options": [
+            "Women's organizations were set up in government administrative levels and the armed forces.",
+            "The head of a provincial women's organization must be the wife of the governor.",
+            "All the leaders of women's organizations enjoyed their roles.",
+            "The wife of a governor loses her leading position for the sake of her husband."
+          ],
+          "a": 2,
+          "why": "末句说许多女性抱怨这是一种束缚，并非人人都乐在其中，故 C 与原文不符。"
+        },
+        {
+          "q": "The closest restatement of the last sentence is ______.",
+          "options": [
+            "many women would hate to be chairperson without considering their husbands' careers",
+            "many governors' wives complain they have to accept the chairperson roles",
+            "many women are forced to become leaders of women's organizations to protect their husbands' professions",
+            "many governors' wives feel it necessary to accept the roles"
+          ],
+          "a": 2,
+          "why": "straitjacket 与 for the sake of safeguarding their husbands' careers 表明她们是为了丈夫的前途被迫接受角色。"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "title": "What Makes People Happy?",
+      "topic": "四级真题",
+      "source": "新东方在线·英语四级阅读真题及答案（公开题库页）；原文明显拼写错误已校正（44）",
+      "level": "CET-4",
+      "text": [
+        "Happiness can be described as a positive mood and a pleasant state of mind. According to recent polls, sixty to seventy percent of Americans consider themselves to be moderately happy and one in twenty persons feels very unhappy. Psychologists have been studying the factors that contribute to happiness. It is not predictable, nor is a person in an apparently ideal situation necessarily happy. The ideal situation may have little to do with his actual feelings.",
+        "A good education and income are usually considered necessary for happiness. Though both may contribute, they are only chief factors if the person is seriously undereducated or actually suffering from lack of physical needs.",
+        "The rich are not likely to be happier than the middle-income group or even those with very low incomes. People with college educations are somewhat happier than those who did not graduate from high school, and it is believed that this is mainly because they have more opportunity to control their lives. Yet people with a high income and a college education may be less happy than those with the same income and no college education.",
+        "Poor health does not rule out happiness except for the severely disabled or those in pain. Learning to cope with a health problem can contribute to happiness. Those with a good sex life are happier in general, but those who have a loving, affectionate relationship are happier than those who rely on sex alone. Love has a higher correlation with happiness than any other factor.",
+        "It should be noted that people quickly get used to what they have, and they are happiest when they feel they are increasing their level no matter where it stands at a given time. Children whose parents were happily married have happier childhoods but are not necessarily happier adults.",
+        "The best formula for happiness is to be able to develop the ability to tolerate frustration, to have a personal involvement and commitment, and to develop self-confidence and self-esteem."
+      ],
+      "gloss": [
+        [
+          "moderately",
+          "适度地"
+        ],
+        [
+          "predictable",
+          "可预测的"
+        ],
+        [
+          "contribute to",
+          "有助于"
+        ],
+        [
+          "rule out",
+          "排除"
+        ],
+        [
+          "affectionate",
+          "充满深情的"
+        ],
+        [
+          "correlation",
+          "相关性"
+        ],
+        [
+          "tolerate frustration",
+          "忍受挫折"
+        ],
+        [
+          "self-esteem",
+          "自尊"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "It can be inferred from the passage that ______.",
+          "options": [
+            "happiness is predictable",
+            "a person in an apparently ideal situation must be happy",
+            "the rich are likely to be happier than the middle-income group",
+            "happiness is not necessarily connected to one's social situation"
+          ],
+          "a": 3,
+          "why": "首段明确说理想处境与真实感受关系不大，且不可预测，故 D 是合理推断。"
+        },
+        {
+          "q": "People with college education ______.",
+          "options": [
+            "are not happier than those with only a high school education",
+            "are much happier than those who did not graduate from high school",
+            "have less opportunity to control their lives",
+            "have more opportunity to control their lives"
+          ],
+          "a": 3,
+          "why": "第三段说大学教育者略快乐些，主要因为能更多地掌控自己的生活；somewhat 不等于 much。"
+        },
+        {
+          "q": "According to the article, happiness greatly depends on ______.",
+          "options": [
+            "a happy childhood",
+            "great wealth",
+            "a feeling that conditions are getting better",
+            "a college degree"
+          ],
+          "a": 2,
+          "why": "第五段说人在感到自己的状况不断提升时最快乐，故选 C。"
+        },
+        {
+          "q": "Which is most likely to contribute to happiness?",
+          "options": [
+            "Being exceptionally good-looking.",
+            "Having a loving, affectionate relationship.",
+            "Having a well-paid job.",
+            "Meeting lots of people."
+          ],
+          "a": 1,
+          "why": "第四段说爱与幸福感的相关性高于其他任何因素。"
+        },
+        {
+          "q": "Which feeling is most likely found in happy people?",
+          "options": [
+            "Having self-esteem.",
+            "Being sure of keeping everything.",
+            "Never being jealous.",
+            "Knowing how to be charming."
+          ],
+          "a": 0,
+          "why": "末段把自尊（self-esteem）列为幸福公式的要素。"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "title": "Snowblindness and How to Overcome It",
+      "topic": "四级真题",
+      "source": "新东方在线·英语四级阅读真题及答案（公开题库页）；原文明显拼写错误已校正（35）",
+      "level": "CET-4",
+      "text": [
+        "Many people believe the glare from snow causes snowblindness. Yet, dark glasses or not, they find themselves suffering from headaches and watering eyes, and even snowblindness, when exposed to several hours of snow light.",
+        "The United States Army has now determined that glare from snow does not cause snowblindness in troops in a snow-covered country. Rather, a man's eyes frequently find nothing to focus on in a broad expanse of barren snow-covered terrain. So his gaze continually shifts and jumps back and forth over the entire landscape in search of something to look at. Finding nothing, hour after hour, the eyes never stop searching and the eyeballs become sore and the eye muscles ache. Nature offsets this irritation by producing more fluid which covers the eyeball. The fluid covers the eyeball in increasing quantity until vision blurs, then is obscured, and the result is total, even though temporary, snowblindness.",
+        "Experiments led the Army to a simple method of overcoming this problem. Scouts ahead of a main body of troops are trained to shake snow from evergreen bushes, creating a dotted line as they cross completely snow-covered landscape. Even the scouts themselves throw lightweight, dark-colored objects ahead on which they too can focus. The men following can then see something. Their gaze is arrested. Their eyes focus on a bush and, having found something to see, stop scouring the snow-blanketed landscape. By focusing their attention on one object at a time, the men can cross the snow without becoming hopelessly snowblind or lost. In this way the problem of crossing a solid white terrain is overcome."
+      ],
+      "gloss": [
+        [
+          "glare",
+          "刺眼的光"
+        ],
+        [
+          "snowblindness",
+          "雪盲症"
+        ],
+        [
+          "barren",
+          "贫瘠的，荒芜的"
+        ],
+        [
+          "offset",
+          "抵消，补偿"
+        ],
+        [
+          "irritation",
+          "刺激，不适"
+        ],
+        [
+          "blur",
+          "使模糊"
+        ],
+        [
+          "evergreen",
+          "常青树"
+        ],
+        [
+          "scout",
+          "侦察兵"
+        ]
+      ],
+      "questions": [
+        {
+          "q": "To prevent headaches, watering eyes and blindness caused by glare from snow, dark glasses are ______.",
+          "options": [
+            "indispensable",
+            "useful",
+            "ineffective",
+            "available"
+          ],
+          "a": 2,
+          "why": "首段说戴不戴墨镜都会出现症状，说明墨镜并不能解决问题。"
+        },
+        {
+          "q": "When the eyes are sore, tears are produced to ______.",
+          "options": [
+            "clear the vision",
+            "remedy snowblindness",
+            "ease the irritation",
+            "loosen the muscles"
+          ],
+          "a": 2,
+          "why": "第二段明确说分泌眼泪是自然对身体不适（irritation）的补偿反应。"
+        },
+        {
+          "q": "Snowblindness may be avoided by ______.",
+          "options": [
+            "concentrating on the solid white terrain",
+            "searching for something to look at in snow-covered terrain",
+            "providing the eyes with something to focus on",
+            "covering the eyeballs with fluid"
+          ],
+          "a": 2,
+          "why": "最后一段的做法就是让眼睛有一个可聚焦的物体。"
+        },
+        {
+          "q": "The scouts shake snow from evergreen bushes in order to ______.",
+          "options": [
+            "give the men behind something to see",
+            "beautify the landscape",
+            "warm themselves in the cold",
+            "prevent the men behind from losing their way"
+          ],
+          "a": 0,
+          "why": "扫落雪形成虚线，是为了让后面的人有东西可看、可聚焦。"
+        },
+        {
+          "q": "A suitable title for this passage would be ______.",
+          "options": [
+            "Snowblindness and how to overcome it",
+            "Nature's cure for snowblindness",
+            "Soldiers in the snow",
+            "Snow vision"
+          ],
+          "a": 0,
+          "why": "全文先解释雪盲成因，再给出军队的克服办法，A 覆盖最完整。"
+        }
       ]
     }
   ]
