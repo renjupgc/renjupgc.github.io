@@ -6031,6 +6031,42 @@ table.ratings .r-name a:hover {
     border-radius: 999px;
 }
 
+.en-focus {
+    display: inline-block;
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    font-family: var(--sans);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+    vertical-align: 1px;
+}
+
+.en-focus-high {
+    color: var(--gold-deep);
+    background: var(--gold-tint);
+    border: 1px solid rgba(176, 141, 87, 0.28);
+}
+
+.en-focus-key {
+    color: var(--loss);
+    background: rgba(77, 114, 86, 0.1);
+    border: 1px solid rgba(77, 114, 86, 0.22);
+}
+
+.en-row-w .en-focus {
+    margin-right: 7px;
+    vertical-align: 2px;
+}
+
+.en-src-line {
+    margin: -4px 0 12px;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--faint);
+}
+
 .en-box {
     font-family: var(--sans);
     font-size: 11px;
