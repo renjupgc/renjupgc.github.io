@@ -150,7 +150,10 @@
         }
         if (cet && cet.words) {
             cet.words.forEach(function (r) {
-                list.push({ k: 'c:' + r[0], w: r[0], ph: r[1], tr: r[2], tag: '四级', bk: 'cet4', ex: '' });
+                list.push({
+                    k: 'c:' + r[0], w: r[0], ph: r[1], tr: r[2], tag: '四级', bk: 'cet4', ex: '',
+                    f: r[3] || '', rank: r[4] || 0
+                });
             });
         }
         WORDS = list;
@@ -174,6 +177,25 @@
         buildWords();
         var c = { all: WORDS.length, cet4: 0, renju: 0 };
         WORDS.forEach(function (w) { c[w.bk] += 1; });
+        return c;
+    }
+
+    function focusLabel(w) {
+        if (!w || !w.f) { return ''; }
+        return w.f === 'H' ? '高频' : (w.f === 'K' ? '重点' : '');
+    }
+
+    function focusHtml(w) {
+        var s = focusLabel(w);
+        if (!s) { return ''; }
+        return '<span class="en-focus en-focus-' + (w.f === 'H' ? 'high' : 'key') + '" title="'
+            + (w.f === 'H' ? '常用词频前 1200' : '四级重点考点词') + '">' + s + '</span>';
+    }
+
+    function focusCounts() {
+        buildWords();
+        var c = { high: 0, key: 0 };
+        WORDS.forEach(function (w) { if (w.f === 'H') { c.high += 1; } else if (w.f === 'K') { c.key += 1; } });
         return c;
     }
 
@@ -201,7 +223,7 @@
 
     function blankData() {
         return {
-            v: 4, book: 'all', dir: 'en2cn', goal: 20, speech: 1, rate: 0.95,
+            v: 5, book: 'all', dir: 'en2cn', goal: 20, speech: 1, rate: 0.95, focusOnly: 0,
             cards: {}, days: {}, reading: {},
             rev: 0, updatedMs: 0, created: today(), updated: today()
         };
@@ -210,7 +232,7 @@
     function normalizeEnData(d) {
         if (!d || typeof d !== 'object') { return blankData(); }
         var base = blankData();
-        ['book', 'dir', 'goal', 'speech', 'rate'].forEach(function (k) {
+        ['book', 'dir', 'goal', 'speech', 'rate', 'focusOnly'].forEach(function (k) {
             if (d[k] == null) { d[k] = base[k]; }
         });
         if (!d.cards || typeof d.cards !== 'object') { d.cards = {}; }
@@ -236,40 +258,83 @@
         });
         if (!d.rev) { d.rev = 0; }
         if (!d.updatedMs) { d.updatedMs = 0; }
-        d.v = 4;
+        d.v = 5;
         return d;
     }
 
     function progMod() { return window.ZBX_PROGRESS || null; }
 
-    function loadData(name) {
-        var gp = progMod();
-        if (gp && typeof gp.englishData === 'function') {
-            var cloud = gp.englishData();
-            if (cloud && typeof cloud === 'object') { return normalizeEnData(cloud); }
-        }
+    function readLocal(name) {
         var raw = storeGet(K_PROG + name);
-        if (!raw) { return blankData(); }
-        var local = null;
-        try { local = JSON.parse(raw); } catch (err) { local = null; }
-        return normalizeEnData(local);
+        if (!raw) { return null; }
+        try { return normalizeEnData(JSON.parse(raw)); } catch (err) { return null; }
+    }
+
+    function stampOf(d) {
+        return { ms: Number(d && d.updatedMs) || 0, rev: Number(d && d.rev) || 0 };
+    }
+
+    function isNewer(a, b) {
+        var x = stampOf(a), y = stampOf(b);
+        return x.ms > y.ms || (x.ms === y.ms && x.rev > y.rev);
+    }
+
+    /* 本地缓存和云端都要看：云端可能是旧档、还没拉下来，或者被别的标签页覆盖。
+       谁更新用谁，并把较新的一份同步回另一边，避免「打开就被清空」。 */
+    function loadData(name) {
+        var local = readLocal(name);
+        var gp = progMod();
+        var cloud = null;
+        if (gp && typeof gp.englishData === 'function') {
+            try {
+                var c = gp.englishData();
+                if (c && typeof c === 'object') { cloud = normalizeEnData(c); }
+            } catch (err) { cloud = null; }
+        }
+        if (!local && !cloud) { return blankData(); }
+        if (!cloud) {
+            try { if (gp && typeof gp.setEnglishData === 'function') { gp.setEnglishData(local); } } catch (err) { /* 云端稍后再试 */ }
+            return local;
+        }
+        if (!local) {
+            try { storeSet(K_PROG + name, JSON.stringify(cloud)); } catch (err) { /* 只读模式 */ }
+            return cloud;
+        }
+        if (isNewer(local, cloud)) {
+            try { if (gp && typeof gp.setEnglishData === 'function') { gp.setEnglishData(local); } } catch (err) { /* 云端稍后再试 */ }
+            return local;
+        }
+        try { storeSet(K_PROG + name, JSON.stringify(cloud)); } catch (err) { /* 只读模式 */ }
+        return cloud;
     }
 
     var saveTimer = null;
+    var savePending = false;
     var quotaWarned = false;
 
     function writeData(payload) {
+        /* 先落本机：哪怕云端未登录、网络断了、用户立刻关页，进度也留得住。 */
+        var okLocal = storeSet(K_PROG + state.user, payload);
+        var okCloud = false;
         var gp = progMod();
         if (gp && typeof gp.setEnglishData === 'function') {
             try {
                 gp.setEnglishData(JSON.parse(payload));
-                return;
-            } catch (err) { /* 落到本机缓存 */ }
+                okCloud = true;
+            } catch (err) { okCloud = false; }
         }
-        if (storeSet(K_PROG + state.user, payload)) { return; }
-        if (quotaWarned) { return; }
-        quotaWarned = true;
-        toast('进度暂时没能保存，请检查网络后重试');
+        if (!okLocal && !okCloud && !quotaWarned) {
+            quotaWarned = true;
+            toast('进度暂时没能保存，请检查浏览器存储或网络后重试');
+        }
+    }
+
+    function flushSave() {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        if (!savePending || !state.user || !state.data) { return; }
+        savePending = false;
+        writeData(JSON.stringify(state.data));
     }
 
     function saveData(now) {
@@ -277,10 +342,14 @@
         state.data.updated = today();
         state.data.rev = (state.data.rev || 0) + 1;
         state.data.updatedMs = Date.now();
-        var payload = JSON.stringify(state.data);
-        if (now) { writeData(payload); return; }
+        if (now) {
+            savePending = true;
+            flushSave();
+            return;
+        }
+        savePending = true;
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(function () { writeData(payload); }, 250);
+        saveTimer = setTimeout(flushSave, 250);
     }
 
     /* ---------- 卡片与统计口径 ---------- */
@@ -354,9 +423,15 @@
     function newKeys(limit) {
         if (limit <= 0) { return []; }
         var pool = bookWords(state.data.book).filter(function (w) {
-            return !isOwned(w.k) && (!state.data.cards[w.k] || !state.data.cards[w.k].n);
+            if (isOwned(w.k) || (state.data.cards[w.k] && state.data.cards[w.k].n)) { return false; }
+            /* 开启「优先高频重点」后，新词只从标记过的词里拿；到期的旧词照常复习。 */
+            if (state.data.focusOnly && !w.f) { return false; }
+            return true;
         });
         pool = seededShuffle(pool, (state.user || '') + today());
+        if (state.data.focusOnly) {
+            pool.sort(function (a, b) { return (a.f === 'H' ? 0 : 1) - (b.f === 'H' ? 0 : 1); });
+        }
         return pool.slice(0, limit).map(function (w) { return w.k; });
     }
 
@@ -637,6 +712,7 @@
             + [['all', '全部 ' + counts.all], ['cet4', '四级 ' + counts.cet4], ['renju', '连珠术语 ' + counts.renju]].map(function (o) {
                 return '<option value="' + o[0] + '"' + (d.book === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
             }).join('') + '</select></label>'
+            + '  <label class="en-row en-row-sw"><span>优先高频重点</span><input type="checkbox" data-act="set" data-key="focusOnly"' + (d.focusOnly ? ' checked' : '') + '></label>'
             + '  <label class="en-row"><span>卡片方向</span><select data-act="set" data-key="dir">'
             + [['en2cn', '英 → 中'], ['cn2en', '中 → 英'], ['mix', '随机混合']].map(function (o) {
                 return '<option value="' + o[0] + '"' + (d.dir === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -683,6 +759,7 @@
         var ms = masteredCount();
         var total = bookWords(state.data.book).length;
         var acc = accuracy();
+        var fc = focusCounts();
         return ''
             + '<div class="en-num"><b>' + (due == null ? dueKeys().length : due) + '</b><span>待复习</span></div>'
             + '<div class="en-num"><b>' + learnedCount() + '</b><span>已学</span></div>'
@@ -690,6 +767,7 @@
             + '<div class="en-num"><b>' + streak() + '</b><span>连续天数</span></div>'
             + '<div class="en-prog"><i style="width:' + Math.min(100, ms / Math.max(1, total) * 100).toFixed(1) + '%"></i></div>'
             + '<p class="en-prog-text">词库 ' + total + ' 词，掌握 ' + ms + '（' + acc.pct + '% 正确率）'
+            + ' · 高频 ' + fc.high + ' / 重点 ' + fc.key
             + ' · 阅读 ' + Object.keys(state.data.reading || {}).length + '/' + articles().length + ' 篇</p>';
     }
 
@@ -812,6 +890,7 @@
             + (item.again ? ' · 回头再看' : '') + '</p>'
             + '<div class="en-card' + (state.flipped ? ' is-back' : '') + '" data-act="flip" role="button" tabindex="0">'
             + '  <div class="en-card-top"><span class="en-badge">' + esc(w.tag) + '</span>'
+            + '    ' + focusHtml(w)
             + '    <span class="en-box">' + badge + lapse + '</span></div>'
             + '  <div class="en-face">' + front + (state.flipped ? '<hr class="en-rule">' + back + extra : '') + '</div>'
             + '  <div class="en-hint">' + (state.flipped ? '记住了按 3，拿不准按 2，没见过按 1，太熟按 4，已掌握按 5' : '想一下，再翻面（空格）') + '</div>'
@@ -1420,6 +1499,9 @@
             if (f === 'doing') { return st === 'doing'; }
             if (f === 'done') { return st === 'done'; }
             if (f === 'mist') { return !!mist[w.k]; }
+            if (f === 'high') { return w.f === 'H'; }
+            if (f === 'key') { return w.f === 'K'; }
+            if (f === 'focus') { return !!w.f; }
             return true;
         });
     }
@@ -1428,6 +1510,7 @@
         var rows = [
             ['音标', w.ph ? '/' + w.ph + '/' : '—'],
             ['释义', w.tr],
+            ['标记', focusLabel(w) ? (focusLabel(w) + (w.rank ? '（常用词频第 ' + w.rank + ' 位）' : '（考点词）')) : '普通词'],
             ['状态', statusOf(w.k)[1]],
             ['下次复习', c && c.mastered ? '已永久掌握，不再排课' : (c && c.n ? dueText(c) + '（间隔 ' + (c.iv || 1) + ' 天）' : '还没学')],
             ['答对 / 答错', c ? (c.ok || 0) + ' / ' + (c.bad || 0) : '0 / 0'],
@@ -1456,7 +1539,7 @@
             var c = state.data.cards[w.k];
             return '<li class="en-row-item' + (open ? ' is-open' : '') + '">'
                 + '<button type="button" class="en-row-btn" data-act="list-open" data-k="' + esc(w.k) + '">'
-                + '  <span class="en-row-w">' + esc(w.w) + (w.ph ? '<i>/' + esc(w.ph) + '/</i>' : '') + '</span>'
+                + '  <span class="en-row-w">' + focusHtml(w) + esc(w.w) + (w.ph ? '<i>/' + esc(w.ph) + '/</i>' : '') + '</span>'
                 + '  <span class="en-row-t">' + esc(w.tr) + '</span>'
                 + '  <span class="en-dot en-dot-' + st[0] + '" title="' + esc(st[1]) + '"></span>'
                 + '</button>'
@@ -1476,7 +1559,8 @@
             + '<div class="en-list-head">'
             + '  <input id="en-q" class="en-search" type="search" placeholder="搜单词或释义" value="' + esc(state.listQuery) + '" autocomplete="off">'
             + '  <div class="en-chips">'
-            + [['all', '全部'], ['new', '未学'], ['doing', '学习中'], ['done', '已掌握'], ['mist', '错词']].map(function (c) {
+            + [['all', '全部'], ['high', '高频'], ['key', '重点'], ['focus', '高频+重点'],
+                ['new', '未学'], ['doing', '学习中'], ['done', '已掌握'], ['mist', '错词']].map(function (c) {
                 return '<button type="button" class="en-chip' + (state.listFilter === c[0] ? ' is-on' : '') + '" data-act="filter" data-f="' + c[0] + '">' + c[1] + '</button>';
             }).join('')
             + '  </div>'
@@ -1665,9 +1749,9 @@
                 + '<div class="en-read-intro">'
                 + '  <p class="en-kicker">READING PRACTICE</p>'
                 + '  <h2 class="en-gate-title">仔细阅读，也有长篇匹配</h2>'
-                + '  <p class="en-gate-sub">文章都写五子棋和连珠。前面十几篇是五道选择题的仔细阅读（300–375 词），'
-                + '后面几篇是四级那套「长篇阅读·信息匹配」：八百词以上分成 A–J 段，十个句子要各自找到出处。'
-                + '正文里带金色虚线的词点一下就能查义、加入背词。已完成 ' + done + ' / ' + list.length + ' 篇。</p>'
+                + '  <p class="en-gate-sub">五子棋主题文章 ＋ 3 篇真实四级阅读题库文章，均按五道选择题的仔细阅读排布；'
+                + '另有四级「长篇阅读·信息匹配」：八百词以上分成 A–J 段，十个句子各自找出处。'
+                + '题库篇目标注来源，正文里带金色虚线的词点一下就能查义、加入背词。已完成 ' + done + ' / ' + list.length + ' 篇。</p>'
                 + '</div>'
                 + (list.length
                     ? '<div class="en-read-grid">' + list.map(function (p) {
@@ -1705,6 +1789,7 @@
             + '<article class="en-article">'
             + p.text.map(function (t) { return '<p>' + wrapText(t) + '</p>'; }).join('')
             + '</article>'
+            + (p.source ? '<p class="en-src-line">来源：' + esc(p.source) + '</p>' : '')
             + '<p class="en-hint-line">带金线的词点一下可查义、加入背词</p>'
             + glossHtml(p)
             + '<div class="en-quiz">'
@@ -2034,6 +2119,12 @@
         if (window.__zbxEnglishBound) { return; }
         window.__zbxEnglishBound = 1;
 
+        /* 离开页面 / 切到后台前把防抖窗口里的最后一次作答立刻写盘 */
+        window.addEventListener('pagehide', flushSave);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') { flushSave(); }
+        });
+
         document.addEventListener('click', function (e) {
             var t = e.target;
             if (!t || !t.closest) { return; }
@@ -2185,6 +2276,11 @@
             if (!key) { return; }
             if (key === 'speech') {
                 state.data.speech = t.checked ? 1 : 0;
+            } else if (key === 'focusOnly') {
+                state.data.focusOnly = t.checked ? 1 : 0;
+                state.queue = buildQueue(state.mode === 'review' ? 'review' : 'study');
+                state.idx = 0;
+                state.flipped = false;
             } else if (key === 'goal') {
                 state.data.goal = parseInt(t.value, 10) || 20;
             } else if (key === 'rate') {
