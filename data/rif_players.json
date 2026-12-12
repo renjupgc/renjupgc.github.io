@@ -1,7 +1,3311 @@
 {
  "source": "https://www.renju.net",
- "fetched": "2026-11-17",
+ "fetched": "2026-12-13",
  "players": {
+  "任书娴": {
+   "id": "101909",
+   "name_en": "Ren Shuxian",
+   "native": "任书娴",
+   "flag": "CHN",
+   "city": "Henan Prov., China",
+   "gender": "Female",
+   "rank": "2 dan",
+   "birth": "",
+   "rating": 1898,
+   "rating_pos": 942,
+   "rating_url": "https://rating.renju.net/player_101909.html",
+   "games_page": 25,
+   "photos": 1,
+   "stats": {
+    "games": 25,
+    "points": 10.5,
+    "score_rate": 42.0,
+    "wins": 8.0,
+    "wins_rate": 32.0,
+    "draws": 5.0,
+    "draws_rate": 20.0,
+    "losses": 12.0,
+    "losses_rate": 48.0,
+    "black_games": 2,
+    "black_share": 28.6,
+    "black_points": 2.0,
+    "black_points_rate": 100.0,
+    "black_wins": 2.0,
+    "black_wins_rate": 100.0,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 0.0,
+    "black_losses_rate": 0.0,
+    "white_games": 5,
+    "white_share": 71.4,
+    "white_points": 1.0,
+    "white_points_rate": 20.0,
+    "white_wins": 0.0,
+    "white_wins_rate": 0.0,
+    "white_draws": 2.0,
+    "white_draws_rate": 40.0,
+    "white_losses": 3.0,
+    "white_losses_rate": 60.0
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 6,
+     "pct": 85.7,
+     "score": 33.3
+    },
+    {
+     "code": "d6",
+     "jp": "雨月",
+     "count": 1,
+     "pct": 14.3,
+     "score": 100.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3331",
+     "name": "2024 Henan Renju Championship,Highest group",
+     "place": "Zhengzhou, China",
+     "rule": "Classic",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Qiyuan,Henan province chess association",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-12-22",
+     "date_end": "2024-12-22",
+     "rated": "No",
+     "games_on_site": 40,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Zou Haofei",
+       "opp_id": "100900",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Li Yuanshu",
+       "opp_id": "102437",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Zhou Daokuan",
+       "opp_id": "102432",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Li Hanyu",
+       "opp_id": "102436",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Pan Guanchen",
+       "opp_id": "102247",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Liu Linjun",
+       "opp_id": "101906",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Ma Xinyi",
+       "opp_id": "102435",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "9a",
+     "points": "3",
+     "buchholz": ""
+    },
+    {
+     "tid": "3079",
+     "name": "5th National Mind Sports Games of China, Girl Team",
+     "place": "Hefei, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-11-01",
+     "date_end": "2023-11-04",
+     "rated": "Yes",
+     "games_on_site": 175,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3076",
+     "name": "5th National Mind Sports Games of China, Girls",
+     "place": "Hefei, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-31",
+     "rated": "Yes",
+     "games_on_site": 308,
+     "rounds": 11,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Zhang Xinrui",
+       "opp_id": "101900",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Wang Zimo",
+       "opp_id": "101662",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Lin Shiqi",
+       "opp_id": "101668",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Yu Changxuan",
+       "opp_id": "101323",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Shen Tianran",
+       "opp_id": "101715",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Yang Ziting",
+       "opp_id": "101887",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Yu Xiaomi",
+       "opp_id": "101302",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Chen Rouyu",
+       "opp_id": "101894",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Ning Zixuan",
+       "opp_id": "101911",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 10,
+       "color": "black",
+       "opp": "Liu Xiaoyang",
+       "opp_id": "101716",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 11,
+       "color": "white",
+       "opp": "Gong Yixuan",
+       "opp_id": "101130",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "33e",
+     "points": "5",
+     "buchholz": ""
+    }
+   ]
+  },
+  "刘林君": {
+   "id": "101906",
+   "name_en": "Liu Linjun",
+   "native": "刘林君",
+   "flag": "CHN",
+   "city": "Henan Prov., China",
+   "gender": "Female",
+   "rank": "3 dan",
+   "birth": "",
+   "rating": 1923,
+   "rating_pos": 906,
+   "rating_url": "https://rating.renju.net/player_101906.html",
+   "games_page": 16,
+   "photos": 1,
+   "stats": {
+    "games": 16,
+    "points": 7.5,
+    "score_rate": 46.9,
+    "wins": 7.0,
+    "wins_rate": 43.8,
+    "draws": 1.0,
+    "draws_rate": 6.2,
+    "losses": 8.0,
+    "losses_rate": 50.0,
+    "black_games": 4,
+    "black_share": 66.7,
+    "black_points": 3.0,
+    "black_points_rate": 75.0,
+    "black_wins": 3.0,
+    "black_wins_rate": 75.0,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 1.0,
+    "black_losses_rate": 25.0,
+    "white_games": 2,
+    "white_share": 33.3,
+    "white_points": 1.0,
+    "white_points_rate": 50.0,
+    "white_wins": 1.0,
+    "white_wins_rate": 50.0,
+    "white_draws": 0.0,
+    "white_draws_rate": 0.0,
+    "white_losses": 1.0,
+    "white_losses_rate": 50.0
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 5,
+     "pct": 83.3,
+     "score": 80.0
+    },
+    {
+     "code": "i10",
+     "jp": "明星",
+     "count": 1,
+     "pct": 16.7,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3331",
+     "name": "2024 Henan Renju Championship,Highest group",
+     "place": "Zhengzhou, China",
+     "rule": "Classic",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Qiyuan,Henan province chess association",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-12-22",
+     "date_end": "2024-12-22",
+     "rated": "No",
+     "games_on_site": 40,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "",
+       "opp_id": "",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Pan Guanchen",
+       "opp_id": "102247",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Ma Xinyi",
+       "opp_id": "102435",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Wang Peiya",
+       "opp_id": "102439",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Li Hanyu",
+       "opp_id": "102436",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Ren Shuxian",
+       "opp_id": "101909",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Wang Chenyang",
+       "opp_id": "102434",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "3",
+     "points": "5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3076",
+     "name": "5th National Mind Sports Games of China, Girls",
+     "place": "Hefei, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-31",
+     "rated": "Yes",
+     "games_on_site": 308,
+     "rounds": 11,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "",
+       "opp_id": "",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Zhang Yan",
+       "opp_id": "101881",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Wu Hongyi",
+       "opp_id": "101328",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Tong Yao",
+       "opp_id": "101918",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Li Zijin",
+       "opp_id": "101919",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Lin Xuanyu",
+       "opp_id": "101731",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Li Yimeng",
+       "opp_id": "101587",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Yang Ziting",
+       "opp_id": "101887",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Liu Siqi",
+       "opp_id": "101888",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 10,
+       "color": "white",
+       "opp": "Liu Yihan",
+       "opp_id": "101567",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 11,
+       "color": "black",
+       "opp": "Liu Ruixi",
+       "opp_id": "101886",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "42a",
+     "points": "4.5",
+     "buchholz": ""
+    }
+   ]
+  },
+  "夏建晋": {
+   "id": "101865",
+   "name_en": "Xia Jianjin",
+   "native": "夏建晋",
+   "flag": "CHN",
+   "city": "Jiangxi Prov., China",
+   "gender": "Male",
+   "rank": "5 dan",
+   "birth": "",
+   "rating": 2567,
+   "rating_pos": 84,
+   "rating_url": "https://rating.renju.net/player_101865.html",
+   "games_page": 99,
+   "photos": null,
+   "stats": {
+    "games": 91,
+    "points": 50.5,
+    "score_rate": 55.5,
+    "wins": 45.0,
+    "wins_rate": 49.5,
+    "draws": 11.0,
+    "draws_rate": 12.1,
+    "losses": 35.0,
+    "losses_rate": 38.5,
+    "black_games": 14,
+    "black_share": 48.3,
+    "black_points": 6.0,
+    "black_points_rate": 42.9,
+    "black_wins": 5.0,
+    "black_wins_rate": 35.7,
+    "black_draws": 2.0,
+    "black_draws_rate": 14.3,
+    "black_losses": 7.0,
+    "black_losses_rate": 50.0,
+    "white_games": 15,
+    "white_share": 51.7,
+    "white_points": 8.5,
+    "white_points_rate": 56.7,
+    "white_wins": 7.0,
+    "white_wins_rate": 46.7,
+    "white_draws": 3.0,
+    "white_draws_rate": 20.0,
+    "white_losses": 5.0,
+    "white_losses_rate": 33.3
+   },
+   "openings": [
+    {
+     "code": "i12",
+     "jp": "名月",
+     "count": 6,
+     "pct": 20.7,
+     "score": 66.7
+    },
+    {
+     "code": "d10",
+     "jp": "新月",
+     "count": 6,
+     "pct": 20.7,
+     "score": 33.3
+    },
+    {
+     "code": "d11",
+     "jp": "瑞星",
+     "count": 4,
+     "pct": 13.8,
+     "score": 87.5
+    },
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 4,
+     "pct": 13.8,
+     "score": 50.0
+    },
+    {
+     "code": "d13",
+     "jp": "遊星",
+     "count": 4,
+     "pct": 13.8,
+     "score": 25.0
+    },
+    {
+     "code": "d12",
+     "jp": "山月",
+     "count": 2,
+     "pct": 6.9,
+     "score": 50.0
+    },
+    {
+     "code": "d6",
+     "jp": "雨月",
+     "count": 1,
+     "pct": 3.4,
+     "score": 100.0
+    },
+    {
+     "code": "d2",
+     "jp": "渓月",
+     "count": 1,
+     "pct": 3.4,
+     "score": 0.0
+    },
+    {
+     "code": "d4",
+     "jp": "花月",
+     "count": 1,
+     "pct": 3.4,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3692",
+     "name": "Chinese National Amateur King Tournament 2026",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Guo Song",
+     "date": "2026-11-13",
+     "date_end": "2026-11-16",
+     "rated": "Yes",
+     "games_on_site": 197,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Kang Tingrui",
+       "opp_id": "100732",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "He Shujun",
+       "opp_id": "101007",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Wai Chan Keong",
+       "opp_id": "200001",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Jiao Zhengrui",
+       "opp_id": "100977",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Wang Duanguo",
+       "opp_id": "101451",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Cui Zhanming",
+       "opp_id": "102394",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Huang Jianguang",
+       "opp_id": "100448",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "13",
+     "points": "5.5",
+     "buchholz": "44.5"
+    },
+    {
+     "tid": "3564",
+     "name": "Chinese National Championship 2026, Men Preliminary",
+     "place": "Suizhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2026-05-16",
+     "date_end": "2026-05-21",
+     "rated": "Yes",
+     "games_on_site": 224,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Wu Di",
+       "opp_id": "100067",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Yin Licheng",
+       "opp_id": "100005",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Yao Bofan",
+       "opp_id": "102459",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhong Baogui",
+       "opp_id": "100833",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Fu Liang",
+       "opp_id": "100151",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Huang Liqin",
+       "opp_id": "100274",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "29",
+     "points": "3.5",
+     "buchholz": "25.5"
+    },
+    {
+     "tid": "3502",
+     "name": "Chinese National Amateur King Tournament 2025",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Han Mina",
+     "date": "2025-11-29",
+     "date_end": "2025-12-01",
+     "rated": "Yes",
+     "games_on_site": 209,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Chen Guanhui",
+       "opp_id": "101261",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Tu Shuyan",
+       "opp_id": "102293",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "He Jun",
+       "opp_id": "100294",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Chen Chao",
+       "opp_id": "102456",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhuang Yixiang",
+       "opp_id": "101765",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Li Dong",
+       "opp_id": "100290",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Chen Haoyuan",
+       "opp_id": "101769",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "He Shujun",
+       "opp_id": "101007",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "1",
+     "points": "7.5",
+     "buchholz": "50"
+    },
+    {
+     "tid": "3440",
+     "name": "Chinese National King Tournament 2025",
+     "place": "Xintai, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-07-26",
+     "date_end": "2025-07-29",
+     "rated": "Yes",
+     "games_on_site": 133,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Ni Zhongxing",
+       "opp_id": "100961",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Li Jie",
+       "opp_id": "100266",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Huang Liqin",
+       "opp_id": "100274",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Lu Hai",
+       "opp_id": "100230",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Wan Junhong",
+       "opp_id": "100608",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhong Yuyang",
+       "opp_id": "100963",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "23f",
+     "points": "3",
+     "buchholz": ""
+    },
+    {
+     "tid": "3404",
+     "name": "“Lingfeng Cup” 7th World Renju Open Blitz Game",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "International Competition",
+     "system": "Single elimination",
+     "time_control": "3min + 5s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-05-16",
+     "date_end": "2025-05-18",
+     "rated": "No",
+     "games_on_site": 59,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3384",
+     "name": "“Lingfeng Cup” 7th World Renju Open",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "International Competition",
+     "system": "Swiss system",
+     "time_control": "90min + 30s/move",
+     "organizer": "China Qiyuan, RIF",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-05-11",
+     "date_end": "2025-05-19",
+     "rated": "Yes",
+     "games_on_site": 150,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Wan Junhong",
+       "opp_id": "100608",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Roman Berezin",
+       "opp_id": "020394",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Xu Jiaqi",
+       "opp_id": "100208",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Hong Wanru",
+       "opp_id": "102460",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Jin Rui",
+       "opp_id": "101480",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Xi Zhenyang",
+       "opp_id": "100279",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Li Xiaoqing",
+       "opp_id": "100747",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "25",
+     "points": "3.5",
+     "buchholz": "39"
+    },
+    {
+     "tid": "3333",
+     "name": "“I Want to Go to Zhiyun” National Tournament 2024, Final",
+     "place": "Dalian, China",
+     "rule": "Classic",
+     "level": "Federation Competition",
+     "system": "Single round-robin",
+     "time_control": "30min",
+     "organizer": "China Qiyuan, China Mobile",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-12-07",
+     "date_end": "2024-12-08",
+     "rated": "Yes",
+     "games_on_site": 15,
+     "rounds": 5,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Liu Huajun",
+       "opp_id": "100627",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Liu Jinfeng",
+       "opp_id": "101250",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Wu Binbin",
+       "opp_id": "101866",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Zhu Tianyi",
+       "opp_id": "100601",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Hou Jun",
+       "opp_id": "100040",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "2",
+     "points": "3.5",
+     "buchholz": "6.5"
+    },
+    {
+     "tid": "3307",
+     "name": "Chinese National Amateur King Tournament 2024",
+     "place": "Huangshan, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2024-11-09",
+     "date_end": "2024-11-11",
+     "rated": "Yes",
+     "games_on_site": 87,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Hou Jun",
+       "opp_id": "100040",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Hu Yuhan",
+       "opp_id": "101604",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Wang Qingle",
+       "opp_id": "100768",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Xiao Yikang",
+       "opp_id": "101301",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Cai Ziyang",
+       "opp_id": "101953",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Zhu Zhaoyun",
+       "opp_id": "100023",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "9e",
+     "points": "4",
+     "buchholz": ""
+    },
+    {
+     "tid": "3304",
+     "name": "\"Anji Agricultural Science and Technology Zone Cup\" Chinese National Open 2024",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "3min + 2s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-10-19",
+     "date_end": "2024-10-21",
+     "rated": "No",
+     "games_on_site": 56,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Jin Rui",
+       "opp_id": "101480",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Zhong Yuyang",
+       "opp_id": "100963",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Ni Zhongxing",
+       "opp_id": "100961",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Jiang Qiwen",
+       "opp_id": "100394",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "7",
+     "points": "4",
+     "buchholz": "27"
+    },
+    {
+     "tid": "3169",
+     "name": "“Lingfeng Cup” 6th World Renju Open",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "90min + 30s/move",
+     "organizer": "Qi Yuan, RIF",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-05-08",
+     "date_end": "2024-05-12",
+     "rated": "Yes",
+     "games_on_site": 288,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Huang Jin-xian",
+       "opp_id": "990041",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Mei Fan",
+       "opp_id": "100074",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Huang Yimiao",
+       "opp_id": "100859",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Yulia Savrasova",
+       "opp_id": "020382",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Mariia Petrova",
+       "opp_id": "021053",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Zhong Tianze",
+       "opp_id": "101957",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Guo Renheng",
+       "opp_id": "102121",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Lin Huang-Yu",
+       "opp_id": "110025",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "37",
+     "points": "4",
+     "buchholz": "41"
+    },
+    {
+     "tid": "3161",
+     "name": "Chinese National Championship 2024, Men Group Preliminary",
+     "place": "Shiyan, China",
+     "rule": "Taraguchi-10",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-03-13",
+     "date_end": "2024-03-16",
+     "rated": "Yes",
+     "games_on_site": 119,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Ni Zhongxing",
+       "opp_id": "100961",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Yang Tingyu",
+       "opp_id": "100954",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Ai Xianping",
+       "opp_id": "100073",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Liu Chao",
+       "opp_id": "100431",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhong Yuyang",
+       "opp_id": "100963",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Mao Weiming",
+       "opp_id": "100949",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Guo Kaiming",
+       "opp_id": "101973",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "26a",
+     "points": "2.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3082",
+     "name": "Chinese National Amateur King Tournament 2023",
+     "place": "Hangzhou, China",
+     "rule": "Yamaguchi",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "40min + 10s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Tian Weidong",
+     "date": "2023-11-11",
+     "date_end": "2023-11-13",
+     "rated": "Yes",
+     "games_on_site": 181,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Ding Kailun",
+       "opp_id": "101673",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Wan Junhong",
+       "opp_id": "100608",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Li Yincun",
+       "opp_id": "101959",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Gao Jiaxuan",
+       "opp_id": "101453",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Chen Yue",
+       "opp_id": "101336",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Zhang Yifeng",
+       "opp_id": "100052",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Jin Hongtao",
+       "opp_id": "101671",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Cheng Yanzhen",
+       "opp_id": "100635",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "4h",
+     "points": "6",
+     "buchholz": ""
+    },
+    {
+     "tid": "3081",
+     "name": "5th National Mind Sports Games of China, Open",
+     "place": "Hefei, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "Single round-robin",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-25",
+     "date_end": "2023-10-26",
+     "rated": "Yes",
+     "games_on_site": 28,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Guo Fangchen",
+       "opp_id": "101868",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Wu Binbin",
+       "opp_id": "101866",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Liu Yong",
+       "opp_id": "101869",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Zhong Zichen",
+       "opp_id": "101871",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Ding Kailun",
+       "opp_id": "101673",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Qin Zisheng",
+       "opp_id": "101870",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Kou Yifan",
+       "opp_id": "101867",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "1",
+     "points": "5.5",
+     "buchholz": "17.25"
+    }
+   ]
+  },
+  "宋婵娟": {
+   "id": "101712",
+   "name_en": "Song Chanjuan",
+   "native": "宋婵娟",
+   "flag": "CHN",
+   "city": "Henan Prov., China",
+   "gender": "Female",
+   "rank": "",
+   "birth": "",
+   "rating": 2294,
+   "rating_pos": 325,
+   "rating_url": "https://rating.renju.net/player_101712.html",
+   "games_page": 30,
+   "photos": null,
+   "stats": {
+    "games": 30,
+    "points": 15.5,
+    "score_rate": 51.7,
+    "wins": 12.0,
+    "wins_rate": 40.0,
+    "draws": 7.0,
+    "draws_rate": 23.3,
+    "losses": 11.0,
+    "losses_rate": 36.7,
+    "black_games": 0,
+    "black_share": 0.0,
+    "black_points": 0.0,
+    "black_points_rate": 0.0,
+    "black_wins": 0.0,
+    "black_wins_rate": 0.0,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 0.0,
+    "black_losses_rate": 0.0,
+    "white_games": 0,
+    "white_share": 0.0,
+    "white_points": 0.0,
+    "white_points_rate": 0.0,
+    "white_wins": 0.0,
+    "white_wins_rate": 0.0,
+    "white_draws": 0.0,
+    "white_draws_rate": 0.0,
+    "white_losses": 0.0,
+    "white_losses_rate": 0.0
+   },
+   "openings": [],
+   "events": [
+    {
+     "tid": "3073",
+     "name": "5th National Mind Sports Games of China, Women Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-30",
+     "rated": "Yes",
+     "games_on_site": 216,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Liu Jun",
+       "opp_id": "101893",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Huang Qiongying",
+       "opp_id": "100446",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Chen Zimin",
+       "opp_id": "100669",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Li Xiaofang",
+       "opp_id": "101065",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Cheng Yuxuan",
+       "opp_id": "101879",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Li Jie",
+       "opp_id": "100266",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Yang Ziyu",
+       "opp_id": "101569",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Zhu Xiaojuan",
+       "opp_id": "100757",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Gao Jiaxuan",
+       "opp_id": "101453",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "24a",
+     "points": "4.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "2974",
+     "name": "Chinese National Championship 2023, Women Group Preliminary",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-05-03",
+     "date_end": "2023-05-05",
+     "rated": "Yes",
+     "games_on_site": 77,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2970",
+     "name": "Chinese National City Team Tournament 2023",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-30",
+     "date_end": "2023-05-02",
+     "rated": "Yes",
+     "games_on_site": 140,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2963",
+     "name": "Chinese National Championship 2022, Women Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-03-18",
+     "date_end": "2023-03-20",
+     "rated": "Yes",
+     "games_on_site": 104,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
+  "文英": {
+   "id": "101672",
+   "name_en": "Wen Ying",
+   "native": "文英",
+   "flag": "CHN",
+   "city": "Liaoning Prov., China",
+   "gender": "Female",
+   "rank": "",
+   "birth": "",
+   "rating": 2151,
+   "rating_pos": 527,
+   "rating_url": "https://rating.renju.net/player_101672.html",
+   "games_page": 26,
+   "photos": null,
+   "stats": {
+    "games": 26,
+    "points": 11.0,
+    "score_rate": 42.3,
+    "wins": 9.0,
+    "wins_rate": 34.6,
+    "draws": 4.0,
+    "draws_rate": 15.4,
+    "losses": 13.0,
+    "losses_rate": 50.0,
+    "black_games": 1,
+    "black_share": 12.5,
+    "black_points": 0.0,
+    "black_points_rate": 0.0,
+    "black_wins": 0.0,
+    "black_wins_rate": 0.0,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 1.0,
+    "black_losses_rate": 100.0,
+    "white_games": 7,
+    "white_share": 87.5,
+    "white_points": 2.0,
+    "white_points_rate": 28.6,
+    "white_wins": 1.0,
+    "white_wins_rate": 14.3,
+    "white_draws": 2.0,
+    "white_draws_rate": 28.6,
+    "white_losses": 4.0,
+    "white_losses_rate": 57.1
+   },
+   "openings": [
+    {
+     "code": "d7",
+     "jp": "金星",
+     "count": 3,
+     "pct": 37.5,
+     "score": 50.0
+    },
+    {
+     "code": "i11",
+     "jp": "斜月",
+     "count": 1,
+     "pct": 12.5,
+     "score": 50.0
+    },
+    {
+     "code": "i5",
+     "jp": "流星",
+     "count": 1,
+     "pct": 12.5,
+     "score": 0.0
+    },
+    {
+     "code": "i12",
+     "jp": "名月",
+     "count": 1,
+     "pct": 12.5,
+     "score": 0.0
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 1,
+     "pct": 12.5,
+     "score": 0.0
+    },
+    {
+     "code": "d11",
+     "jp": "瑞星",
+     "count": 1,
+     "pct": 12.5,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3692",
+     "name": "Chinese National Amateur King Tournament 2026",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Guo Song",
+     "date": "2026-11-13",
+     "date_end": "2026-11-16",
+     "rated": "Yes",
+     "games_on_site": 197,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Li Jiajun",
+       "opp_id": "100889",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Zhuang Yixiang",
+       "opp_id": "101765",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Cai Ziyang",
+       "opp_id": "101953",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Yuan Panfeng",
+       "opp_id": "102788",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Yu Ning",
+       "opp_id": "100810",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Chen Chao",
+       "opp_id": "102456",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Pan Wei",
+       "opp_id": "102699",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Xiao Yikang",
+       "opp_id": "101301",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Zhong Baogui",
+       "opp_id": "100833",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "32",
+     "points": "4",
+     "buchholz": "32.5"
+    },
+    {
+     "tid": "3082",
+     "name": "Chinese National Amateur King Tournament 2023",
+     "place": "Hangzhou, China",
+     "rule": "Yamaguchi",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "40min + 10s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Tian Weidong",
+     "date": "2023-11-11",
+     "date_end": "2023-11-13",
+     "rated": "Yes",
+     "games_on_site": 181,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Chen Xi",
+       "opp_id": "101956",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Mao Weiming",
+       "opp_id": "100949",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Cheng Yanzhen",
+       "opp_id": "100635",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Gao Cong",
+       "opp_id": "100703",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "He Shujun",
+       "opp_id": "101007",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Liu Changtong",
+       "opp_id": "101539",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Ding Kailun",
+       "opp_id": "101673",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Ren Zhiguo",
+       "opp_id": "101954",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Liang Song",
+       "opp_id": "100916",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "13b",
+     "points": "5",
+     "buchholz": ""
+    },
+    {
+     "tid": "2894",
+     "name": "Chinese National Amateur King Tournament 2022",
+     "place": "Shaoxing, China",
+     "rule": "Yamaguchi",
+     "level": "Federation Competition",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2022-11-26",
+     "date_end": "2022-11-29",
+     "rated": "Yes",
+     "games_on_site": 114,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
+  "梁中": {
+   "id": "100785",
+   "name_en": "Liang Zhong",
+   "native": "梁中",
+   "flag": "CHN",
+   "city": "Hunan Prov., China",
+   "gender": "Male",
+   "rank": "",
+   "birth": "",
+   "rating": 2415,
+   "rating_pos": 193,
+   "rating_url": "https://rating.renju.net/player_100785.html",
+   "games_page": 84,
+   "photos": 1,
+   "stats": {
+    "games": 84,
+    "points": 51.0,
+    "score_rate": 60.7,
+    "wins": 48.0,
+    "wins_rate": 57.1,
+    "draws": 6.0,
+    "draws_rate": 7.1,
+    "losses": 30.0,
+    "losses_rate": 35.7,
+    "black_games": 24,
+    "black_share": 46.2,
+    "black_points": 17.0,
+    "black_points_rate": 70.8,
+    "black_wins": 16.0,
+    "black_wins_rate": 66.7,
+    "black_draws": 2.0,
+    "black_draws_rate": 8.3,
+    "black_losses": 6.0,
+    "black_losses_rate": 25.0,
+    "white_games": 28,
+    "white_share": 53.8,
+    "white_points": 15.5,
+    "white_points_rate": 55.4,
+    "white_wins": 15.0,
+    "white_wins_rate": 53.6,
+    "white_draws": 1.0,
+    "white_draws_rate": 3.6,
+    "white_losses": 12.0,
+    "white_losses_rate": 42.9
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 11,
+     "pct": 21.2,
+     "score": 54.5
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 9,
+     "pct": 17.3,
+     "score": 88.9
+    },
+    {
+     "code": "d6",
+     "jp": "雨月",
+     "count": 7,
+     "pct": 13.5,
+     "score": 100.0
+    },
+    {
+     "code": "i8",
+     "jp": "嵐月",
+     "count": 5,
+     "pct": 9.6,
+     "score": 60.0
+    },
+    {
+     "code": "i1",
+     "jp": "長星",
+     "count": 5,
+     "pct": 9.6,
+     "score": 40.0
+    },
+    {
+     "code": "d11",
+     "jp": "瑞星",
+     "count": 4,
+     "pct": 7.7,
+     "score": 25.0
+    },
+    {
+     "code": "i11",
+     "jp": "斜月",
+     "count": 3,
+     "pct": 5.8,
+     "score": 66.7
+    },
+    {
+     "code": "i12",
+     "jp": "名月",
+     "count": 2,
+     "pct": 3.8,
+     "score": 50.0
+    },
+    {
+     "code": "i2",
+     "jp": "峡月",
+     "count": 2,
+     "pct": 3.8,
+     "score": 0.0
+    },
+    {
+     "code": "i7",
+     "jp": "浦月",
+     "count": 1,
+     "pct": 1.9,
+     "score": 100.0
+    },
+    {
+     "code": "d9",
+     "jp": "丘月",
+     "count": 1,
+     "pct": 1.9,
+     "score": 100.0
+    },
+    {
+     "code": "i3",
+     "jp": "恒星",
+     "count": 1,
+     "pct": 1.9,
+     "score": 50.0
+    },
+    {
+     "code": "i6",
+     "jp": "雲月",
+     "count": 1,
+     "pct": 1.9,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3692",
+     "name": "Chinese National Amateur King Tournament 2026",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Guo Song",
+     "date": "2026-11-13",
+     "date_end": "2026-11-16",
+     "rated": "Yes",
+     "games_on_site": 197,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Liao Junhao",
+       "opp_id": "102252",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Liu Qin",
+       "opp_id": "100736",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Huang Jianguang",
+       "opp_id": "100448",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Zhong Yuyang",
+       "opp_id": "100963",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Cui Zhanming",
+       "opp_id": "102394",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Jiao Zhengrui",
+       "opp_id": "100977",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Xu Jiaqi",
+       "opp_id": "100208",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "He Shujun",
+       "opp_id": "101007",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "11",
+     "points": "5.5",
+     "buchholz": "47.5"
+    },
+    {
+     "tid": "3615",
+     "name": "2026 Guangzhou Renju Open Tournament",
+     "place": "Guangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min + 5s/move",
+     "organizer": "Guangzhou Sports Bureau",
+     "chief_referee": "Li Xiaofang",
+     "date": "2026-08-08",
+     "date_end": "2026-08-08",
+     "rated": "Yes",
+     "games_on_site": 66,
+     "rounds": 5,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Zhong Baogui",
+       "opp_id": "100833",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Su Yifang",
+       "opp_id": "102776",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Ai Yingxiang",
+       "opp_id": "102358",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Liu Jinxiong",
+       "opp_id": "102772",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Lo Chan Hin",
+       "opp_id": "200009",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "8",
+     "points": "3",
+     "buchholz": "14.5"
+    },
+    {
+     "tid": "3564",
+     "name": "Chinese National Championship 2026, Men Preliminary",
+     "place": "Suizhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2026-05-16",
+     "date_end": "2026-05-21",
+     "rated": "Yes",
+     "games_on_site": 224,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Li Jinghui",
+       "opp_id": "101566",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Cui Zhanming",
+       "opp_id": "102394",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Cai Jiamu",
+       "opp_id": "102695",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Zhuang Yixiang",
+       "opp_id": "101765",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Yao Bofan",
+       "opp_id": "102459",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Liu Qilin",
+       "opp_id": "102696",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "54",
+     "points": "2.5",
+     "buchholz": "20.5"
+    },
+    {
+     "tid": "3502",
+     "name": "Chinese National Amateur King Tournament 2025",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Han Mina",
+     "date": "2025-11-29",
+     "date_end": "2025-12-01",
+     "rated": "Yes",
+     "games_on_site": 209,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Chang Hongwei",
+       "opp_id": "102334",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Li Lun",
+       "opp_id": "102649",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Zhu Ye",
+       "opp_id": "101446",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Ding Kailun",
+       "opp_id": "101673",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Wang Qingle",
+       "opp_id": "100768",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Hu Yuhan",
+       "opp_id": "101604",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Zhou Nan",
+       "opp_id": "101423",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "23",
+     "points": "5",
+     "buchholz": "39"
+    },
+    {
+     "tid": "3307",
+     "name": "Chinese National Amateur King Tournament 2024",
+     "place": "Huangshan, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2024-11-09",
+     "date_end": "2024-11-11",
+     "rated": "Yes",
+     "games_on_site": 87,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Fu Liang",
+       "opp_id": "100151",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Ling Shijie",
+       "opp_id": "100974",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Tong Chen",
+       "opp_id": "101330",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Cai Ziyang",
+       "opp_id": "101953",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "2a",
+     "points": "5.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3120",
+     "name": "1st Beijing-Tianjin-Hebei Renju invitational tournament",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "40min + 5s/move",
+     "organizer": "Tianjin Sports Competition and Social Sports Affairs Center",
+     "chief_referee": "Yao Zhiyong",
+     "date": "2023-12-23",
+     "date_end": "2023-12-24",
+     "rated": "Yes",
+     "games_on_site": 58,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Tian Hanfa",
+       "opp_id": "100103",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Zhang Xizheng",
+       "opp_id": "102053",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Zhang Nan",
+       "opp_id": "100359",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Qiao Mingtian",
+       "opp_id": "101403",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Liu Jinfeng",
+       "opp_id": "101250",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Ma Hongzhou",
+       "opp_id": "100751",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Yang Lin",
+       "opp_id": "101109",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "5",
+     "points": "5",
+     "buchholz": "29"
+    },
+    {
+     "tid": "3113",
+     "name": "2nd Beijing Championship",
+     "place": "Beijing, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "40min",
+     "organizer": "Beijing Qiyuan",
+     "chief_referee": "Yao Zhiyong",
+     "date": "2023-12-16",
+     "date_end": "2023-12-17",
+     "rated": "Yes",
+     "games_on_site": 98,
+     "rounds": 5,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Yu Junyi",
+       "opp_id": "101963",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Tian Hanfa",
+       "opp_id": "100103",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Wang Yue",
+       "opp_id": "101347",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Yu Jiuning",
+       "opp_id": "101300",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Zhan Zipeng",
+       "opp_id": "101966",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "17",
+     "points": "3",
+     "buchholz": "11"
+    },
+    {
+     "tid": "3140",
+     "name": "2023 \"Xiaoyao Cup\" Baoding Renju Invitational Tournament",
+     "place": "Baoding, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Miaoshou Renju Club",
+     "chief_referee": "Yao Zhiyong",
+     "date": "2023-05-20",
+     "date_end": "2023-05-20",
+     "rated": "Yes",
+     "games_on_site": 71,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2966",
+     "name": "WED 2023 Beijing Renju Tournament",
+     "place": "Beijing, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-22",
+     "date_end": "2023-04-22",
+     "rated": "Yes",
+     "games_on_site": 68,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2956",
+     "name": "Tianjin Tianyuan Cup Renju Invitational Tournament 2023",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-09",
+     "date_end": "2023-04-09",
+     "rated": "Yes",
+     "games_on_site": 103,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "1885",
+     "name": "Chinese National Championship 2016",
+     "place": "Beijing, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2016-10-02",
+     "date_end": "2016-10-05",
+     "rated": "Yes",
+     "games_on_site": 238,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2616",
+     "name": "3rd National Mind Sports Games of China, Men Group B",
+     "place": "Zaozhuang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2015-09-17",
+     "date_end": "2015-09-20",
+     "rated": "Yes",
+     "games_on_site": 123,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
+  "温永彩": {
+   "id": "101358",
+   "name_en": "Wen Yongcai",
+   "native": "温永彩",
+   "flag": "CHN",
+   "city": "Henan Prov., China",
+   "gender": "Female",
+   "rank": "3 dan",
+   "birth": "",
+   "rating": 2282,
+   "rating_pos": 340,
+   "rating_url": "https://rating.renju.net/player_101358.html",
+   "games_page": 59,
+   "photos": 1,
+   "stats": {
+    "games": 59,
+    "points": 31.5,
+    "score_rate": 53.4,
+    "wins": 27.0,
+    "wins_rate": 45.8,
+    "draws": 9.0,
+    "draws_rate": 15.3,
+    "losses": 23.0,
+    "losses_rate": 39.0,
+    "black_games": 6,
+    "black_share": 60.0,
+    "black_points": 5.0,
+    "black_points_rate": 83.3,
+    "black_wins": 5.0,
+    "black_wins_rate": 83.3,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 1.0,
+    "black_losses_rate": 16.7,
+    "white_games": 4,
+    "white_share": 40.0,
+    "white_points": 1.5,
+    "white_points_rate": 37.5,
+    "white_wins": 1.0,
+    "white_wins_rate": 25.0,
+    "white_draws": 1.0,
+    "white_draws_rate": 25.0,
+    "white_losses": 2.0,
+    "white_losses_rate": 50.0
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 4,
+     "pct": 40.0,
+     "score": 100.0
+    },
+    {
+     "code": "i6",
+     "jp": "雲月",
+     "count": 1,
+     "pct": 10.0,
+     "score": 100.0
+    },
+    {
+     "code": "d8",
+     "jp": "松月",
+     "count": 1,
+     "pct": 10.0,
+     "score": 100.0
+    },
+    {
+     "code": "d5",
+     "jp": "残月",
+     "count": 1,
+     "pct": 10.0,
+     "score": 50.0
+    },
+    {
+     "code": "i2",
+     "jp": "峡月",
+     "count": 1,
+     "pct": 10.0,
+     "score": 0.0
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 1,
+     "pct": 10.0,
+     "score": 0.0
+    },
+    {
+     "code": "d7",
+     "jp": "金星",
+     "count": 1,
+     "pct": 10.0,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3162",
+     "name": "Chinese National Championship 2024, Women Group Preliminary",
+     "place": "Shiyan, China",
+     "rule": "Taraguchi-10",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-03-13",
+     "date_end": "2024-03-16",
+     "rated": "Yes",
+     "games_on_site": 62,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Wan Junhong",
+       "opp_id": "100608",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Yu Yajun",
+       "opp_id": "100395",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Fan Xuanzuo",
+       "opp_id": "100725",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Wu Kunyi",
+       "opp_id": "102115",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Ge Yuwei",
+       "opp_id": "101450",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Tang Yahan",
+       "opp_id": "102114",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Chen Yue",
+       "opp_id": "101336",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "14a",
+     "points": "2.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3077",
+     "name": "5th National Mind Sports Games of China, Mixed Team",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-11-01",
+     "date_end": "2023-11-04",
+     "rated": "Yes",
+     "games_on_site": 231,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3073",
+     "name": "5th National Mind Sports Games of China, Women Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-30",
+     "rated": "Yes",
+     "games_on_site": 216,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Sun Qian",
+       "opp_id": "100363",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Shen Lanxin",
+       "opp_id": "100865",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Che Jing",
+       "opp_id": "101907",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Jin Rui",
+       "opp_id": "101480",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Li Xiaoqing",
+       "opp_id": "100747",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Dong Chenying",
+       "opp_id": "100687",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhang Xiaoxia",
+       "opp_id": "101421",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Cheng Yanzhen",
+       "opp_id": "100635",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Yan Yali",
+       "opp_id": "101099",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "16c",
+     "points": "5",
+     "buchholz": ""
+    },
+    {
+     "tid": "2974",
+     "name": "Chinese National Championship 2023, Women Group Preliminary",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-05-03",
+     "date_end": "2023-05-05",
+     "rated": "Yes",
+     "games_on_site": 77,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2970",
+     "name": "Chinese National City Team Tournament 2023",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-30",
+     "date_end": "2023-05-02",
+     "rated": "Yes",
+     "games_on_site": 140,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2963",
+     "name": "Chinese National Championship 2022, Women Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-03-18",
+     "date_end": "2023-03-20",
+     "rated": "Yes",
+     "games_on_site": 104,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2465",
+     "name": "Chinese National Team Championship 2021, Finals (online)",
+     "place": "Nanning, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2022-01-15",
+     "date_end": "2022-01-16",
+     "rated": "Yes",
+     "games_on_site": 84,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3309",
+     "name": "2021 Henan Renju Championship",
+     "place": "Zhengzhou, China",
+     "rule": "Yamaguchi",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Province Chess Association",
+     "chief_referee": "Zhao Yan",
+     "date": "2021-12-04",
+     "date_end": "2021-12-05",
+     "rated": "Yes",
+     "games_on_site": 16,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2467",
+     "name": "Chinese National Championship 2020, Women Group (online)",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2020-12-14",
+     "date_end": "2020-12-16",
+     "rated": "Yes",
+     "games_on_site": 104,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
   "潘冠臣": {
    "id": "102247",
    "name_en": "Pan Guanchen",
@@ -11,8 +3315,8 @@
    "gender": "Male",
    "rank": "1 kyu",
    "birth": "2006-04-11",
-   "rating": 2386,
-   "rating_pos": 215,
+   "rating": 2394,
+   "rating_pos": 208,
    "rating_url": "https://rating.renju.net/player_102247.html",
    "games_page": 83,
    "photos": 4,
@@ -1200,8 +4504,8 @@
    "gender": "Male",
    "rank": "2 kyu",
    "birth": "2006-08-15",
-   "rating": 2230,
-   "rating_pos": 406,
+   "rating": 2236,
+   "rating_pos": 397,
    "rating_url": "https://rating.renju.net/player_102574.html",
    "games_page": 23,
    "photos": 1,
@@ -1549,8 +4853,8 @@
    "gender": "Male",
    "rank": "1 dan",
    "birth": "2007-04-21",
-   "rating": 2180,
-   "rating_pos": 479,
+   "rating": 2183,
+   "rating_pos": 472,
    "rating_url": "https://rating.renju.net/player_102459.html",
    "games_page": 67,
    "photos": null,
@@ -2412,6 +5716,2565 @@
      "rank": "42d",
      "points": "2",
      "buchholz": ""
+    }
+   ]
+  },
+  "董新武": {
+   "id": "100877",
+   "name_en": "Dong Xinwu",
+   "native": "董新武",
+   "flag": "CHN",
+   "city": "Hubei Prov., China",
+   "gender": "Male",
+   "rank": "3 dan",
+   "birth": "",
+   "rating": 2524,
+   "rating_pos": 107,
+   "rating_url": "https://rating.renju.net/player_100877.html",
+   "games_page": 67,
+   "photos": 1,
+   "stats": {
+    "games": 60,
+    "points": 25.5,
+    "score_rate": 42.5,
+    "wins": 18.0,
+    "wins_rate": 30.0,
+    "draws": 15.0,
+    "draws_rate": 25.0,
+    "losses": 27.0,
+    "losses_rate": 45.0,
+    "black_games": 10,
+    "black_share": 55.6,
+    "black_points": 2.5,
+    "black_points_rate": 25.0,
+    "black_wins": 2.0,
+    "black_wins_rate": 20.0,
+    "black_draws": 1.0,
+    "black_draws_rate": 10.0,
+    "black_losses": 7.0,
+    "black_losses_rate": 70.0,
+    "white_games": 8,
+    "white_share": 44.4,
+    "white_points": 1.0,
+    "white_points_rate": 12.5,
+    "white_wins": 1.0,
+    "white_wins_rate": 12.5,
+    "white_draws": 0.0,
+    "white_draws_rate": 0.0,
+    "white_losses": 7.0,
+    "white_losses_rate": 87.5
+   },
+   "openings": [
+    {
+     "code": "d7",
+     "jp": "金星",
+     "count": 5,
+     "pct": 27.8,
+     "score": 10.0
+    },
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 3,
+     "pct": 16.7,
+     "score": 0.0
+    },
+    {
+     "code": "i5",
+     "jp": "流星",
+     "count": 2,
+     "pct": 11.1,
+     "score": 0.0
+    },
+    {
+     "code": "d2",
+     "jp": "渓月",
+     "count": 2,
+     "pct": 11.1,
+     "score": 0.0
+    },
+    {
+     "code": "i11",
+     "jp": "斜月",
+     "count": 1,
+     "pct": 5.6,
+     "score": 100.0
+    },
+    {
+     "code": "d5",
+     "jp": "残月",
+     "count": 1,
+     "pct": 5.6,
+     "score": 100.0
+    },
+    {
+     "code": "d11",
+     "jp": "瑞星",
+     "count": 1,
+     "pct": 5.6,
+     "score": 100.0
+    },
+    {
+     "code": "i8",
+     "jp": "嵐月",
+     "count": 1,
+     "pct": 5.6,
+     "score": 0.0
+    },
+    {
+     "code": "i10",
+     "jp": "明星",
+     "count": 1,
+     "pct": 5.6,
+     "score": 0.0
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 1,
+     "pct": 5.6,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3163",
+     "name": "Chinese National Championship 2024, Men Open Group",
+     "place": "Shiyan, China",
+     "rule": "Gomoku - Swap 2",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-03-13",
+     "date_end": "2024-03-16",
+     "rated": "Yes",
+     "games_on_site": 28,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Xiang Yinghuan",
+       "opp_id": "102118",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Fan Yutian",
+       "opp_id": "101526",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Zhu Tianyi",
+       "opp_id": "100601",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Ma Hongzhou",
+       "opp_id": "100751",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Jiang Lin",
+       "opp_id": "100965",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Zhou Zhenpei",
+       "opp_id": "102116",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Luo Mingyan",
+       "opp_id": "101629",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "2",
+     "points": "5.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3071",
+     "name": "5th National Mind Sports Games of China, Men Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-30",
+     "rated": "Yes",
+     "games_on_site": 324,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "",
+       "opp_id": "",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Liu Yang",
+       "opp_id": "100710",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Lan Zhiren",
+       "opp_id": "100231",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "He Qifa",
+       "opp_id": "100276",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhu Jianfeng",
+       "opp_id": "100041",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Yang Tingyu",
+       "opp_id": "100954",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhu Tianyi",
+       "opp_id": "100601",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Huang Shengming",
+       "opp_id": "100144",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Xu Jianxin",
+       "opp_id": "100654",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "22j",
+     "points": "5",
+     "buchholz": ""
+    },
+    {
+     "tid": "2973",
+     "name": "Chinese National Championship 2023, Men Group Preliminary",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-05-03",
+     "date_end": "2023-05-05",
+     "rated": "Yes",
+     "games_on_site": 134,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2970",
+     "name": "Chinese National City Team Tournament 2023",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-30",
+     "date_end": "2023-05-02",
+     "rated": "Yes",
+     "games_on_site": 140,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2961",
+     "name": "Chinese National Championship 2022, Men Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-03-18",
+     "date_end": "2023-03-20",
+     "rated": "Yes",
+     "games_on_site": 167,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2465",
+     "name": "Chinese National Team Championship 2021, Finals (online)",
+     "place": "Nanning, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2022-01-15",
+     "date_end": "2022-01-16",
+     "rated": "Yes",
+     "games_on_site": 84,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3309",
+     "name": "2021 Henan Renju Championship",
+     "place": "Zhengzhou, China",
+     "rule": "Yamaguchi",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Province Chess Association",
+     "chief_referee": "Zhao Yan",
+     "date": "2021-12-04",
+     "date_end": "2021-12-05",
+     "rated": "Yes",
+     "games_on_site": 16,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2466",
+     "name": "Chinese National Championship 2020, Men Group (online)",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2020-12-14",
+     "date_end": "2020-12-16",
+     "rated": "Yes",
+     "games_on_site": 123,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "1983",
+     "name": "Chinese National Team Championship 2018",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2018-04-05",
+     "date_end": "2018-04-07",
+     "rated": "Yes",
+     "games_on_site": 133,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2600",
+     "name": "Chinese National University Championship 2017, Men Group",
+     "place": "Changsha, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2017-08-19",
+     "date_end": "2017-08-21",
+     "rated": "Yes",
+     "games_on_site": 70,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
+  "邹澔非": {
+   "id": "100900",
+   "name_en": "Zou Haofei",
+   "native": "邹澔非",
+   "flag": "CHN",
+   "city": "Nanyang, China",
+   "gender": "Male",
+   "rank": "",
+   "birth": "1998-06-16",
+   "rating": 1834,
+   "rating_pos": 1020,
+   "rating_url": "https://rating.renju.net/player_100900.html",
+   "games_page": 40,
+   "photos": 1,
+   "stats": {
+    "games": 27,
+    "points": 11.5,
+    "score_rate": 42.6,
+    "wins": 10.0,
+    "wins_rate": 37.0,
+    "draws": 3.0,
+    "draws_rate": 11.1,
+    "losses": 14.0,
+    "losses_rate": 51.9,
+    "black_games": 8,
+    "black_share": 57.1,
+    "black_points": 3.5,
+    "black_points_rate": 43.8,
+    "black_wins": 3.0,
+    "black_wins_rate": 37.5,
+    "black_draws": 1.0,
+    "black_draws_rate": 12.5,
+    "black_losses": 4.0,
+    "black_losses_rate": 50.0,
+    "white_games": 6,
+    "white_share": 42.9,
+    "white_points": 3.5,
+    "white_points_rate": 58.3,
+    "white_wins": 3.0,
+    "white_wins_rate": 50.0,
+    "white_draws": 1.0,
+    "white_draws_rate": 16.7,
+    "white_losses": 2.0,
+    "white_losses_rate": 33.3
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 11,
+     "pct": 78.6,
+     "score": 45.5
+    },
+    {
+     "code": "i12",
+     "jp": "名月",
+     "count": 1,
+     "pct": 7.1,
+     "score": 100.0
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 1,
+     "pct": 7.1,
+     "score": 100.0
+    },
+    {
+     "code": "d7",
+     "jp": "金星",
+     "count": 1,
+     "pct": 7.1,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3502",
+     "name": "Chinese National Amateur King Tournament 2025",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Han Mina",
+     "date": "2025-11-29",
+     "date_end": "2025-12-01",
+     "rated": "Yes",
+     "games_on_site": 209,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Chen Xi",
+       "opp_id": "101956",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Ding Kailun",
+       "opp_id": "101673",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Xu Pengwei",
+       "opp_id": "102063",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Zeng Weicong",
+       "opp_id": "102651",
+       "res": "-",
+       "kind": "floss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "",
+       "opp_id": "",
+       "res": "-",
+       "kind": "floss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Chang Hongwei",
+       "opp_id": "102334",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Tu Shuyan",
+       "opp_id": "102293",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Wu Bei",
+       "opp_id": "102467",
+       "res": "-",
+       "kind": "floss"
+      }
+     ],
+     "played": true,
+     "rank": "46",
+     "points": "3",
+     "buchholz": "38"
+    },
+    {
+     "tid": "3432",
+     "name": "Chinese National Championship 2025, Men Open",
+     "place": "Hefei, China",
+     "rule": "Gomoku - Swap 2",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2025-05-09",
+     "date_end": "2025-05-11",
+     "rated": "Yes",
+     "games_on_site": 249,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "",
+       "opp_id": "",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Pan Jinhao",
+       "opp_id": "102506",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Wang Ziyao",
+       "opp_id": "102508",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "He Ziheng",
+       "opp_id": "102474",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Shen Zhuosheng",
+       "opp_id": "101822",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Fan Yutian",
+       "opp_id": "101526",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhao Yuhan",
+       "opp_id": "102522",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "5",
+     "points": "5.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3331",
+     "name": "2024 Henan Renju Championship,Highest group",
+     "place": "Zhengzhou, China",
+     "rule": "Classic",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Qiyuan,Henan province chess association",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-12-22",
+     "date_end": "2024-12-22",
+     "rated": "No",
+     "games_on_site": 40,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Ren Shuxian",
+       "opp_id": "101909",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Ma Xinyi",
+       "opp_id": "102435",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Li Yuanshu",
+       "opp_id": "102437",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Zhou Daokuan",
+       "opp_id": "102432",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Qiao Shixin",
+       "opp_id": "102322",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Li Hanyu",
+       "opp_id": "102436",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Pan Guanchen",
+       "opp_id": "102247",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "4a",
+     "points": "4",
+     "buchholz": ""
+    },
+    {
+     "tid": "3290",
+     "name": "1st Mind Sports Games of Shaanxi, China, Final",
+     "place": "Ankang, China",
+     "rule": "Yamaguchi",
+     "level": "Local/Area Competition",
+     "system": "Single elimination",
+     "time_control": "40min + 30s/move",
+     "organizer": "Shaanxi Province Sports Bureau",
+     "chief_referee": "Yang Bo",
+     "date": "2024-10-27",
+     "date_end": "2024-10-28",
+     "rated": "No",
+     "games_on_site": 12,
+     "rounds": 3,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Wang Huanyu",
+       "opp_id": "101149",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Shang Long",
+       "opp_id": "100624",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Xu Chengdong",
+       "opp_id": "102344",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "7",
+     "points": "1",
+     "buchholz": "3"
+    },
+    {
+     "tid": "3261",
+     "name": "Zhenjiang Gomoku Open 2024",
+     "place": "Zhenjiang, China",
+     "rule": "Gomoku - Swap 2",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Hou Jun",
+     "chief_referee": "Hou Jun",
+     "date": "2024-08-18",
+     "date_end": "2024-08-18",
+     "rated": "Yes",
+     "games_on_site": 163,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Yu Ning",
+       "opp_id": "100810",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Zhu Zhenghan",
+       "opp_id": "102327",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Pan Guanchen",
+       "opp_id": "102247",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Zheng Wei",
+       "opp_id": "101487",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhao Ying",
+       "opp_id": "102052",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Zhou Zequn",
+       "opp_id": "101684",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Sun Chongjie",
+       "opp_id": "101546",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "8",
+     "points": "5",
+     "buchholz": "26"
+    },
+    {
+     "tid": "3260",
+     "name": "2024 Henan Renju Open Tourmament",
+     "place": "Zhengzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min + 5s/move",
+     "organizer": "Henan Provincial National Fitness Center",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-07-20",
+     "date_end": "2024-07-21",
+     "rated": "No",
+     "games_on_site": 21,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Sun Junqiang",
+       "opp_id": "102325",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Dong Wenxin",
+       "opp_id": "102326",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Zhao Hui",
+       "opp_id": "100629",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Pan Guanchen",
+       "opp_id": "102247",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Xia Zhendong",
+       "opp_id": "100414",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Chen Tao",
+       "opp_id": "100281",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Liu Tianxiang",
+       "opp_id": "102323",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "4",
+     "points": "4.5",
+     "buchholz": "23.5"
+    },
+    {
+     "tid": "2596",
+     "name": "Chinese National Youth Mind Sports Games 2018, Men Group",
+     "place": "Tianjin, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2018-02-23",
+     "date_end": "2018-02-25",
+     "rated": "Yes",
+     "games_on_site": 35,
+     "played": false,
+     "games": []
+    }
+   ]
+  },
+  "马子轩": {
+   "id": "102773",
+   "name_en": "Ma Zixuan",
+   "native": "马子轩",
+   "flag": "CHN",
+   "city": "Shenzhen, China",
+   "gender": "Male",
+   "rank": "",
+   "birth": "",
+   "rating": 2316,
+   "rating_pos": 295,
+   "rating_url": "https://rating.renju.net/player_102773.html",
+   "games_page": 14,
+   "photos": null,
+   "stats": {
+    "games": 14,
+    "points": 8.0,
+    "score_rate": 57.1,
+    "wins": 8.0,
+    "wins_rate": 57.1,
+    "draws": 0.0,
+    "draws_rate": 0.0,
+    "losses": 6.0,
+    "losses_rate": 42.9,
+    "black_games": 5,
+    "black_share": 55.6,
+    "black_points": 2.0,
+    "black_points_rate": 40.0,
+    "black_wins": 2.0,
+    "black_wins_rate": 40.0,
+    "black_draws": 0.0,
+    "black_draws_rate": 0.0,
+    "black_losses": 3.0,
+    "black_losses_rate": 60.0,
+    "white_games": 4,
+    "white_share": 44.4,
+    "white_points": 3.0,
+    "white_points_rate": 75.0,
+    "white_wins": 3.0,
+    "white_wins_rate": 75.0,
+    "white_draws": 0.0,
+    "white_draws_rate": 0.0,
+    "white_losses": 1.0,
+    "white_losses_rate": 25.0
+   },
+   "openings": [
+    {
+     "code": "i2",
+     "jp": "峡月",
+     "count": 4,
+     "pct": 44.4,
+     "score": 75.0
+    },
+    {
+     "code": "d13",
+     "jp": "遊星",
+     "count": 2,
+     "pct": 22.2,
+     "score": 50.0
+    },
+    {
+     "code": "d8",
+     "jp": "松月",
+     "count": 1,
+     "pct": 11.1,
+     "score": 100.0
+    },
+    {
+     "code": "i6",
+     "jp": "雲月",
+     "count": 1,
+     "pct": 11.1,
+     "score": 0.0
+    },
+    {
+     "code": "i11",
+     "jp": "斜月",
+     "count": 1,
+     "pct": 11.1,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3692",
+     "name": "Chinese National Amateur King Tournament 2026",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Guo Song",
+     "date": "2026-11-13",
+     "date_end": "2026-11-16",
+     "rated": "Yes",
+     "games_on_site": 197,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Wang Junkai",
+       "opp_id": "101750",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Cui Zhanming",
+       "opp_id": "102394",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Peng Weigang",
+       "opp_id": "102604",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Xu Yepeng",
+       "opp_id": "100968",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Huang Daxing",
+       "opp_id": "101125",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhuang Yixiang",
+       "opp_id": "101765",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Li Jiajun",
+       "opp_id": "100889",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "17",
+     "points": "5",
+     "buchholz": "42.5"
+    },
+    {
+     "tid": "3615",
+     "name": "2026 Guangzhou Renju Open Tournament",
+     "place": "Guangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min + 5s/move",
+     "organizer": "Guangzhou Sports Bureau",
+     "chief_referee": "Li Xiaofang",
+     "date": "2026-08-08",
+     "date_end": "2026-08-08",
+     "rated": "Yes",
+     "games_on_site": 66,
+     "rounds": 5,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Xu Meiqi",
+       "opp_id": "102607",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Tu Shuyan",
+       "opp_id": "102293",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Zhang Jiayi",
+       "opp_id": "102120",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Cao Shuang",
+       "opp_id": "100741",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Liu Jinxiong",
+       "opp_id": "102772",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "11",
+     "points": "3",
+     "buchholz": "11"
+    }
+   ]
+  },
+  "黄健光": {
+   "id": "100448",
+   "name_en": "Huang Jianguang",
+   "native": "黄健光",
+   "flag": "CHN",
+   "city": "Guangxi A.R., China",
+   "gender": "Male",
+   "rank": "4 dan",
+   "birth": "",
+   "rating": 2600,
+   "rating_pos": 64,
+   "rating_url": "https://rating.renju.net/player_100448.html",
+   "games_page": 177,
+   "photos": 1,
+   "stats": {
+    "games": 175,
+    "points": 97.5,
+    "score_rate": 55.7,
+    "wins": 83.0,
+    "wins_rate": 47.4,
+    "draws": 29.0,
+    "draws_rate": 16.6,
+    "losses": 63.0,
+    "losses_rate": 36.0,
+    "black_games": 49,
+    "black_share": 57.0,
+    "black_points": 27.0,
+    "black_points_rate": 55.1,
+    "black_wins": 24.0,
+    "black_wins_rate": 49.0,
+    "black_draws": 6.0,
+    "black_draws_rate": 12.2,
+    "black_losses": 19.0,
+    "black_losses_rate": 38.8,
+    "white_games": 37,
+    "white_share": 43.0,
+    "white_points": 18.5,
+    "white_points_rate": 50.0,
+    "white_wins": 17.0,
+    "white_wins_rate": 45.9,
+    "white_draws": 3.0,
+    "white_draws_rate": 8.1,
+    "white_losses": 17.0,
+    "white_losses_rate": 45.9
+   },
+   "openings": [
+    {
+     "code": "d3",
+     "jp": "疎星",
+     "count": 11,
+     "pct": 12.8,
+     "score": 50.0
+    },
+    {
+     "code": "i11",
+     "jp": "斜月",
+     "count": 8,
+     "pct": 9.3,
+     "score": 43.8
+    },
+    {
+     "code": "d2",
+     "jp": "渓月",
+     "count": 7,
+     "pct": 8.1,
+     "score": 71.4
+    },
+    {
+     "code": "d1",
+     "jp": "寒星",
+     "count": 7,
+     "pct": 8.1,
+     "score": 42.9
+    },
+    {
+     "code": "d9",
+     "jp": "丘月",
+     "count": 6,
+     "pct": 7.0,
+     "score": 66.7
+    },
+    {
+     "code": "i2",
+     "jp": "峡月",
+     "count": 5,
+     "pct": 5.8,
+     "score": 50.0
+    },
+    {
+     "code": "d8",
+     "jp": "松月",
+     "count": 5,
+     "pct": 5.8,
+     "score": 50.0
+    },
+    {
+     "code": "d13",
+     "jp": "遊星",
+     "count": 5,
+     "pct": 5.8,
+     "score": 20.0
+    },
+    {
+     "code": "d11",
+     "jp": "瑞星",
+     "count": 4,
+     "pct": 4.7,
+     "score": 62.5
+    },
+    {
+     "code": "i6",
+     "jp": "雲月",
+     "count": 4,
+     "pct": 4.7,
+     "score": 37.5
+    },
+    {
+     "code": "i9",
+     "jp": "銀月",
+     "count": 4,
+     "pct": 4.7,
+     "score": 25.0
+    },
+    {
+     "code": "i1",
+     "jp": "長星",
+     "count": 3,
+     "pct": 3.5,
+     "score": 83.3
+    },
+    {
+     "code": "i7",
+     "jp": "浦月",
+     "count": 3,
+     "pct": 3.5,
+     "score": 66.7
+    },
+    {
+     "code": "i4",
+     "jp": "水月",
+     "count": 2,
+     "pct": 2.3,
+     "score": 100.0
+    },
+    {
+     "code": "d6",
+     "jp": "雨月",
+     "count": 2,
+     "pct": 2.3,
+     "score": 75.0
+    },
+    {
+     "code": "d7",
+     "jp": "金星",
+     "count": 2,
+     "pct": 2.3,
+     "score": 75.0
+    },
+    {
+     "code": "d4",
+     "jp": "花月",
+     "count": 2,
+     "pct": 2.3,
+     "score": 50.0
+    },
+    {
+     "code": "i8",
+     "jp": "嵐月",
+     "count": 1,
+     "pct": 1.2,
+     "score": 100.0
+    },
+    {
+     "code": "i12",
+     "jp": "名月",
+     "count": 1,
+     "pct": 1.2,
+     "score": 100.0
+    },
+    {
+     "code": "d10",
+     "jp": "新月",
+     "count": 1,
+     "pct": 1.2,
+     "score": 100.0
+    },
+    {
+     "code": "i10",
+     "jp": "明星",
+     "count": 1,
+     "pct": 1.2,
+     "score": 0.0
+    },
+    {
+     "code": "d5",
+     "jp": "残月",
+     "count": 1,
+     "pct": 1.2,
+     "score": 0.0
+    },
+    {
+     "code": "d12",
+     "jp": "山月",
+     "count": 1,
+     "pct": 1.2,
+     "score": 0.0
+    }
+   ],
+   "events": [
+    {
+     "tid": "3692",
+     "name": "Chinese National Amateur King Tournament 2026",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Guo Song",
+     "date": "2026-11-13",
+     "date_end": "2026-11-16",
+     "rated": "Yes",
+     "games_on_site": 197,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Ai Yingxiang",
+       "opp_id": "102358",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Liang Zhong",
+       "opp_id": "100785",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Xu Jiaqi",
+       "opp_id": "100208",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "He Shujun",
+       "opp_id": "101007",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Zhang Xiaojian",
+       "opp_id": "101242",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Jiao Zhengrui",
+       "opp_id": "100977",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Xia Jianjin",
+       "opp_id": "101865",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "21",
+     "points": "4.5",
+     "buchholz": "49"
+    },
+    {
+     "tid": "3502",
+     "name": "Chinese National Amateur King Tournament 2025",
+     "place": "Hangzhou, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Han Mina",
+     "date": "2025-11-29",
+     "date_end": "2025-12-01",
+     "rated": "Yes",
+     "games_on_site": 209,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Zhou Nan",
+       "opp_id": "101423",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Tong Chen",
+       "opp_id": "101330",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Li Dong",
+       "opp_id": "100290",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Jin Hongtao",
+       "opp_id": "101671",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Li Haoran",
+       "opp_id": "100749",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "white",
+       "opp": "Zhong Yuyang",
+       "opp_id": "100963",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "He Jun",
+       "opp_id": "100294",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "14",
+     "points": "5.5",
+     "buchholz": "50"
+    },
+    {
+     "tid": "3440",
+     "name": "Chinese National King Tournament 2025",
+     "place": "Xintai, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-07-26",
+     "date_end": "2025-07-29",
+     "rated": "Yes",
+     "games_on_site": 133,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Yao Bofan",
+       "opp_id": "102459",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Li Jiajun",
+       "opp_id": "100889",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Huang Xiangning",
+       "opp_id": "101009",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Cao Dong",
+       "opp_id": "100069",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Guo Renheng",
+       "opp_id": "102121",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Qiao Mingtian",
+       "opp_id": "101403",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Zhu Jianfeng",
+       "opp_id": "100041",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "7d",
+     "points": "4.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3404",
+     "name": "“Lingfeng Cup” 7th World Renju Open Blitz Game",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "International Competition",
+     "system": "Single elimination",
+     "time_control": "3min + 5s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-05-16",
+     "date_end": "2025-05-18",
+     "rated": "No",
+     "games_on_site": 59,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3384",
+     "name": "“Lingfeng Cup” 7th World Renju Open",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "International Competition",
+     "system": "Swiss system",
+     "time_control": "90min + 30s/move",
+     "organizer": "China Qiyuan, RIF",
+     "chief_referee": "Zhao Yan",
+     "date": "2025-05-11",
+     "date_end": "2025-05-19",
+     "rated": "Yes",
+     "games_on_site": 150,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Cheng Yanzhen",
+       "opp_id": "100635",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Hong Wanru",
+       "opp_id": "102460",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Jiang Qiwen",
+       "opp_id": "100394",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Cao Dong",
+       "opp_id": "100069",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Ni Zhongxing",
+       "opp_id": "100961",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Aivo Oll",
+       "opp_id": "090041",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Jin Rui",
+       "opp_id": "101480",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 9,
+       "color": "black",
+       "opp": "Kang Sang-min",
+       "opp_id": "130071",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "9",
+     "points": "5.5",
+     "buchholz": "42"
+    },
+    {
+     "tid": "3387",
+     "name": "Chinese National Championship 2025, Men Preliminary",
+     "place": "Hefei, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2025-05-07",
+     "date_end": "2025-05-10",
+     "rated": "Yes",
+     "games_on_site": 174,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Zhao Yun",
+       "opp_id": "100943",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Jiang Qiwen",
+       "opp_id": "100394",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Xu Yepeng",
+       "opp_id": "100968",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Mao Weiming",
+       "opp_id": "100949",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Ling Shijie",
+       "opp_id": "100974",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Huang Liqin",
+       "opp_id": "100274",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Lu Hai",
+       "opp_id": "100230",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "6e",
+     "points": "5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3307",
+     "name": "Chinese National Amateur King Tournament 2024",
+     "place": "Huangshan, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Competition",
+     "system": "Swiss system",
+     "time_control": "45min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2024-11-09",
+     "date_end": "2024-11-11",
+     "rated": "Yes",
+     "games_on_site": 87,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Lu Yi",
+       "opp_id": "101322",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Yan Yali",
+       "opp_id": "101099",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Ai Yingxiang",
+       "opp_id": "102358",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Zhu Zhaoyun",
+       "opp_id": "100023",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Zhong Baogui",
+       "opp_id": "100833",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Wang Qingle",
+       "opp_id": "100768",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "9f",
+     "points": "4",
+     "buchholz": ""
+    },
+    {
+     "tid": "3291",
+     "name": "Chinese National King Tournament 2024",
+     "place": "Xintai, China",
+     "rule": "Taraguchi-10",
+     "level": "Federation Title/Top Competition",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Yin Bing",
+     "date": "2024-10-26",
+     "date_end": "2024-10-29",
+     "rated": "Yes",
+     "games_on_site": 52,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Xi Zhenyang",
+       "opp_id": "100279",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Meng Jiehuan",
+       "opp_id": "100824",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Mao Weiming",
+       "opp_id": "100949",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Fu Liang",
+       "opp_id": "100151",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Chen Xin",
+       "opp_id": "100173",
+       "res": "+",
+       "kind": "fwin"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Mei Fan",
+       "opp_id": "100074",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "black",
+       "opp": "Jiao Zhengrui",
+       "opp_id": "100977",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "14",
+     "points": "2",
+     "buchholz": ""
+    },
+    {
+     "tid": "3169",
+     "name": "“Lingfeng Cup” 6th World Renju Open",
+     "place": "Anji, China",
+     "rule": "Taraguchi-10",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "90min + 30s/move",
+     "organizer": "Qi Yuan, RIF",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-05-08",
+     "date_end": "2024-05-12",
+     "rated": "Yes",
+     "games_on_site": 288,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Jang Eun Min",
+       "opp_id": "130206",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "white",
+       "opp": "Lin Huang-Yu",
+       "opp_id": "110025",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "black",
+       "opp": "Danila Gromov",
+       "opp_id": "020885",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Huang Liqin",
+       "opp_id": "100274",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Zhu Jianfeng",
+       "opp_id": "100041",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 6,
+       "color": "white",
+       "opp": "Huang Jin-xian",
+       "opp_id": "990041",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Irina Metreveli",
+       "opp_id": "020261",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Li Xiaoqing",
+       "opp_id": "100747",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Tao Junji",
+       "opp_id": "100734",
+       "res": "1",
+       "kind": "win"
+      }
+     ],
+     "played": true,
+     "rank": "21",
+     "points": "5",
+     "buchholz": "49.5"
+    },
+    {
+     "tid": "3161",
+     "name": "Chinese National Championship 2024, Men Group Preliminary",
+     "place": "Shiyan, China",
+     "rule": "Taraguchi-10",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Zhao Yan",
+     "date": "2024-03-13",
+     "date_end": "2024-03-16",
+     "rated": "Yes",
+     "games_on_site": 119,
+     "rounds": 7,
+     "games": [
+      {
+       "round": 1,
+       "color": "white",
+       "opp": "Liu Yang",
+       "opp_id": "100710",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Xu Jiaqi",
+       "opp_id": "100208",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Fu Liang",
+       "opp_id": "100151",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 4,
+       "color": "black",
+       "opp": "Xie Weixiang",
+       "opp_id": "100355",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 5,
+       "color": "white",
+       "opp": "Mao Weiming",
+       "opp_id": "100949",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Liu Jie",
+       "opp_id": "100684",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Ai Xianping",
+       "opp_id": "100073",
+       "res": "0",
+       "kind": "loss"
+      }
+     ],
+     "played": true,
+     "rank": "15c",
+     "points": "3.5",
+     "buchholz": ""
+    },
+    {
+     "tid": "3077",
+     "name": "5th National Mind Sports Games of China, Mixed Team",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-11-01",
+     "date_end": "2023-11-04",
+     "rated": "Yes",
+     "games_on_site": 231,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3071",
+     "name": "5th National Mind Sports Games of China, Men Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "Swiss system",
+     "time_control": "60min + 30s/move",
+     "organizer": "China Qiyuan",
+     "chief_referee": "Gu Liang",
+     "date": "2023-10-26",
+     "date_end": "2023-10-30",
+     "rated": "Yes",
+     "games_on_site": 324,
+     "rounds": 9,
+     "games": [
+      {
+       "round": 1,
+       "color": "black",
+       "opp": "Shi Yutong",
+       "opp_id": "100521",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 2,
+       "color": "black",
+       "opp": "Xu Yepeng",
+       "opp_id": "100968",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 3,
+       "color": "white",
+       "opp": "Mei Fan",
+       "opp_id": "100074",
+       "res": "0",
+       "kind": "loss"
+      },
+      {
+       "round": 4,
+       "color": "white",
+       "opp": "Yin Licheng",
+       "opp_id": "100005",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 5,
+       "color": "black",
+       "opp": "Lan Zhiren",
+       "opp_id": "100231",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 6,
+       "color": "black",
+       "opp": "Zhou Nan",
+       "opp_id": "101423",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 7,
+       "color": "white",
+       "opp": "Liu Chao",
+       "opp_id": "100431",
+       "res": "1",
+       "kind": "win"
+      },
+      {
+       "round": 8,
+       "color": "black",
+       "opp": "Zhu Jianfeng",
+       "opp_id": "100041",
+       "res": "½",
+       "kind": "draw"
+      },
+      {
+       "round": 9,
+       "color": "white",
+       "opp": "Wu Di",
+       "opp_id": "100067",
+       "res": "½",
+       "kind": "draw"
+      }
+     ],
+     "played": true,
+     "rank": "11b",
+     "points": "6",
+     "buchholz": ""
+    },
+    {
+     "tid": "2975",
+     "name": "Chinese National Championship 2023, Men Group Final",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-05-05",
+     "date_end": "2023-05-06",
+     "rated": "Yes",
+     "games_on_site": 12,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2973",
+     "name": "Chinese National Championship 2023, Men Group Preliminary",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-05-03",
+     "date_end": "2023-05-05",
+     "rated": "Yes",
+     "games_on_site": 134,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2970",
+     "name": "Chinese National City Team Tournament 2023",
+     "place": "Changjiang, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-04-30",
+     "date_end": "2023-05-02",
+     "rated": "Yes",
+     "games_on_site": 140,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2961",
+     "name": "Chinese National Championship 2022, Men Group Preliminary",
+     "place": "Hefei, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2023-03-18",
+     "date_end": "2023-03-20",
+     "rated": "Yes",
+     "games_on_site": 167,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2465",
+     "name": "Chinese National Team Championship 2021, Finals (online)",
+     "place": "Nanning, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2022-01-15",
+     "date_end": "2022-01-16",
+     "rated": "Yes",
+     "games_on_site": 84,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "3309",
+     "name": "2021 Henan Renju Championship",
+     "place": "Zhengzhou, China",
+     "rule": "Yamaguchi",
+     "level": "Local/Area Competition",
+     "system": "Swiss system",
+     "time_control": "30min",
+     "organizer": "Henan Province Chess Association",
+     "chief_referee": "Zhao Yan",
+     "date": "2021-12-04",
+     "date_end": "2021-12-05",
+     "rated": "Yes",
+     "games_on_site": 16,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2466",
+     "name": "Chinese National Championship 2020, Men Group (online)",
+     "place": "Tianjin, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2020-12-14",
+     "date_end": "2020-12-16",
+     "rated": "Yes",
+     "games_on_site": 123,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2226",
+     "name": "4th National Mind Sports Games of China, Mixed Team",
+     "place": "Quzhou, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2019-11-15",
+     "date_end": "2019-11-18",
+     "rated": "Yes",
+     "games_on_site": 210,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2131",
+     "name": "4th National Mind Sports Games of China, Men",
+     "place": "Quzhou, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2019-11-09",
+     "date_end": "2019-11-13",
+     "rated": "Yes",
+     "games_on_site": 286,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2123",
+     "name": "Chinese National Open 2019, Men Group",
+     "place": "Quzhou, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2019-07-15",
+     "date_end": "2019-07-17",
+     "rated": "Yes",
+     "games_on_site": 135,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2119",
+     "name": "Chinese National Team Championship 2019, Men Group",
+     "place": "Guangzhou, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2019-05-02",
+     "date_end": "2019-05-04",
+     "rated": "Yes",
+     "games_on_site": 225,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "2072",
+     "name": "“SOPAI Cup” 1st World Renju Open",
+     "place": "Anji, China",
+     "rule": "Soosyrv-8",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2018-11-22",
+     "date_end": "2018-11-25",
+     "rated": "Yes",
+     "games_on_site": 225,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "1884",
+     "name": "Chinese National Team Championship 2017",
+     "place": "Wuhan, China",
+     "rule": "Yamaguchi",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2017-04-02",
+     "date_end": "2017-04-04",
+     "rated": "Yes",
+     "games_on_site": 141,
+     "played": false,
+     "games": []
+    },
+    {
+     "tid": "641",
+     "name": "Chinese National Championship 2009",
+     "place": "Shijiazhuang, China",
+     "rule": "Classic",
+     "level": "",
+     "system": "",
+     "time_control": "",
+     "organizer": "",
+     "chief_referee": "",
+     "date": "2009-10-02",
+     "date_end": "2009-10-06",
+     "rated": "Yes",
+     "games_on_site": 233,
+     "played": false,
+     "games": []
     }
    ]
   }

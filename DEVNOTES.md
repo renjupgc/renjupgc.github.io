@@ -19,12 +19,17 @@ zayu/                 杂豫：赛事、成绩与棋手
   t{id}.html          每场赛事一页：赛事信息 + 成绩表；名称含「高校」「大学生」的
                       页头再标「选手平均等级分 + 等级」两个徽标（只给平均分与对应等级，
                       不列个人档位）
-  p/{姓名}.html       每位棋手一页：等级分走势、参赛记录、逐局战绩、成绩卡
+  p/{姓名}.html       每位棋手一页：等级分走势、参赛记录、逐局战绩、成绩卡，
+                      挂上 RIF 编号的再加「RIF 国际档案」一节（档案数字 + 等级分曲线 + 逐赛事战绩）
                       （只给 data/public_players.txt 名单里的人出页，现 595 页）
   rating.html         等级分总表（页角挂时光机入口）
   shiguang.html       等级分时光机：拖时间轴看每个比赛日的先验榜单
                       不单独列出，也不进 sitemap：只从 rating.html 的页角进
   renwu.html          人物小传
+  rif.html            RIF 世界等级分榜：默认世界前 100，可搜英文名 / 中文名 / 编号，
+                      可切「中国棋手」「站内棋手」（assets/rif-ranking.js + rif-page.js）
+  compare.html        棋手对比：两人等级分走势叠加 + 历次交手记录（assets/compare-data.js + compare.js）
+  data.html           站点数据与更新时间：每份数据的规模与最近一次刷新时间
 zaji/                 杂技：工具页
   dapu.html           打谱（含开局命名、同型局、图片认谱）
   molun.html          末轮计算器（含成绩单 OCR）
@@ -95,6 +100,10 @@ data/
   english/            连珠英语素材：cet4.txt（四级大纲）＋ renju_terms.json（术语）
                       ＋ reading.json（18 篇五子棋英语阅读、105 道题）
   rif_players.json    renju.net 抓下来的 RIF 档案（编号、段位、等级分、开局偏好、赛事与逐局记录）
+  rif_links.json      姓名 → RIF 编号的人工确认表，每条记旁证来源；棋手页与 RIF 榜都按它挂档案
+  rif_ranking.json    rating.renju.net 的世界等级分榜全量（1402 人：名次、分、标准差、近几年局数）
+  rif_ratings.json    已挂档案棋手的 RIF 详情：等级分曲线、逐赛事逐轮战绩与对手当时的分
+  player_pinyin.json  棋手姓名的全拼与首字母（676 人），站内搜索用
   zalun-words.json    杂论正文分词结果（1200 余条：词、次数、覆盖篇数、词性、分类、默认是否入云）
 
 tools/                构建脚本（见下）
@@ -144,6 +153,9 @@ python tools/check.py --strict # 有警告也返回非零，适合放进 CI
 python tools/build_zayu.py --rebuild  # 赛事页 + 等级分表 + zayu.html
 python tools/build_rating_history.py  # 按比赛日先验重放，导出等级分时序 JSON
 python tools/build_players.py         # 棋手主页（含走势图），并给等级分表里的姓名补内链
+python tools/build_rif.py             # RIF 世界等级分榜：assets/rif-ranking.js + zayu/rif.html
+python tools/build_compare.py         # 棋手对比数据 assets/compare-data.js
+python tools/build_freshness.py       # 站点数据与更新时间 zayu/data.html
 python tools/build_search_index.py    # 文章与赛事搜索索引
 python tools/build_qipu.py            # 从 matches.board_record 导出棋谱 JSON（--no-eval 跳过引擎）
 python tools/build_openings.py        # 导出有手顺的对局语料（开局命名 / 同型检索）
@@ -152,6 +164,12 @@ python tools/build_terms.py      # 术语对照表 zaji/terms.html（读 data/en
 python tools/build_seo.py        # canonical / og: / sitemap / robots / feed / 分享图
 python tools/build_img_attrs.py  # 图片尺寸、懒加载
 python tools/version_assets.py   # 给全站 css/js 打 ?v=<VERSION>，压掉旧缓存
+```
+
+棋手姓名拼音索引单独一条（需要 `pypinyin`）：
+
+```bash
+python tools/build_pinyin.py           # -> data/player_pinyin.json，搜索索引里的 y / j 字段
 ```
 
 连珠英语的词库另走一条（术语表也吃同一份数据，改词条后两个脚本都要跑）：
@@ -178,13 +196,38 @@ python tools/generate_standings_and_r7.py   # 山海杯名次表 + 第 7 轮页�
 python tools/build_exact_shanhai.py         # 山海杯逐台页（骨架取 tools/predict-page.template.html）
 ```
 
-棋手的 RIF 档案（国际连珠联盟那一套编号、等级分与开局偏好）从 renju.net 抓；页面上只登「人」这一层的数字，赛事清单与逐局记录仍以本站成绩表为准：
+棋手的 RIF 档案有两条线，页面上「RIF 国际档案」那一节把两条合在一起：
+
+**renju.net 选手页**——编号、段位、城市、出生年、开局偏好与参赛清单。页面上只登「人」这一层的数字，
+赛事清单与逐局记录仍以本站成绩表为准：
 
 ```bash
 python tools/fetch_rif_player.py 102247          # 按 RIF 编号抓，写进 data/rif_players.json
 python tools/fetch_rif_player.py --name Pan      # 只按英文名搜，列出候选编号
 python tools/build_players.py                    # 重跑棋手页，档案挂到「RIF 国际档案」一节
 ```
+
+**rating.renju.net 等级分**——RIF 官方按 WHR（Whole-History Rating）给所有下过等级赛的人算的分，
+每场赛事留着逐轮对手与对手当时的分。这条线撑起三个新页面与棋手页里的走势曲线、逐赛事战绩：
+
+```bash
+python tools/fetch_rif_rating.py --list      # 刷新世界等级分榜（1402 人，1 次请求）
+python tools/fetch_rif_rating.py --names     # 给榜上还没有中文名的棋手补名字（--limit 80 控制抓多少页）
+python tools/fetch_rif_rating.py --players   # 刷新 data/rif_links.json 里已挂档案棋手的详情
+python tools/fetch_rif_rating.py --suggest   # 列出站内名单里可能对上 RIF 的候选（不写盘）
+python tools/build_rif.py                    # 等级分榜页面
+python tools/build_players.py                # 棋手页的 RIF 一节
+```
+
+`--suggest` 只是把候选连同地点、分一起打出来，**由站主确认后手工写进 `data/rif_links.json`**：
+同名不同人的情况不少（李瑞 2015 年生、李硕在黑龙江），不能自动挂。每条链接的 `how` 字段记旁证来源——
+`event` 是本站山海杯名单与 RIF 全国业余棋王赛名单交叉命中，`place` 是 RIF 登记地点与本站地区吻合，
+`existing` 是站点原本就挂着，`henan` 是 RIF 档案里打过河南的比赛。
+
+自动刷新靠 `.github/workflows/update-rif.yml`：每周一 05:00 跑 `--list` → `--names` → `--players`，
+每月 1 日 06:00 再加一次 renju.net 档案抓取，也可以在 Actions 里手动触发（勾 `profiles` 即按月度的全量跑）。
+工作流里先 `pip install whr` 再重出棋手页——`build_rating_history.py` 缺官方 `whr` 包时会退回一个纯 Python
+近似实现，算出来的走势曲线与等级分表对不上。数据有变化才提交，提交说明带 `[skip version]`。
 
 后两个是「全站扫一遍」的脚本，可反复执行（幂等）：手写页面加了新文章、换了配图之后单独跑它们就行。
 

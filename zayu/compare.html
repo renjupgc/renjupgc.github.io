@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棋手对比 - 杂豫 - 连珠杂箱</title>
+<meta name="description" content="挑两位棋手放在一起比：等级分走势叠加、历次交手记录与胜负统计。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/zayu/compare.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="棋手对比 - 杂豫">
+<meta property="og:description" content="挑两位棋手放在一起比：等级分走势叠加、历次交手记录与胜负统计。">
+<meta property="og:url" content="https://renjupgc.github.io/zayu/compare.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="棋手对比 - 杂豫">
+<meta name="twitter:description" content="挑两位棋手放在一起比：等级分走势叠加、历次交手记录与胜负统计。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<link rel="stylesheet" href="../assets/style.css?v=1.1.0">
+<style>
+/* 对比页专用：双栏卡片、叠加曲线与交手表。全站样式不动。 */
+.cmp-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 18px;
+}
+.cmp-pick label {
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--muted);
+}
+.cmp-pick input {
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.cmp-pick input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+.cmp-swap {
+    align-self: flex-end;
+    padding: 9px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-3);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.cmp-swap:hover {
+    color: var(--ink);
+    border-color: var(--gold);
+}
+.cmp-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0 0 20px;
+}
+.cmp-card {
+    padding: 16px 18px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.cmp-card h2 {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.cmp-card h2 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+.cmp-card h2 a:hover {
+    color: var(--gold-deep);
+    border-bottom-color: var(--gold-deep);
+}
+.cmp-sub {
+    margin: 0 0 12px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+}
+.cmp-card .player-stats {
+    margin: 0;
+}
+.cmp-card.is-b h2::before,
+.cmp-card.is-a h2::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 50%;
+    vertical-align: 2px;
+}
+.cmp-card.is-a h2::before { background: var(--gold); }
+.cmp-card.is-b h2::before { background: var(--cmp-b, #6f8fa8); }
+.cmp-chart {
+    margin: 0 0 20px;
+    padding: 16px 18px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.cmp-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cmp-line-a { fill: none; stroke: var(--gold); stroke-width: 2; }
+.cmp-line-b { fill: none; stroke: var(--cmp-b, #6f8fa8); stroke-width: 2; }
+.cmp-dot-a { fill: var(--gold); }
+.cmp-dot-b { fill: var(--cmp-b, #6f8fa8); }
+.cmp-note {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+.cmp-tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-2);
+}
+.cmp-tally b {
+    font-weight: 600;
+    color: var(--ink);
+}
+.cmp-empty {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+@media (max-width: 620px) {
+    .cmp-cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body data-nav="杂豫" data-base="../">
+
+<div class="container">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <header class="article-header">
+            <h1 class="article-title">棋手对比</h1>
+            <div class="article-meta">
+                <span>栏目：<a href="../zayu.html">杂豫</a></span>
+                <span>等级分截至 <span id="cmp-asof">—</span></span>
+            </div>
+        </header>
+
+        <p class="prif-note">挑两位棋手放在一起看：左边是等级分走势的叠加，下面是两个人
+        历次交手记录。地址栏会记下当前这一对，直接把链接发给别人就行。</p>
+
+        <div class="cmp-pick">
+            <label>棋手 A
+                <input id="cmp-a" type="text" list="cmp-names" autocomplete="off" placeholder="输入姓名或拼音">
+            </label>
+            <button class="cmp-swap" id="cmp-swap" type="button">交换</button>
+            <label>棋手 B
+                <input id="cmp-b" type="text" list="cmp-names" autocomplete="off" placeholder="输入姓名或拼音">
+            </label>
+            <datalist id="cmp-names"></datalist>
+        </div>
+
+        <div class="cmp-cards">
+            <section class="cmp-card is-a" id="cmp-card-a"></section>
+            <section class="cmp-card is-b" id="cmp-card-b"></section>
+        </div>
+
+        <section class="cmp-chart">
+            <svg id="cmp-svg" viewBox="0 0 640 200" role="img" aria-label="两位棋手的等级分走势"></svg>
+            <p class="cmp-note">每个折点是一个比赛日的「当时分」：只用截至当天的对局重算，
+            不掺后来的胜负，所以末点与等级分榜一致。缺的那一段是那段日子没参赛。</p>
+        </section>
+
+        <section>
+            <h2>交手记录</h2>
+            <div class="cmp-tally" id="cmp-tally"></div>
+            <div class="table-scroll">
+                <table class="crosstab p-games" id="cmp-games">
+                    <thead><tr>
+                        <th>日期</th><th>赛事</th><th>轮次</th>
+                        <th>执先</th><th>对手</th><th>结果</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="cmp-empty" id="cmp-empty" hidden>这两个人在站上收录的比赛里还没有交过手。</p>
+        </section>
+
+        <p class="back-link"><a href="../zayu.html">← 返回杂豫</a>
+        · <a href="rating.html">等级分榜</a>
+        · <a href="rif.html">RIF 世界等级分榜</a>
+        · <a href="../index.html">返回首页</a></p>
+
+    </main>
+
+</div>
+
+<script src="../assets/layout.js?v=1.1.0"></script>
+<script src="../assets/rating-history.js?v=1.1.0"></script>
+<script src="../assets/compare-data.js?v=1.1.0"></script>
+<script src="../assets/compare.js?v=1.1.0"></script>
+<script>
+/* 站内无刷新换页时外链脚本不会重跑，这里再叫一次；boot() 自带守卫 */
+if (window.ZBX_COMPARE_PAGE) { window.ZBX_COMPARE_PAGE.boot(); }
+</script>
+
+</body>
+</html>

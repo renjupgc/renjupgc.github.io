@@ -1,0 +1,86 @@
+name: Update RIF
+
+# 让站上的 RIF 数据自己保鲜，不用站主记得去跑脚本。
+#
+#   每周一 05:00（UTC）  刷新 rating.renju.net 的榜单与已挂档案棋手的等级分详情
+#   每月 1 号 06:00      顺带把 renju.net 的选手档案（段位、开局偏好）也重抓一遍
+#   手动触发              可以在 Actions 页面勾「同时刷新 renju.net 选手档案」
+#
+# 抓完重出受影响的页面，有变化才提交。提交标题带 [skip version]，
+# 免得每次定时任务都抬一次版本号。
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      profiles:
+        description: "同时刷新 renju.net 选手档案"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rif
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh the rating list
+        run: python tools/fetch_rif_rating.py --list
+
+      - name: Fill in native names for newcomers
+        run: python tools/fetch_rif_rating.py --names --limit 80
+
+      - name: Refresh linked players' rating pages
+        run: python tools/fetch_rif_rating.py --players
+
+      - name: Refresh renju.net profiles
+        if: github.event.schedule == '0 6 1 * *' || inputs.profiles
+        run: |
+          IDS=$(python - <<'PY'
+          import json
+          d = json.load(open('data/rif_links.json', encoding='utf-8'))
+          print(' '.join(sorted({v['id'] for v in d.get('links', {}).values()})))
+          PY
+          )
+          if [ -n "$IDS" ]; then
+            python tools/fetch_rif_player.py $IDS
+          fi
+
+      - name: Install the rating engine
+        # build_players.py 画等级分走势要用官方 whr 包；缺了会退到 whr_lite 近似，
+        # 数值与站点等级分表对不上，页面就错了。
+        run: pip install whr
+
+      - name: Rebuild affected pages
+        run: |
+          python tools/build_rif.py
+          python tools/build_players.py
+          python tools/build_compare.py
+          python tools/build_freshness.py
+
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "没有变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(rif): 刷新 RIF 等级分与档案 [skip version]"
+          git push

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>站点数据与更新时间 - 杂豫 - 连珠杂箱</title>
+<meta name="description" content="站上每份数据有多少、最近一次更新是什么时候：赛事与对局、等级分、棋谱、RIF 国际档案。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/zayu/data.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="站点数据与更新时间 - 杂豫">
+<meta property="og:description" content="站上每份数据有多少、最近一次更新是什么时候：赛事与对局、等级分、棋谱、RIF 国际档案。">
+<meta property="og:url" content="https://renjupgc.github.io/zayu/data.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="站点数据与更新时间 - 杂豫">
+<meta name="twitter:description" content="站上每份数据有多少、最近一次更新是什么时候：赛事与对局、等级分、棋谱、RIF 国际档案。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<link rel="stylesheet" href="../assets/style.css?v=1.1.0">
+</head>
+
+<body data-nav="杂豫" data-base="../">
+
+<div class="container">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <header class="article-header">
+            <h1 class="article-title">站点数据与更新时间</h1>
+            <div class="article-meta">
+                <span>栏目：<a href="../zayu.html">杂豫</a></span>
+                <span>生成于本机</span>
+            </div>
+        </header>
+
+        <p class="prif-note">站上的数字分两类：一类跟着比赛录入走（赛事、对局、等级分、
+        棋谱），一类从国际连珠联盟那边抓（RIF 的等级分与选手档案）。这一页把两者
+        「有多少、最近一次更新是什么时候」摊开，免得对着旧数字犯嘀咕。</p>
+
+        <div class="table-scroll">
+            <table class="crosstab">
+                <thead><tr>
+                    <th>数据</th><th>存在哪</th><th>规模</th><th>最近更新</th><th>怎么更新</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td class="c-name">赛事与对局</td><td class="c-tb">data/renju.db</td><td>36 场赛事 · 4798 局</td><td class="c-tb">2026-12-05</td><td>录入比赛时更新</td></tr>
+                    <tr><td class="c-name">等级分</td><td class="c-tb">data/renju.db · ratings</td><td>689 人有分</td><td class="c-tb">2026-12-05</td><td>每录入一场赛事重算一次</td></tr>
+                    <tr><td class="c-name">棋谱</td><td class="c-tb">data/renju.db · matches.board_record</td><td>43 局有手顺</td><td class="c-tb">2026-12-05</td><td>随对局录入</td></tr>
+                    <tr><td class="c-name">棋手主页</td><td class="c-tb">zayu/p/</td><td>675 页（公开名单 676 人）</td><td class="c-tb">2026-12-05</td><td>tools/build_players.py 生成</td></tr>
+                    <tr><td class="c-name">文章</td><td class="c-tb">posts/</td><td>38 篇</td><td class="c-tb">—</td><td>手写</td></tr>
+                    <tr><td class="c-name">RIF 世界等级分榜</td><td class="c-tb">data/rif_ranking.json</td><td>1402 人在榜</td><td class="c-tb">2026-12-13</td><td>每周一自动抓 rating.renju.net</td></tr>
+                    <tr><td class="c-name">RIF 等级分详情</td><td class="c-tb">data/rif_ratings.json</td><td>46 人</td><td class="c-tb">2026-12-13</td><td>每周一自动抓 rating.renju.net</td></tr>
+                    <tr><td class="c-name">RIF 选手档案</td><td class="c-tb">data/rif_players.json</td><td>14 人</td><td class="c-tb">2026-12-13</td><td>每月 1 号自动抓 renju.net</td></tr>
+                    <tr><td class="c-name">姓名 ↔ RIF 编号</td><td class="c-tb">data/rif_links.json</td><td>46 条</td><td class="c-tb">—</td><td>人工确认，见 tools/fetch_rif_rating.py --suggest</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="prif-note">RIF 的两份数据由 GitHub Actions 定时刷新：每周一抓
+        <a href="https://rating.renju.net/" target="_blank" rel="noopener">rating.renju.net</a>
+        的榜单与已挂档案棋手的详情，每月 1 号再把
+        <a href="https://www.renju.net/" target="_blank" rel="noopener">renju.net</a>
+        的选手档案（段位、开局偏好）重抓一遍，抓完自动重出页面并提交。
+        哪些棋手挂 RIF 档案是人工确认的：<code>python tools/fetch_rif_rating.py --suggest</code>
+        会把站内名单里能对上中文名的候选连同地点、分一起列出来。</p>
+
+        <p class="back-link"><a href="../zayu.html">← 返回杂豫</a>
+        · <a href="rif.html">RIF 世界等级分榜</a>
+        · <a href="rating.html">等级分榜</a>
+        · <a href="../index.html">返回首页</a></p>
+
+    </main>
+
+</div>
+
+<script src="../assets/layout.js?v=1.1.0"></script>
+
+</body>
+</html>

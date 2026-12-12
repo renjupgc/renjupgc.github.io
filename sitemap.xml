@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://renjupgc.github.io/</loc></url>
-  <url><loc>https://renjupgc.github.io/lecture.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://renjupgc.github.io/xuetang.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://renjupgc.github.io/lecture.html</loc></url>
   <url><loc>https://renjupgc.github.io/posts/2024-caipan.html</loc><lastmod>2024-12-20</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://renjupgc.github.io/posts/2024-dengjisai.html</loc><lastmod>2024-07-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://renjupgc.github.io/posts/2024-gongkaisai.html</loc><lastmod>2024-07-23</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
@@ -32,6 +31,7 @@
   <url><loc>https://renjupgc.github.io/posts/2026-shiqing.html</loc><lastmod>2026-07-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://renjupgc.github.io/posts/2026-xinxiang-ribao.html</loc><lastmod>2026-06-06</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://renjupgc.github.io/posts/index.html</loc></url>
+  <url><loc>https://renjupgc.github.io/xuetang.html</loc></url>
   <url><loc>https://renjupgc.github.io/yuce.html</loc></url>
   <url><loc>https://renjupgc.github.io/zaji.html</loc></url>
   <url><loc>https://renjupgc.github.io/zaji/dapu.html</loc></url>
@@ -45,6 +45,8 @@
   <url><loc>https://renjupgc.github.io/zalun.html</loc></url>
   <url><loc>https://renjupgc.github.io/zashi.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu.html</loc></url>
+  <url><loc>https://renjupgc.github.io/zayu/compare.html</loc></url>
+  <url><loc>https://renjupgc.github.io/zayu/data.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/p/%E4%B8%81%E4%BD%B3%E6%85%A7.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/p/%E4%B8%81%E6%9D%89%E6%9D%89.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/p/%E4%B8%81%E6%B2%90%E9%91%AB.html</loc></url>
@@ -722,6 +724,7 @@
   <url><loc>https://renjupgc.github.io/zayu/p/%E9%BD%90%E5%A5%A5%E5%AE%87.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/rating.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/renwu.html</loc></url>
+  <url><loc>https://renjupgc.github.io/zayu/rif.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/t1.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/t10.html</loc></url>
   <url><loc>https://renjupgc.github.io/zayu/t101.html</loc></url>

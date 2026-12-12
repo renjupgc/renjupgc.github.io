@@ -1831,12 +1831,17 @@
         var players = window.ZBX_PLAYERS || [];
         var docs = window.ZBX_SEARCH_DOCS || [];
         var i, p, d, n, t, score;
+        var ql = q.toLowerCase().replace(/\s+/g, '');
+        var latin = /^[a-z0-9]+$/.test(ql);
         for (i = 0; i < players.length; i++) {
             p = players[i];
             n = p.n || '';
             if (n === q) { score = 4; }
             else if (n.indexOf(q) === 0) { score = 3; }
             else if (n.indexOf(q) > 0 || (p.s || '').indexOf(q) >= 0) { score = 1; }
+            else if (latin && p.y && (p.y === ql || p.j === ql)) { score = 3; }
+            else if (latin && p.y && (p.y.indexOf(ql) === 0 || p.j.indexOf(ql) === 0)) { score = 2; }
+            else if (latin && p.y && p.y.indexOf(ql) > 0) { score = 1; }
             else { continue; }
             out.push({ g: '棋手', n: n, s: p.s || '', u: p.p, score: score });
         }

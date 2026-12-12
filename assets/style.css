@@ -8908,3 +8908,129 @@ html.zbx-pal-lock body {
     :root:not([data-theme="light"]) .hero-art circle[fill="#1e1b16"] { fill: #efe9dc; }
 }
 html[data-theme="dark"] .hero-art circle[fill="#1e1b16"] { fill: #efe9dc; }
+
+/* ---------- RIF 国际档案 · 国际赛事与逐轮战绩 ---------- */
+.rif-tourneys {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+.rif-t {
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+.rif-t > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    list-style: none;
+}
+.rif-t > summary::-webkit-details-marker {
+    display: none;
+}
+.rif-t > summary::before {
+    content: "▸";
+    color: var(--faint);
+    font-size: 11px;
+    transition: transform 0.15s ease;
+}
+.rif-t[open] > summary::before {
+    transform: rotate(90deg);
+}
+.rif-t[open] > summary {
+    border-bottom: 1px solid var(--line-soft);
+}
+.rif-t .rt-date {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+}
+.rif-t .rt-name {
+    flex: 1 1 200px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.rif-t .rt-rating {
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-deep);
+}
+.rif-t .rt-n {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+.rif-t .table-scroll {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+table.rif-games {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+table.rif-games th {
+    padding: 7px 10px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+}
+table.rif-games td {
+    padding: 6px 10px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-2);
+    vertical-align: baseline;
+}
+table.rif-games td.c-tb {
+    text-align: center;
+    white-space: nowrap;
+    color: var(--muted);
+}
+table.rif-games td.c-opp a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+}
+table.rif-games td.c-opp a:hover {
+    color: var(--gold-deep);
+    border-bottom-color: var(--gold-deep);
+}
+table.rif-games tr.res-win td.c-rank {
+    color: var(--win);
+    font-weight: 600;
+}
+table.rif-games tr.res-loss td.c-rank {
+    color: var(--loss);
+    font-weight: 600;
+}
+table.rif-games tr.res-draw td.c-rank {
+    color: var(--draw);
+    font-weight: 600;
+}
+table.rif-games td.c-rank {
+    white-space: nowrap;
+}
+@media (max-width: 620px) {
+    .rif-t > summary {
+        padding: 8px 10px;
+    }
+    table.rif-games th,
+    table.rif-games td {
+        padding: 5px 7px;
+    }
+}

@@ -33,6 +33,7 @@ import os
 import re
 import sqlite3
 import sys
+from datetime import datetime, timezone
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +75,28 @@ def load_rif():
 
 
 RIF = load_rif()
+
+RIF_LINKS_FILE = os.path.join(ROOT, 'data', 'rif_links.json')
+RIF_RATINGS_FILE = os.path.join(ROOT, 'data', 'rif_ratings.json')
+
+
+def load_json(path, label):
+    """读一份可选的 JSON；没有或读不出来就当空，页面照常生成。"""
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception as e:                        # noqa: BLE001
+        print('！ %s 读不出来（%s），跳过' % (label, e))
+        return {}
+
+
+# 姓名 → RIF 编号（站主确认过的才在里头，见 data/rif_links.json）
+RIF_LINKS = load_json(RIF_LINKS_FILE, 'data/rif_links.json').get('links') or {}
+# 编号 → rating.renju.net 上的等级分、走势与逐轮战绩
+RIF_RATINGS = load_json(RIF_RATINGS_FILE, 'data/rif_ratings.json').get('players') or {}
+RIF_RATINGS_FETCHED = load_json(RIF_RATINGS_FILE, 'data/rif_ratings.json').get('fetched') or ''
 
 
 def public_players():
@@ -547,52 +570,189 @@ def render_renwu(prof):
             '']
 
 
-def render_rif(name):
-    """RIF 国际档案：renju.net 上的编号、等级分、对局统计与开局偏好。
+def rif_curve_svg(rt):
+    """RIF 等级分走势：rating.renju.net 给的是每个赛事时点的 WHR 分，按时间轴排。"""
+    pts = rt.get('curve') or []
+    if len(pts) < 2 or pts[-1][0] <= pts[0][0]:
+        return []
 
-    数据来自 tools/fetch_rif_player.py 抓下的 data/rif_players.json。
-    只取「人」这一层的数字：赛事清单与逐局记录本站另有成绩表页面，不在这儿
-    再铺一遍，免得同一盘棋两处口径对不上。
+    W, H = 640, 168
+    padL, padR, padT, padB = 52, 14, 14, 26
+    pw, ph = W - padL - padR, H - padT - padB
+    t0, t1 = pts[0][0], pts[-1][0]
+    lo = min(p[1] for p in pts)
+    hi = max(p[1] for p in pts)
+    if hi - lo < 30:
+        hi += 15
+        lo -= 15
+
+    def X(t):
+        return padL + ((t - t0) / (t1 - t0)) * pw
+
+    def Y(v):
+        return padT + ph - ((v - lo) / (hi - lo)) * ph
+
+    def ym(ms):
+        return datetime.fromtimestamp(ms / 1000.0, tz=timezone.utc).strftime('%Y-%m')
+
+    line = ' '.join('%s%.1f %.1f' % ('M' if k == 0 else 'L', X(t), Y(v))
+                    for k, (t, v) in enumerate(pts))
+    area = line + ' L%.1f %.1f L%.1f %.1f Z' % (X(pts[-1][0]), padT + ph,
+                                               X(pts[0][0]), padT + ph)
+    grid = []
+    for val in (hi, (hi + lo) / 2, lo):
+        y = Y(val)
+        grid.append('<line class="pc-grid" x1="%d" y1="%.1f" x2="%d" y2="%.1f"></line>'
+                    '<text class="pc-axis" x="%d" y="%.1f" text-anchor="end">%d</text>'
+                    % (padL, y, W - padR, y, padL - 6, y + 3, round(val)))
+    return [
+        '                <svg class="pcurve" viewBox="0 0 %d %d" role="img" '
+        'aria-label="RIF 等级分曲线">' % (W, H),
+        '                    ' + ''.join(grid),
+        '                    <path class="pc-area" d="%s"></path>' % area,
+        '                    <path class="pc-line" d="%s"></path>' % line,
+        '                    <circle class="pc-dot" cx="%.1f" cy="%.1f" r="3.4"></circle>'
+        % (X(pts[-1][0]), Y(pts[-1][1])),
+        '                    <text class="pc-axis" x="%d" y="%d">%s</text>'
+        % (padL, H - 6, ym(pts[0][0])),
+        '                    <text class="pc-axis" x="%d" y="%d" text-anchor="end">%s</text>'
+        % (W - padR, H - 6, ym(pts[-1][0])),
+        '                </svg>',
+    ]
+
+
+RIF_RES = {'win': '胜', 'loss': '负', 'draw': '和'}
+
+
+def rif_tourneys(rt):
+    """国际赛事：一场一个折叠块，里面是逐轮对手、对手当时的分与 renju.net 上的棋谱链接。"""
+    ts = rt.get('tourneys') or []
+    if not ts:
+        return []
+    out = ['                <h3 class="prif-h3">国际赛事</h3>',
+           '                <div class="rif-tourneys">']
+    for i, t in enumerate(ts):
+        games = t.get('games') or []
+        out.append('                    <details class="rif-t"%s>'
+                   % (' open' if i == 0 else ''))
+        out.append('                        <summary>'
+                   '<span class="rt-date">%s</span>'
+                   '<span class="rt-name">%s</span>'
+                   '<span class="rt-rating">%s</span>'
+                   '<span class="rt-n">%d 局</span></summary>'
+                   % (bz.esc(t.get('date') or ''), bz.esc(t.get('name') or ''),
+                      ('%.2f' % t['rating']) if t.get('rating') else '—',
+                      len(games)))
+        if games:
+            out.append('                        <div class="table-scroll">')
+            out.append('                        <table class="rif-games">')
+            out.append('                            <thead><tr><th>轮</th><th>执色</th>'
+                       '<th>结果</th><th>对手</th><th>对手分</th><th>棋谱</th>'
+                       '</tr></thead>')
+            out.append('                            <tbody>')
+            for g in games:
+                kind = g.get('kind') or ''
+                res = RIF_RES.get(kind, g.get('res') or '—')
+                opp = g.get('opp') or '—'
+                if g.get('opp_native'):
+                    opp += '（%s）' % g['opp_native']
+                if g.get('opp_id'):
+                    opp = ('<a href="https://rating.renju.net/player_%s.html" '
+                           'target="_blank" rel="noopener">%s</a>'
+                           % (g['opp_id'], bz.esc(opp)))
+                else:
+                    opp = bz.esc(opp)
+                gid = g.get('gid') or ''
+                link = ('<a href="https://www.renju.net/game/%s/" target="_blank" '
+                        'rel="noopener">↗</a>' % gid) if gid else '—'
+                out.append('                                <tr class="res-%s">'
+                           '<td class="c-tb">%d</td>'
+                           '<td class="c-tb">%s</td>'
+                           '<td class="c-rank">%s</td>'
+                           '<td class="c-opp">%s</td>'
+                           '<td class="c-tb">%s</td>'
+                           '<td class="c-tb">%s</td></tr>'
+                           % (kind or 'none', g.get('r') or 0,
+                              '黑' if g.get('color') == 'B' else '白',
+                              bz.esc(res), opp,
+                              ('%.2f' % g['opp_rating']) if g.get('opp_rating') else '—',
+                              link))
+            out += ['                            </tbody>',
+                    '                        </table>',
+                    '                        </div>']
+        out.append('                    </details>')
+    out.append('                </div>')
+    return out
+
+
+def render_rif(name):
+    """RIF 国际档案：renju.net 的登记（编号、段位、开局偏好）+ rating.renju.net 的
+    等级分、走势与逐轮战绩。
+
+    两份数据来源不同，缺哪份就少哪一半，页面照常生成：
+      data/rif_players.json  tools/fetch_rif_player.py 抓的选手页
+      data/rif_ratings.json  tools/fetch_rif_rating.py 抓的等级分页（按编号存）
+    姓名与编号的对应关系写在 data/rif_links.json 里。
     """
-    rec = RIF.get(name)
-    if not rec:
-        return []
+    rec = RIF.get(name) or {}
+    link = RIF_LINKS.get(name) or {}
+    rt = RIF_RATINGS.get(link.get('id')) or {}
     st = rec.get('stats') or {}
-    if not (rec.get('rating') or st.get('games')):
+    if not (rec.get('rating') or st.get('games') or rt.get('rating')):
         return []
+
+    rid = rec.get('id') or link.get('id') or rt.get('id') or ''
+    rating = rt.get('rating') or rec.get('rating')
+    rank = rt.get('rank') or rec.get('rating_pos')
+    games = st.get('games') or rt.get('games')
+    wins = st.get('wins') if st.get('wins') is not None else rt.get('wins')
+    draws = st.get('draws') if st.get('draws') is not None else rt.get('draws')
+    losses = st.get('losses') if st.get('losses') is not None else rt.get('losses')
 
     out = ['            <section class="p-rif">',
            '                <h2>RIF 国际档案</h2>',
            '                <p class="prif-head">',
            '                    <span class="prif-id">RIF #%s</span>'
-           % bz.esc(rec.get('id') or ''),
+           % bz.esc(rid),
            '                    <span class="prif-name">%s</span>'
-           % bz.esc(rec.get('name_en') or ''),
+           % bz.esc(rec.get('name_en') or rt.get('en') or ''),
            '                    <a class="prif-src" href="https://www.renju.net/people/%s/"'
            ' target="_blank" rel="noopener">renju.net 原页 ↗</a>'
-           % bz.esc(rec.get('id') or ''),
+           % bz.esc(rid),
            '                </p>',
            '',
            '                <div class="player-stats prif-stats">']
     cells = [
-        ('RIF 等级分', '%d' % rec['rating'] if rec.get('rating') else '—'),
-        ('世界排名', '第 %d 位' % rec['rating_pos'] if rec.get('rating_pos') else '—'),
-        ('RIF 对局', '%d 局' % st.get('games') if st.get('games') else '—'),
-        ('胜 / 和 / 负', '%d / %d / %d' % (st.get('wins') or 0, st.get('draws') or 0,
-                                          st.get('losses') or 0)),
+        ('RIF 等级分', ('%.2f' % rating) if rating else '—'),
+        ('世界排名', '第 %d 位' % rank if rank else '—'),
+        ('标准差', '±%.0f' % rt['std'] if rt.get('std') else '—'),
+        ('最高分', ('%.2f（%s）' % (rt['top'][0], rt['top'][1]))
+         if rt.get('top') else '—'),
+        ('RIF 对局', '%d 局' % games if games else '—'),
+        ('胜 / 和 / 负', '%d / %d / %d' % (wins or 0, draws or 0, losses or 0)),
         ('执黑得分率', '%.1f%%' % st['black_points_rate']
          if st.get('black_points_rate') is not None else '—'),
         ('执白得分率', '%.1f%%' % st['white_points_rate']
          if st.get('white_points_rate') is not None else '—'),
+        ('近一年', '%d 局' % rt['gy1'] if rt.get('gy1') else '—'),
     ]
     for k, v in cells:
         out.append('                    <span class="ps"><span class="ps-k">%s</span>'
                    '<span class="ps-v">%s</span></span>' % (bz.esc(k), bz.esc(v)))
     out += ['                </div>',
-            '                <p class="prif-note">上表是国际连珠联盟（RIF）在 renju.net 上的'
-            '登记：等级分是 RIF 自己的一套分，与本站那份'
+            '                <p class="prif-note">上表是国际连珠联盟（RIF）的登记：'
+            '等级分与排名取自 rating.renju.net 的 WHR 榜单，与本站那份'
             ' <a href="../rating.html">河南高校爱好者等级分</a> 各算各的，不能直接对比。</p>',
             '']
+
+    curve = rif_curve_svg(rt)
+    if curve:
+        out += ['                <h3 class="prif-h3">等级分走势</h3>']
+        out += curve
+        out += ['                <p class="prif-note">每个折点是一场 RIF 登记的赛事，'
+                '取的是那场赛事结束时的分；平段就是那段时间没参赛。'
+                '数据抓取于 %s。</p>' % bz.esc(RIF_RATINGS_FETCHED or ''),
+                '']
 
     ops = (rec.get('openings') or [])[:8]
     if ops:
@@ -608,7 +768,10 @@ def render_rif(name):
                 % (st.get('games') or 0),
                 '']
 
-    out += ['            </section>', '']
+    out += rif_tourneys(rt)
+    out += ['                <p class="prif-note">赛事与逐轮战绩取自 rating.renju.net，'
+            '「棋谱」一列链到 renju.net 上的对局记录。</p>',
+            '            </section>', '']
     return out
 
 
@@ -853,11 +1016,14 @@ def page(name, rec, events, games, reports, index, total_players, arts,
         desc = '%s%s的个人主页：等级分 %s，%s参赛 %d 场。' % (
             name, '（%s）' % sub if sub else '', pt, where,
             len([e for e in events if e.get('real', True)]) + len(extras))
-    rif = RIF.get(name)
-    if rif and rif.get('rating'):
-        desc += 'RIF 编号 %s，RIF 等级分 %d（世界第 %s 位）。' % (
-            rif.get('id'), rif['rating'],
-            rif.get('rating_pos') or '—')
+    link = RIF_LINKS.get(name) or {}
+    rt = RIF_RATINGS.get(link.get('id')) or {}
+    rif = RIF.get(name) or {}
+    r_rating = rt.get('rating') or rif.get('rating')
+    r_rank = rt.get('rank') or rif.get('rating_pos')
+    if r_rating:
+        desc += 'RIF 编号 %s，RIF 等级分 %.2f（世界第 %s 位）。' % (
+            link.get('id') or rif.get('id'), r_rating, r_rank or '—')
 
     html = bz.render_head(
         title='%s - 杂豫 - 连珠杂箱' % bz.esc(name),
@@ -955,6 +1121,8 @@ def write_search_index(names, ratings, profiles):
     用 <script> 载入才在 file:// 下也能搜。
     """
     rec = {r['name']: r for r in ratings}
+    py = load_json(os.path.join(ROOT, 'data', 'player_pinyin.json'),
+                   'data/player_pinyin.json')
     rows = []
     for name in names:
         r = rec.get(name) or {}
@@ -966,10 +1134,11 @@ def write_search_index(names, ratings, profiles):
             bits.append(p['tag'].replace(' · ', ' '))
         if p.get('dan') and p['dan'] != '段位未载':
             bits.append(p['dan'])
-        rd = RIF.get(name)
-        if rd:
+        rd = RIF.get(name) or {}
+        rid = rd.get('id') or (RIF_LINKS.get(name) or {}).get('id')
+        if rid:
             # RIF 编号也进副标题，搜「102247」能直接找到人
-            bits.append('RIF #%s' % rd.get('id'))
+            bits.append('RIF #%s' % rid)
         if r.get('rating') is not None:
             # 入榜的报榜上位次，未入榜的（成人、没够门槛）只报预估位次
             if r.get('rank'):
@@ -978,11 +1147,17 @@ def write_search_index(names, ratings, profiles):
                 bits.append('预估第 %s 位' % r.get('est_rank'))
         elif p:
             bits.append('人物')
-        rows.append({'n': name,
-                     'p': 'zayu/p/%s.html' % quote(name),
-                     's': ' · '.join(bits),
-                     # 未入榜的按预估位次排，不占榜单的序号
-                     'k': (r.get('rank') or r.get('est_rank')) or 9999})
+        row = {'n': name,
+               'p': 'zayu/p/%s.html' % quote(name),
+               's': ' · '.join(bits),
+               # 未入榜的按预估位次排，不占榜单的序号
+               'k': (r.get('rank') or r.get('est_rank')) or 9999}
+        # 拼音：y 全拼、j 首字母，搜「panguanchen」「pgc」都能命中
+        y = py.get(name)
+        if y:
+            row['y'] = y[0]
+            row['j'] = y[1]
+        rows.append(row)
     rows.sort(key=lambda x: (x['k'], x['n']))
     body = ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':'))
                       for x in rows)

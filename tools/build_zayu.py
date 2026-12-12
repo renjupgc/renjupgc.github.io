@@ -1357,6 +1357,18 @@ def list_page(ts, by_tid, as_of=None):
                  '        </a>',
                  '']
     body += ['        <section>',
+             '            <h2>世界舞台与对比</h2>',
+             '            <ul class="tool-list">',
+             '                <li><a href="zayu/rif.html"><b>RIF 世界等级分榜</b>'
+             '<span>国际连珠联盟自己的一套分：全世界在榜棋手的名次、等级分与近一年局数'
+             '，中国棋手可按中文名检索</span></a></li>',
+             '                <li><a href="zayu/compare.html"><b>棋手对比</b>'
+             '<span>挑两位棋手放在一起比：等级分走势叠加、历次交手记录与胜负统计</span>'
+             '</a></li>',
+             '            </ul>',
+             '        </section>',
+             '',
+             '        <section>',
              '            <h2>杂豫</h2>',
              '            <ul class="tournament-list">']
     for t in ts:
