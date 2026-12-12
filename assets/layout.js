@@ -1593,3 +1593,448 @@
         window.setInterval(tick, 350);
     }
 })();
+
+/*
+ * 站点外壳增强
+ * ------------------------------------------------------------
+ * 放在 layout.js 末尾，四个页面共用的小功能：
+ *
+ *   1. 主题切换   页头的「外观」按钮在 跟随系统 / 浅色 / 深色 之间循环，
+ *                 选择记在 localStorage；样式本身已支持 prefers-color-scheme，
+ *                 这里只是补上「手动指定」这一档。
+ *   2. 全站搜索   Ctrl/⌘+K 或按 / 唤起面板，任何页面都能查棋手、文章与赛事，
+ *                 索引第一次打开时才加载。
+ *   3. 回到顶部   滚过两屏后右下角出现，长文与长列表用得上。
+ *   4. 离线可用   注册 Service Worker，并补上 manifest 链接。
+ *
+ * 都不参与首屏渲染：按钮等页头画完再挂，脚本在 load 之后、空闲时才注册。
+ */
+(function () {
+    'use strict';
+
+    var doc = document;
+    var root = doc.documentElement;
+    var base = (doc.body && doc.body.getAttribute('data-base')) || '';
+
+    function asset(p) {
+        var url = base + p;
+        return window.ZBX_ASSET ? window.ZBX_ASSET(url) : url;
+    }
+
+    function store(key, val) {
+        try {
+            if (val === undefined) { return window.localStorage.getItem(key); }
+            window.localStorage.setItem(key, val);
+        } catch (e) { /* 隐私模式：这次会话内不记 */ }
+        return null;
+    }
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    /* ====================================================== 1. 主题 */
+
+    var THEME_KEY = 'zbx_theme';
+    var THEMES = ['auto', 'light', 'dark'];
+    var THEME_TEXT = { auto: '跟随系统', light: '浅色', dark: '深色' };
+    var ICON = {
+        auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8v16.4" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>',
+        light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></g></svg>',
+        dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z" fill="currentColor"/></svg>'
+    };
+
+    function currentTheme() {
+        var v = store(THEME_KEY);
+        return THEMES.indexOf(v) >= 0 ? v : 'auto';
+    }
+
+    function applyTheme(v) {
+        if (v === 'auto') {
+            root.removeAttribute('data-theme');
+        } else {
+            root.setAttribute('data-theme', v);
+        }
+        /* 让浏览器控件、地址栏跟着变色 */
+        var meta = doc.querySelector('meta[name="theme-color"]');
+        if (meta) {
+            var dark = v === 'dark' ||
+                (v === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            meta.setAttribute('content', dark ? '#14120e' : '#f6f2e9');
+        }
+    }
+
+    applyTheme(currentTheme());
+
+    /* ====================================================== 2. 页头工具 */
+
+    var themeBtn = null;
+    var searchBtn = null;
+
+    function paintTheme() {
+        if (!themeBtn) { return; }
+        var v = currentTheme();
+        themeBtn.innerHTML = '<span class="zbx-tool-ico">' + ICON[v] + '</span>';
+        var label = '外观：' + THEME_TEXT[v] + '（点一下切换）';
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.setAttribute('title', label);
+        themeBtn.setAttribute('data-theme', v);
+    }
+
+    function mountTools() {
+        var inner = doc.querySelector('.site-head-inner');
+        if (!inner || inner.querySelector('.zbx-tools')) { return; }
+
+        var box = doc.createElement('div');
+        box.className = 'zbx-tools';
+
+        searchBtn = doc.createElement('button');
+        searchBtn.type = 'button';
+        searchBtn.className = 'zbx-tool';
+        searchBtn.innerHTML =
+            '<span class="zbx-tool-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+            '<path d="M16.4 16.4 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+            '</svg></span><span class="zbx-tool-txt">搜索</span>';
+        searchBtn.setAttribute('aria-label', '全站搜索（Ctrl 或 ⌘ 加 K）');
+        searchBtn.setAttribute('title', '全站搜索　Ctrl / ⌘ + K');
+        searchBtn.addEventListener('click', function () { openPalette(); });
+
+        themeBtn = doc.createElement('button');
+        themeBtn.type = 'button';
+        themeBtn.className = 'zbx-tool';
+        themeBtn.addEventListener('click', function () {
+            var next = THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length];
+            store(THEME_KEY, next);
+            applyTheme(next);
+            paintTheme();
+        });
+
+        box.appendChild(searchBtn);
+        box.appendChild(themeBtn);
+
+        var slot = inner.querySelector('.site-user-slot');
+        if (slot) { inner.insertBefore(box, slot); }
+        else { inner.appendChild(box); }
+
+        paintTheme();
+    }
+
+    /* 换页会重画页头，工具按钮跟着补回来 */
+    if (window.ZBX && window.ZBX.renderHeader && !window.__zbxToolsWrapped) {
+        window.__zbxToolsWrapped = true;
+        var prevRender = window.ZBX.renderHeader;
+        window.ZBX.renderHeader = function () {
+            prevRender();
+            mountTools();
+        };
+    }
+
+    if (doc.readyState === 'loading') {
+        doc.addEventListener('DOMContentLoaded', mountTools);
+    } else {
+        mountTools();
+    }
+
+    /* 系统主题变了，「跟随系统」这一档要跟着刷新地址栏颜色 */
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onScheme = function () { if (currentTheme() === 'auto') { applyTheme('auto'); } };
+        if (mq.addEventListener) { mq.addEventListener('change', onScheme); }
+        else if (mq.addListener) { mq.addListener(onScheme); }
+    }
+
+    /* ====================================================== 3. 回到顶部 */
+
+    var topBtn = null;
+    var topRaf = 0;
+
+    function topPaint() {
+        topRaf = 0;
+        if (!topBtn) { return; }
+        var show = window.pageYOffset > Math.max(700, window.innerHeight * 1.6);
+        topBtn.classList.toggle('is-on', show);
+        topBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
+        topBtn.tabIndex = show ? 0 : -1;
+    }
+
+    function topSchedule() {
+        if (topRaf) { return; }
+        topRaf = window.requestAnimationFrame ?
+            window.requestAnimationFrame(topPaint) : window.setTimeout(topPaint, 16);
+    }
+
+    function mountTop() {
+        if (doc.getElementById('zbx-top')) { return; }
+        topBtn = doc.createElement('button');
+        topBtn.id = 'zbx-top';
+        topBtn.type = 'button';
+        topBtn.className = 'zbx-top';
+        topBtn.setAttribute('aria-label', '回到顶部');
+        topBtn.setAttribute('title', '回到顶部');
+        topBtn.setAttribute('aria-hidden', 'true');
+        topBtn.tabIndex = -1;
+        topBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M12 19V5.5M5.8 11.4 12 5.2l6.2 6.2" fill="none" stroke="currentColor" ' +
+            'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        topBtn.addEventListener('click', function () {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            var main = doc.querySelector('main');
+            if (main) {
+                window.setTimeout(function () {
+                    try { main.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+                }, 300);
+            }
+        });
+        doc.body.appendChild(topBtn);
+        window.addEventListener('scroll', topSchedule, { passive: true });
+        window.addEventListener('resize', topSchedule);
+        topPaint();
+    }
+
+    if (doc.readyState === 'loading') {
+        doc.addEventListener('DOMContentLoaded', mountTop);
+    } else {
+        mountTop();
+    }
+
+    /* ====================================================== 4. 全站搜索面板 */
+
+    var pal = null;
+    var palInput = null;
+    var palList = null;
+    var palItems = [];
+    var palActive = -1;
+    var palLoading = false;
+
+    function loadIndex(done) {
+        if (window.ZBX_PLAYERS && window.ZBX_SEARCH_DOCS) { done(); return; }
+        if (palLoading) { return; }
+        palLoading = true;
+        var left = 2;
+        function step() { if (--left === 0) { palLoading = false; done(); } }
+        ['assets/players.js', 'assets/search-index.js'].forEach(function (src) {
+            var s = doc.createElement('script');
+            s.src = asset(src);
+            s.onload = step;
+            s.onerror = step;
+            doc.head.appendChild(s);
+        });
+    }
+
+    /* 全等 > 开头 > 包含；文章标题命中排在姓名命中之前（与首页搜索同一套口径） */
+    function find(q) {
+        var out = [];
+        var players = window.ZBX_PLAYERS || [];
+        var docs = window.ZBX_SEARCH_DOCS || [];
+        var i, p, d, n, t, score;
+        for (i = 0; i < players.length; i++) {
+            p = players[i];
+            n = p.n || '';
+            if (n === q) { score = 4; }
+            else if (n.indexOf(q) === 0) { score = 3; }
+            else if (n.indexOf(q) > 0 || (p.s || '').indexOf(q) >= 0) { score = 1; }
+            else { continue; }
+            out.push({ g: '棋手', n: n, s: p.s || '', u: p.p, score: score });
+        }
+        for (i = 0; i < docs.length; i++) {
+            d = docs[i];
+            t = d.t || '';
+            if (t === q) { score = 6; }
+            else if (t.indexOf(q) === 0) { score = 5; }
+            else if (t.indexOf(q) > 0) { score = 3; }
+            else if ((d.d || '').indexOf(q) >= 0) { score = 2; }
+            else { continue; }
+            out.push({
+                g: d.k || '文章', n: t,
+                s: (d.y ? d.y + ' · ' : '') + (d.d || ''),
+                u: d.u, score: score
+            });
+        }
+        out.sort(function (a, b) { return b.score - a.score; });
+        return out.slice(0, 12);
+    }
+
+    function palRender(list) {
+        palItems = list;
+        palActive = list.length ? 0 : -1;
+        if (!list.length) {
+            palList.innerHTML = '<p class="zbx-pal-empty">没有找到相关内容</p>';
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            html += '<a class="zbx-pal-item' + (i === 0 ? ' is-active' : '') + '" href="' +
+                esc(base + it.u) + '">' +
+                '<span class="zbx-pal-g">' + esc(it.g) + '</span>' +
+                '<span class="zbx-pal-n">' + esc(it.n) + '</span>' +
+                '<span class="zbx-pal-s">' + esc(it.s) + '</span></a>';
+        }
+        palList.innerHTML = html;
+    }
+
+    function palMove(step) {
+        if (!palItems.length) { return; }
+        palActive = (palActive + step + palItems.length) % palItems.length;
+        var kids = palList.querySelectorAll('.zbx-pal-item');
+        for (var i = 0; i < kids.length; i++) {
+            kids[i].classList.toggle('is-active', i === palActive);
+        }
+        if (kids[palActive]) { kids[palActive].scrollIntoView({ block: 'nearest' }); }
+    }
+
+    function palGo() {
+        var kids = palList.querySelectorAll('.zbx-pal-item');
+        var el = kids[palActive >= 0 ? palActive : 0];
+        if (el) { el.click(); }
+    }
+
+    function buildPalette() {
+        if (pal) { return; }
+        pal = doc.createElement('div');
+        pal.className = 'zbx-pal';
+        pal.hidden = true;
+        pal.innerHTML =
+            '<div class="zbx-pal-back" data-close="1"></div>' +
+            '<div class="zbx-pal-box" role="dialog" aria-modal="true" aria-label="全站搜索">' +
+            '<div class="zbx-pal-head">' +
+            '<span class="zbx-pal-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+            '<path d="M16.4 16.4 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+            '</svg></span>' +
+            '<input class="zbx-pal-input" type="search" inputmode="search" autocomplete="off" ' +
+            'placeholder="搜棋手、文章或赛事" aria-label="全站搜索">' +
+            '<button class="zbx-pal-x" type="button" data-close="1" aria-label="关闭搜索">Esc</button>' +
+            '</div>' +
+            '<div class="zbx-pal-list" role="listbox" aria-label="搜索结果"></div>' +
+            '<p class="zbx-pal-foot"><kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>Enter</kbd> 打开　<kbd>Esc</kbd> 关闭</p>' +
+            '</div>';
+        doc.body.appendChild(pal);
+
+        palInput = pal.querySelector('.zbx-pal-input');
+        palList = pal.querySelector('.zbx-pal-list');
+
+        pal.addEventListener('click', function (e) {
+            if (e.target && e.target.getAttribute && e.target.getAttribute('data-close') === '1') {
+                closePalette();
+            }
+        });
+
+        palInput.addEventListener('input', function () {
+            var q = palInput.value.trim();
+            palRender(q ? find(q) : []);
+        });
+
+        palInput.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') { e.preventDefault(); palMove(1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); palMove(-1); }
+            else if (e.key === 'Enter') { e.preventDefault(); palGo(); }
+            else if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closePalette(); }
+        });
+
+        palList.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('.zbx-pal-item') : null;
+            if (a) { closePalette(); }
+        });
+    }
+
+    var lastFocus = null;
+
+    function openPalette() {
+        buildPalette();
+        if (!pal.hidden) { palInput.focus(); return; }
+        lastFocus = doc.activeElement;
+        pal.hidden = false;
+        pal.classList.add('is-open');
+        doc.documentElement.classList.add('zbx-pal-lock');
+        palInput.value = '';
+        palList.innerHTML = '<p class="zbx-pal-empty">正在载入索引…</p>';
+        palInput.focus();
+        loadIndex(function () {
+            if (pal.hidden) { return; }
+            var q = palInput.value.trim();
+            palRender(q ? find(q) : []);
+            if (!q) {
+                palList.innerHTML = '<p class="zbx-pal-empty">输入姓名、术语、文章标题或赛事名称。</p>';
+            }
+        });
+    }
+
+    function closePalette() {
+        if (!pal || pal.hidden) { return; }
+        pal.hidden = true;
+        pal.classList.remove('is-open');
+        doc.documentElement.classList.remove('zbx-pal-lock');
+        if (lastFocus && lastFocus.focus) {
+            try { lastFocus.focus(); } catch (e) { /* 忽略 */ }
+        }
+    }
+
+    function inField(el) {
+        if (!el) { return false; }
+        var tag = el.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    }
+
+    doc.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if ((e.ctrlKey || e.metaKey) && (k === 'k' || k === 'K')) {
+            e.preventDefault();
+            if (pal && !pal.hidden) { closePalette(); } else { openPalette(); }
+            return;
+        }
+        if (k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField(e.target)) {
+            /* 页面上本来就有搜索框就先用它，没有再开面板 */
+            var home = doc.querySelector('#player-search .hs-input');
+            if (home) {
+                e.preventDefault();
+                home.focus();
+                if (window.ZBX_PLAYERS_LOAD) { window.ZBX_PLAYERS_LOAD(); }
+            } else {
+                e.preventDefault();
+                openPalette();
+            }
+        }
+    });
+
+    /* ====================================================== 5. 离线可用 */
+
+    function mountManifest() {
+        if (doc.querySelector('link[rel="manifest"]')) { return; }
+        var l = doc.createElement('link');
+        l.rel = 'manifest';
+        l.href = base + 'manifest.webmanifest';
+        doc.head.appendChild(l);
+    }
+
+    function registerSW() {
+        if (!('serviceWorker' in navigator)) { return; }
+        if (!/^https?:$/.test(location.protocol)) { return; }
+        var off = /(?:^|[?&])nosw=1(?:&|$)/.test(location.search);
+        if (off) {
+            navigator.serviceWorker.getRegistrations().then(function (list) {
+                list.forEach(function (r) { r.unregister(); });
+            })['catch'](function () { /* 忽略 */ });
+            return;
+        }
+        navigator.serviceWorker.register(base + 'sw.js', { updateViaCache: 'none' })
+            ['catch'](function () { /* 注册失败不影响浏览 */ });
+    }
+
+    function idle(fn) {
+        if (window.requestIdleCallback) { window.requestIdleCallback(fn, { timeout: 4000 }); }
+        else { window.setTimeout(fn, 1200); }
+    }
+
+    function later() {
+        mountManifest();
+        idle(registerSW);
+    }
+
+    if (doc.readyState === 'complete') { later(); }
+    else { window.addEventListener('load', later); }
+})();

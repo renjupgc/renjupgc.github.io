@@ -146,6 +146,25 @@
             </div>
         </section>
 
+        <!-- 今日一局：数据与棋盘脚本都等这一块滚进视口才加载，不占首屏 -->
+        <section class="daily-game" id="daily-game" aria-label="今日一局">
+            <div class="dg-head">
+                <h2>今日一局</h2>
+            </div>
+            <p class="dg-sub">每天换一局有棋谱的对局。可以逐手翻，也可以让它自己走完。</p>
+            <div class="dg-body">
+                <div class="dg-board"></div>
+                <div class="dg-meta">
+                    <div class="dg-info"></div>
+                    <div class="dg-actions">
+                        <button type="button" class="dg-auto" aria-pressed="false">自动播放</button>
+                        <button type="button" class="dg-again">换一局</button>
+                    </div>
+                    <p class="dg-tip">棋谱取自站内的赛事对局记录。棋盘下方的按钮可以回到开局、上一手、下一手、跳到终局；「自动播放」会从第一手重新走一遍。</p>
+                </div>
+            </div>
+        </section>
+
         <section>
             <h2>馆藏新篇</h2>
             <p class="home-knowledge-sub">赛事纪事与人物故事照旧留存，作为史料与读本，不只是比分。</p>
@@ -204,6 +223,7 @@
 </div>
 
 <script src="assets/layout.js?v=1.0.1"></script>
+<script src="assets/daily-game.js?v=1.0.1"></script>
 <script>
 (function () {
     'use strict';

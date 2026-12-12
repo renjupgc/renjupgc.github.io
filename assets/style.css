@@ -8267,7 +8267,7 @@ table.ratings .r-name a:hover {
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
         color-scheme: dark;
 
         --paper: #14120e;
@@ -8425,3 +8425,486 @@ table.ratings .r-name a:hover {
 @media (max-width: 520px) {
     .zbx-guard { font-size: 12px; gap: 8px; padding: 8px 10px 8px 12px; bottom: 12px; }
 }
+
+/* ==========================================================================
+   手动深色
+   --------------------------------------------------------------------------
+   上面那段深色只在系统偏好为深色时生效；页头的「外观」按钮可以手动指定，
+   写了 data-theme="dark" 就走这里，data-theme="light" 则把上面那段关掉。
+   规则与上面逐条对应，只是选择器前面多了一层 html[data-theme="dark"]，
+   特异性更高，压得住基础样式与页面内联样式。
+   ========================================================================== */
+:root[data-theme="dark"] {
+        color-scheme: dark;
+
+        --paper: #14120e;
+        --paper-rgb: 20, 18, 14;
+        --paper-deep: #1b1812;
+        --surface: #201c15;
+        --surface-rgb: 32, 28, 21;
+        --glass-rgb: 48, 42, 31;
+        --surface-2: #262117;
+        --surface-2-rgb: 38, 33, 23;
+
+        --ink: #f1e9d8;
+        --ink-2: #d9d0bf;
+        --ink-3: #b8ad99;
+        --muted: #938977;
+        --faint: #7e7462;
+
+        --line: #3a3327;
+        --line-soft: #2d271f;
+
+        --gold: #c9a86f;
+        --gold-deep: #dcc08d;
+        --gold-tint: #2e2618;
+        --gold-tint-rgb: 46, 38, 24;
+
+        --win: #e08078;
+        --loss: #84b894;
+        --draw: #a9a08e;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+    }
+
+html[data-theme="dark"] {
+        color-scheme: dark;
+    }
+
+html[data-theme="dark"] body {
+        background:
+            radial-gradient(1100px 520px at 50% -8%, #211c13 0%, rgba(33, 28, 19, 0) 62%),
+            var(--paper);
+        color: var(--ink-2);
+    }
+
+html[data-theme="dark"] body::before {
+        background-image:
+            linear-gradient(to right, rgba(201, 168, 111, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(201, 168, 111, 0.045) 1px, transparent 1px);
+    }
+
+html[data-theme="dark"] .site-head {
+        background: rgba(var(--paper-rgb), 0.97);
+    }
+
+html[data-theme="dark"] .site-head.is-stuck {
+        box-shadow: 0 12px 30px -26px rgba(0, 0, 0, 0.9);
+    }
+
+html[data-theme="dark"] .site-nav a:hover {
+        background: rgba(201, 168, 111, 0.14);
+    }
+
+html[data-theme="dark"] .hero {
+        background:
+            radial-gradient(120% 140% at 100% 0%, #2a2418 0%, rgba(var(--surface-rgb), 0) 58%),
+            linear-gradient(150deg, #1f1b13 0%, #241f16 46%, #1b1710 100%);
+    }
+
+html[data-theme="dark"] .hero-link {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+html[data-theme="dark"] .nt-label {
+        background: linear-gradient(180deg, #332a1b, #2a2317);
+    }
+
+html[data-theme="dark"] .mention-card,
+html[data-theme="dark"] .rh-rules,
+html[data-theme="dark"] .lead {
+        border-color: var(--line);
+        background: var(--surface-2);
+    }
+
+html[data-theme="dark"] .vcf-msg.is-wait,
+html[data-theme="dark"] .jz-msg.is-wait {
+        background: repeating-linear-gradient(135deg,
+            #241f16, #241f16 10px, #2c261b 10px, #2c261b 20px);
+    }
+
+html[data-theme="dark"] .music-box {
+        box-shadow:
+            0 12px 30px -16px rgba(0, 0, 0, 0.7),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+html[data-theme="dark"] .kg-status {
+        color: var(--muted);
+        background: rgba(var(--surface-rgb), 0.92);
+        border-color: var(--line);
+    }
+
+html[data-theme="dark"] .rank-list .medal.r3 {
+        border-color: #4a3f2a;
+        background: #332a1b;
+        color: #d8c49a;
+    }
+
+html[data-theme="dark"] .skip-link {
+        color: var(--paper);
+        background: var(--ink);
+    }
+
+/* ==========================================================================
+   站点外壳增强（页头工具、回到顶部、全站搜索面板、今日一局）
+   --------------------------------------------------------------------------
+   对应 assets/layout.js 末尾那一段与 assets/daily-game.js。
+   颜色一律走变量，深浅两套主题自动跟着换。
+   ========================================================================== */
+
+/* ---------- 页头工具按钮 ---------- */
+
+.zbx-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+}
+
+.zbx-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-3);
+    font: 13px var(--sans);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.zbx-tool:hover {
+    color: var(--ink);
+    background: rgba(176, 141, 87, 0.12);
+    border-color: var(--line-soft);
+}
+
+.zbx-tool-ico {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+.zbx-tool-ico svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 760px) {
+    .zbx-tool-txt { display: none; }
+    .zbx-tool { padding: 6px 7px; }
+}
+
+/* ---------- 回到顶部 ---------- */
+
+.zbx-top {
+    position: fixed;
+    right: 18px;
+    bottom: 86px;
+    z-index: 60;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink-3);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.zbx-top.is-on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.zbx-top:hover {
+    color: var(--gold-deep);
+    border-color: var(--gold);
+}
+
+.zbx-top svg {
+    width: 19px;
+    height: 19px;
+}
+
+@media (max-width: 560px) {
+    .zbx-top { right: 12px; bottom: 78px; width: 36px; height: 36px; }
+}
+
+/* ---------- 全站搜索面板 ---------- */
+
+html.zbx-pal-lock,
+html.zbx-pal-lock body {
+    overflow: hidden;
+}
+
+.zbx-pal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: start center;
+    padding: min(12vh, 96px) 16px 24px;
+}
+
+.zbx-pal[hidden] { display: none; }
+
+.zbx-pal-back {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 18, 14, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.zbx-pal-box {
+    position: relative;
+    width: min(100%, 620px);
+    max-height: min(72vh, 560px);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: 0 30px 70px -30px rgba(20, 18, 14, 0.7);
+    overflow: hidden;
+    animation: zbxPalIn 0.16s ease both;
+}
+
+@keyframes zbxPalIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+}
+
+.zbx-pal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.zbx-pal-ico {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--faint);
+}
+
+.zbx-pal-ico svg { display: block; width: 100%; height: 100%; }
+
+.zbx-pal-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 16px/1.5 var(--sans);
+}
+
+.zbx-pal-input::placeholder { color: var(--faint); }
+
+.zbx-pal-x {
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font: 11px var(--mono);
+    cursor: pointer;
+}
+
+.zbx-pal-x:hover { color: var(--ink); border-color: var(--gold); }
+
+.zbx-pal-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    overscroll-behavior: contain;
+}
+
+.zbx-pal-empty {
+    margin: 0;
+    padding: 22px 14px;
+    text-align: center;
+    color: var(--muted);
+    font: 13.5px var(--sans);
+}
+
+.zbx-pal-item {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    color: var(--ink-2);
+    text-decoration: none;
+}
+
+.zbx-pal-item:hover,
+.zbx-pal-item.is-active {
+    background: var(--gold-tint);
+    text-decoration: none;
+}
+
+.zbx-pal-g {
+    grid-row: span 2;
+    align-self: start;
+    padding-top: 2px;
+    color: var(--gold-deep);
+    font: 600 11px var(--sans);
+    letter-spacing: 0.06em;
+}
+
+.zbx-pal-n {
+    font: 600 15px/1.5 var(--serif);
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zbx-pal-s {
+    font: 12.5px/1.5 var(--sans);
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zbx-pal-foot {
+    margin: 0;
+    padding: 8px 14px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--surface-2);
+    color: var(--faint);
+    font: 11.5px var(--sans);
+}
+
+.zbx-pal-foot kbd {
+    display: inline-block;
+    min-width: 18px;
+    margin: 0 2px;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    font: 11px var(--mono);
+    text-align: center;
+}
+
+/* ---------- 首页「今日一局」 ---------- */
+
+.daily-game {
+    margin: 30px 0 34px;
+}
+
+.dg-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dg-sub {
+    margin: -6px 0 16px;
+    color: var(--ink-3);
+    font: 14px/1.7 var(--sans);
+}
+
+.dg-body {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.dg-board { max-width: 420px; }
+
+.dg-meta { min-width: 0; }
+
+.dg-title {
+    margin: 0 0 6px;
+    font: 600 19px/1.5 var(--serif);
+    color: var(--ink);
+}
+
+.dg-line,
+.dg-players,
+.dg-res {
+    margin: 0 0 6px;
+    font: 14px/1.7 var(--sans);
+    color: var(--ink-3);
+}
+
+.dg-players { color: var(--ink-2); }
+
+.dg-res b {
+    color: var(--gold-deep);
+    font-weight: 600;
+}
+
+.dg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.dg-actions button {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font: 13.5px var(--sans);
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.dg-actions button:hover {
+    border-color: var(--gold);
+    color: var(--gold-deep);
+}
+
+.dg-actions .dg-auto[aria-pressed="true"] {
+    border-color: var(--gold-deep);
+    background: var(--gold-tint);
+    color: var(--gold-deep);
+}
+
+.dg-tip {
+    margin: 14px 0 0;
+    font: 12.5px/1.7 var(--sans);
+    color: var(--faint);
+}
+
+@media (max-width: 860px) {
+    .dg-body { grid-template-columns: minmax(0, 1fr); }
+    .dg-board { max-width: 528px; margin: 0 auto; }
+}
+
+/* 首页插画里的黑子是写死的深色，深色主题下会消失在底色里 */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hero-art circle[fill="#1e1b16"] { fill: #efe9dc; }
+}
+html[data-theme="dark"] .hero-art circle[fill="#1e1b16"] { fill: #efe9dc; }

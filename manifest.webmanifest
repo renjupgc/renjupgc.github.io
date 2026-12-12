@@ -1,0 +1,48 @@
+{
+  "name": "连珠杂箱",
+  "short_name": "连珠杂箱",
+  "description": "连珠（五子棋）文化与知识学习资料站：规则、术语、棋理、源流、对局与语言学习，一并收好。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e9",
+  "theme_color": "#f6f2e9",
+  "categories": ["education", "games", "books"],
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "连珠学堂",
+      "short_name": "学堂",
+      "url": "/xuetang.html",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "打谱",
+      "short_name": "打谱",
+      "url": "/zaji/dapu.html",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "VCF 做题",
+      "short_name": "VCF",
+      "url": "/zaji/vcf.html",
+      "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
