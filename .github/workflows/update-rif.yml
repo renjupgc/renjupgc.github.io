@@ -72,6 +72,13 @@ jobs:
           python tools/build_players.py
           python tools/build_compare.py
           python tools/build_freshness.py
+          # 下面三步不能省。生成脚本是「整页重写」的：重出来的页面不带 canonical / og，
+          # 也不带 css/js 的 ?v= 缓存键（build_all.py 里 SEO 与版本号之所以压在最后，就是这个原因）。
+          # 只跑上面四步的话，刷一次就有几百页的分享标签退回旧格式、data.html 的 og 整段丢失，
+          # 样式与脚本也不再压缓存。
+          python tools/build_seo.py
+          python tools/build_img_attrs.py
+          python tools/version_assets.py
 
       - name: Commit and push
         run: |
