@@ -2040,6 +2040,118 @@
         idle(registerSW);
     }
 
+    /* ====================================================== 6. 棋枰经纬 */
+    /* 一个很轻的氛围层：指针经过时在最近的棋盘交点留下淡墨子，慢慢化开。
+       只在有指针的设备上启用；后台、第三方构建与减少动态效果的设备跳过。 */
+    function mountBoardAmbient() {
+        if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
+        if (/^\/(?:admin|renju|labs)(?:\/|$)/.test(location.pathname)) { return; }
+        if (doc.getElementById('zbx-ambient')) { return; }
+        var cv = doc.createElement('canvas');
+        cv.id = 'zbx-ambient';
+        cv.setAttribute('aria-hidden', 'true');
+        doc.body.appendChild(cv);
+        var ctx = cv.getContext('2d');
+        if (!ctx) { cv.remove(); return; }
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var W = 0, H = 0, step = 92, ox = 0, oy = 0;
+        var marks = [], lastX = -999, lastY = -999, raf = 0, frame = 0;
+
+        function resize() {
+            W = window.innerWidth; H = window.innerHeight;
+            cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+            cv.style.width = W + 'px'; cv.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            step = Math.max(74, Math.min(108, Math.round(Math.min(W, H) / 11)));
+            var cols = Math.ceil(W / step) + 2, rows = Math.ceil(H / step) + 2;
+            ox = (W - (cols - 1) * step) / 2;
+            oy = (H - (rows - 1) * step) / 2;
+        }
+        function nearest(x, y) {
+            var c = Math.round((x - ox) / step), r = Math.round((y - oy) / step);
+            return [ox + c * step, oy + r * step];
+        }
+        function add(x, y) {
+            var p = nearest(x, y);
+            if (Math.abs(p[0] - lastX) < step * 0.8 && Math.abs(p[1] - lastY) < step * 0.8) { return; }
+            lastX = p[0]; lastY = p[1];
+            marks.push({ x: p[0], y: p[1], born: Date.now(), dark: false });
+            if (marks.length > 26) { marks.shift(); }
+        }
+        function paint() {
+            raf = 0;
+            frame++;
+            if (frame % 2) { raf = window.requestAnimationFrame(paint); return; }
+            ctx.clearRect(0, 0, W, H);
+            var now = Date.now();
+            var breathe = 0.035 + 0.018 * Math.sin(now / 1400);
+            ctx.strokeStyle = 'rgba(176,141,87,' + breathe.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var c = 0; c <= Math.ceil(W / step) + 1; c++) {
+                var x = ox + c * step;
+                ctx.moveTo(x, 0); ctx.lineTo(x, H);
+            }
+            for (var r = 0; r <= Math.ceil(H / step) + 1; r++) {
+                var y = oy + r * step;
+                ctx.moveTo(0, y); ctx.lineTo(W, y);
+            }
+            ctx.stroke();
+
+            var alive = false;
+            marks = marks.filter(function (m) {
+                var age = (now - m.born) / (m.dark ? 11000 : 4200);
+                if (age >= 1) { return false; }
+                alive = true;
+                return true;
+            });
+            marks.forEach(function (m) {
+                var age = (now - m.born) / (m.dark ? 11000 : 4200);
+                var a = Math.pow(1 - age, 1.7) * (m.dark ? 0.5 : 0.26);
+                var rr = (m.dark ? 8.2 : 6.4) * (0.7 + 0.3 * (1 - age));
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, rr, 0, Math.PI * 2);
+                ctx.fillStyle = m.dark
+                    ? 'rgba(38,30,18,' + a.toFixed(3) + ')'
+                    : 'rgba(150,112,58,' + a.toFixed(3) + ')';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, rr, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(240,220,170,' + (a * 0.5).toFixed(3) + ')';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+            });
+            if (alive || hovering) {
+                if (!raf) { raf = window.requestAnimationFrame(loop); }
+            } else {
+                raf = 0;
+            }
+        };
+        function loop() { raf = 0; paint(); }
+        var hovering = false;
+        resize();
+        window.addEventListener('resize', function () { resize(); if (!raf) { raf = window.requestAnimationFrame(loop); } }, { passive: true });
+        doc.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch') { return; }
+            hovering = true;
+            add(e.clientX, e.clientY);
+            if (!raf) { raf = window.requestAnimationFrame(loop); }
+        }, { passive: true });
+        doc.addEventListener('pointerleave', function () { hovering = false; });
+        doc.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'touch') { return; }
+            var p = nearest(e.clientX, e.clientY);
+            marks.push({ x: p[0], y: p[1], born: Date.now(), dark: true });
+            if (marks.length > 26) { marks.shift(); }
+            if (!raf) { raf = window.requestAnimationFrame(loop); }
+        }, { passive: true });
+        if (!raf) { raf = window.requestAnimationFrame(loop); }
+    }
+
     if (doc.readyState === 'complete') { later(); }
     else { window.addEventListener('load', later); }
+    if (doc.readyState === 'complete') { idle(mountBoardAmbient); }
+    else { window.addEventListener('load', function () { idle(mountBoardAmbient); }); }
 })();

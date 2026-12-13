@@ -9034,3 +9034,125 @@ table.rif-games td.c-rank {
         padding: 5px 7px;
     }
 }
+
+
+/* ---------- 连珠星图（首页） ---------- */
+
+.star-map {
+    margin: 42px -12px 8px;
+    padding: 24px 20px 18px;
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(var(--paper-rgb), 0.94), rgba(var(--paper-rgb), 0.72));
+}
+
+.sm-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.sm-head h2 {
+    margin: 0;
+    font-size: 1.42rem;
+    letter-spacing: 0.04em;
+}
+
+.sm-tools { display: flex; gap: 6px; }
+
+.sm-filter {
+    font: inherit;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-soft);
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.sm-filter:hover { border-color: var(--gold); color: var(--ink); }
+.sm-filter.is-on {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fffdf6;
+}
+
+.sm-stage {
+    position: relative;
+    margin-top: 4px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(201, 168, 111, 0.09), transparent 62%),
+        repeating-linear-gradient(0deg, transparent 0 27px, rgba(176, 141, 87, 0.045) 27px 28px),
+        repeating-linear-gradient(90deg, transparent 0 27px, rgba(176, 141, 87, 0.045) 27px 28px);
+}
+
+.sm-svg { display: block; width: 100%; height: auto; }
+.sm-edge { stroke: var(--gold-deep); }
+.sm-node {
+    fill: #d9b978;
+    stroke: rgba(40, 30, 16, 0.55);
+    stroke-width: 1.1;
+    cursor: pointer;
+    transition: fill 0.18s ease, r 0.18s ease;
+}
+.sm-node.is-top { fill: #2a2418; stroke: #e2c78d; stroke-width: 1.6; }
+.sm-node:hover, .sm-node:focus { fill: #8c5a2b; outline: none; }
+.sm-label {
+    fill: var(--ink-2);
+    font-family: var(--serif);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.sm-tip {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 150px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: rgba(30, 26, 18, 0.9);
+    color: #f6f2e9;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+}
+.sm-tip.is-on { opacity: 1; transform: none; }
+.sm-tip b { font-size: 0.94rem; color: #e6c98f; }
+.sm-tip span { opacity: 0.82; }
+.sm-foot { margin: 10px 2px 0; font-size: 0.82rem; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sm-node { animation: sm-breathe 3.6s ease-in-out infinite alternate; }
+    @keyframes sm-breathe {
+        from { opacity: 0.82; }
+        to   { opacity: 1; }
+    }
+}
+
+/* ---------- 棋枰经纬：全站落子轨迹 ---------- */
+
+#zbx-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #zbx-ambient { display: none; }
+}
