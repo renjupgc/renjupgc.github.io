@@ -5,7 +5,7 @@
 
 线上地址：<https://renjupgc.github.io/>
 
-纯静态站，没有任何框架和打包步骤：手写 HTML，推到 `main` 分支即由 GitHub Pages 发布。
+纯静态站，没有框架和打包步骤，但有统一构建脚本：手写 HTML 由 `tools/build_all.py` 按顺序生成并校验，推到 `main` 分支即由 GitHub Pages 发布。
 页头、导航、页脚、无刷新跳转这些重复部分由 `assets/layout.js` 在运行时注入。
 
 ## 先看哪里
@@ -15,6 +15,8 @@
 | 搞清楚站点怎么搭的、每个目录放什么 | [DEVNOTES.md](DEVNOTES.md) |
 | 本地跑起来预览 | `python -m http.server 8000`（必须走 http，不能双击打开） |
 | 改完内容重新生成并校验 | `python tools/build_all.py`（末尾自动跑 `tools/check.py`） |
+| 只跑一致性校验 / 手动重跑 CI | `python tools/check.py --strict`；Site Check 支持手动触发，每天 18:00 UTC 自动跑一次 |
+| 仓库体积预算与清理策略 | [docs/REPO_SIZE.md](docs/REPO_SIZE.md) |
 | 改了赛事数据要重新生成页面 | [DEVNOTES.md 的「构建」一节](DEVNOTES.md#构建) |
 | 接账号 / 云端进度 | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
 | 还没做的想法 | [docs/ROADMAP.md](docs/ROADMAP.md) |

@@ -1,12 +1,17 @@
 name: Site Check
 
-# 只做只读校验，不生成、不提交：死链、布局结构、sitemap、canonical/og、图片属性。
-# 生成物忘了重跑时，这里会直接红灯。
+# 只读校验 + 生成物一致性检查：
+#   check      死链、布局、sitemap、canonical/og、图片属性、缓存键
+#   artifacts  重跑确定性生成器，确认提交里的页面就是最新产物
+# 定时任务覆盖 GITHUB_TOKEN 自动提交（不会触发 push 事件）后的回归。
 
 on:
   push:
     branches: ["main"]
   pull_request:
+  schedule:
+    - cron: "0 18 * * *"   # 每天 18:00 UTC = 北京时间次日 02:00
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,3 +34,33 @@ jobs:
 
       - name: Check site consistency
         run: python tools/check.py --strict
+
+  artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Rebuild deterministic artifacts
+        run: |
+          python tools/build_freshness.py
+          python tools/build_seo.py
+          python tools/build_img_attrs.py
+          python tools/version_assets.py
+
+      - name: Verify committed artifacts are current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "生成物与提交不一致，请先跑 python tools/build_all.py"
+            git status --short
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Check repository size budget
+        run: python tools/check_size.py

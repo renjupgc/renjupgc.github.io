@@ -3,3 +3,12 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# 生成物 / 运行时临时文件：本地按需生成，不入库
+data/all_games.csv
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+node_modules/
+.pytest_cache/
+*.tmp

@@ -147,6 +147,17 @@ python tools/check.py          # 死链、布局结构、sitemap、canonical/og�
 python tools/check.py --strict # 有警告也返回非零，适合放进 CI
 ```
 
+## CI 校验
+
+`.github/workflows/check.yml` 有两个作业：
+
+- `check`：跑 `python tools/check.py --strict`，管死链、布局、sitemap、canonical/og、图片属性与 `?v=` 缓存键。
+- `artifacts`：重跑 `build_freshness.py` / `build_seo.py` / `build_img_attrs.py` / `version_assets.py` 四个确定性生成器，再 `git status --porcelain`；有差异即红灯，提示先跑 `python tools/build_all.py`。
+
+触发方式：push 到 `main`、PR、每天 18:00 UTC 定时，以及 Actions 页面手动触发。定时触发是为了覆盖 `GITHUB_TOKEN` 自动提交——那些提交不会触发 push 事件。
+
+仓库体积另有 `python tools/check_size.py` 做预算守卫（单文件 60 MB / 合计 240 MB），规则见 [docs/REPO_SIZE.md](docs/REPO_SIZE.md)。
+
 想手工分步时，按下面顺序跑（`build_all.py` 就是这串命令）：
 
 ```bash

@@ -3,6 +3,19 @@
 写给站主自己看的：现状盘点、该补的短板、以及一些可以让站点更有意思的想法。
 每条尽量写清楚「为什么」和「怎么落地」，能直接动手的附上命令或文件位置。
 
+> 状态同步（2026-12-13）：下面仍按主题排布，但部分条目已经完成。先查这张表再决定要不要动手。
+>
+> | 条目 | 状态 | 现在看哪里 |
+> | --- | --- | --- |
+> | 构建单一入口 | 已落地 | `tools/build_all.py` |
+> | 一致性校验 | 已落地 | `tools/check.py`；Site Check 每日定时 + 手动触发 |
+> | 全站搜索 | 已落地 | 0.30，`assets/search-index.js` |
+> | 深色模式 | 已落地 | `assets/style.css` + 页头「外观」 |
+> | skip-link | 已落地 | `assets/layout.js` 的 `renderSkipLink()` |
+> | 离线 PWA | 已落地 | `manifest.webmanifest` + `sw.js` |
+> | OCR 第三方免费接口 | 已替换 | `zaji/molun.html` 走 `assets/cloud.js` 云 SDK |
+> | 音频版权 / 图片体积 / 大页面 | 待办 | 见下面 P0 / P1 |
+
 ## 一、现状速览
 
 | 项 | 数字 |
@@ -14,11 +27,11 @@
 | RIF 数据 | 世界等级分榜 1402 人（中国大陆 635 人），已挂档案 46 人，renju.net 选手页 14 人 |
 | 图片 | 175 张、17.4 MB，全为 JPG/PNG，宽度多为 1080px |
 | 音频 | 3 首、20.4 MB，占仓库体积 7% |
-| 仓库 | 约 278 MB：没有构建产物、没有依赖；大头是 `data/duiju.db` 58 MB、`data/all_games.csv` 45 MB、`renju/` 102 MB（模型与 onnxruntime） |
-| CI | 5 条工作流：一致性校验、版本抬号、访问日志归档、对局库同步、RIF 数据刷新 |
+| 仓库 | 约 240 MB：`data/all_games.csv`（45 MB，生成物）已移出公开仓库；大头是 `data/duiju.db` 58 MB、`renju/` 102 MB（模型与 onnxruntime）。预算与清理见 [docs/REPO_SIZE.md](REPO_SIZE.md) |
+| CI | 5 条工作流；Site Check 增加每日定时与手动触发，并重跑确定性生成器比对提交产物。详见 [DEVNOTES.md 的「CI 校验」一节](../DEVNOTES.md#ci-校验) |
 
 内容质量是高的：文章有细节、有技术分析，成绩表逐轮可查，等级分有算法说明。
-技术侧是「手写为主 + 脚本生成大批页面」的组合，好处是零依赖、零构建、部署即发布，
+技术侧是「手写为主 + 脚本生成大批页面」的组合，好处是零依赖、无打包步骤、部署即发布，
 代价是全站一致性靠脚本自觉维持，缺一层校验。
 
 ## 二、本次已落地
@@ -136,45 +149,30 @@ t9 是一场赛事的成绩表，一次渲染全部组别与轮次。
 建议生成时按组别拆成 `<section>` 并默认折叠（`<details>`），或改成前端 `fetch` 一份 JSON 再渲染。
 首屏 HTML 可降到 30 KB 以内。
 
-**4. OCR 依赖第三方免费接口**
+**4. 【已替换】OCR 依赖第三方免费接口**
 
-`zaji/molun.html` 的成绩单识别走 `oai.endpoints.kepler.ai.cloud.ovh.net`（匿名、每分钟 2 次）。
-这是别人家的免费额度，随时可能关停或改策略，且带 CORS 依赖。
-建议：在界面上说明「识别失败就手动录」，并把返回结果做一次本地校验（人数、轮次、积分是否闭合），
-避免错行数据被静默写进计算器。
+`zaji/molun.html` 的成绩单识别原来走 `oai.endpoints.kepler.ai.cloud.ovh.net`。现在改为
+`assets/cloud.js` 的云 SDK，按需加载，不再依赖那个匿名免费额度。
+剩余风险是 120 秒超时与模型返回错位：写回前校验人数、轮次、积分是否闭合，
+不闭合就高亮提示并保留原文手动录入。
 
 ### P1：影响长期维护
 
-**5. 构建没有单一入口**
+**5. 【已落地】构建没有单一入口**
 
-六个脚本要按顺序手工跑，顺序错了就产生不一致的页面（比如改了库却忘了跑 `build_players.py`，
-成绩表里的姓名会链到不存在的主页）。建议加一个 `tools/build_all.py` 顺序调用，或一个 `Makefile`：
+`tools/build_all.py` 已按固定顺序串起各生成脚本，末尾自动跑 `tools/check.py`。
+Site Check 另有产物一致性作业：重跑确定性生成器后若 `git status` 不干净即红灯，
+提示先跑 `python tools/build_all.py`；每天定时再跑一次，覆盖 `GITHUB_TOKEN` 自动提交。
 
-```make
-build:
-	python tools/build_zayu.py && python tools/build_players.py && \
-	python tools/build_qipu.py && python tools/build_predict.py && \
-	python tools/build_seo.py && python tools/build_img_attrs.py
-```
+**6. 【已落地】缺一致性校验**
 
-配一条 GitHub Actions：push 到 `main` 后跑一遍 `build_all.py`，若产物与提交内容不一致就报错。
-这一步能把「忘了重建」变成红灯，而不是线上错链。
+`tools/check.py` 已覆盖死链、布局结构、`data-nav`/`#site-header`、sitemap 覆盖、
+canonical/og、图片属性与 `?v=` 缓存键；`--strict` 下有警告也返回非零，CI 用它当门禁。
 
-**6. 缺一致性校验**
+**7. 【已落地】搜索只覆盖棋手**
 
-生成器与手写页面之间的隐含契约不少，值得写一个 `tools/check.py`：
-- 站内链接是否都能落地（407 页里所有 `href`/`src`）；
-- 每页是否有 `data-nav`、`<main>`、`#site-header`；
-- 棋手页与 `ratings` 表是否一一对应；
-- `sitemap.xml` 条目是否与实际文件一致。
-
-几百行以内，跑一次几秒，能挡住绝大多数低级问题（死链、漏页、导航不高亮）。
-
-**7. 搜索只覆盖棋手（已在 0.30 解决）**
-
-首页搜索框只查 354 位棋手，24 篇文章、16 场赛事都搜不到。
-最省事的补法：构建时把 24 篇文章的标题、摘要、正文纯文本压成一份 `assets/search-index.json`
-（gzip 后约 60 KB），前端做子串 + 拼音首字母匹配，把现有搜索面板扩展成「棋手 / 文章 / 赛事」三组结果。
+0.30 已扩到「棋手 / 文章 / 赛事」：`tools/build_search_index.py` 生成 `assets/search-index.js`，
+首页按需加载。下方旧方案仅作记录。
 
 **8. 页面模板重复**
 
@@ -191,7 +189,7 @@ build:
 - **缓存与预取**：GitHub Pages 不能设缓存头，HTML 约 10 分钟。可在无刷新跳转里对
   鼠标悬停的站内链接做 `fetch` 预取（命中即秒开），成本约 15 行。
 - **无障碍**：`aria` 已经写得很细（公告复本 `aria-hidden`、音乐盒 `aria-pressed`），
-  还差的是一条 skip-link 和焦点样式检查。
+  skip-link 已由 `assets/layout.js` 注入；剩下的只是焦点样式的逐页抽查。
 - **`lang` 与排版细节**：正文里的书名号、破折号、数字与英文之间的间距已经不错；
   可加 `text-spacing-trim` 之类的新特性渐进增强，不必强求。
 
@@ -281,3 +279,7 @@ CSS/JS 走「缓存优先、后台更新」，字体、图片与 WASM 走缓存�
   拿到八成收益，再决定要不要动地基。
 - **把所有页面改成客户端渲染**：内容页必须能被搜索引擎和微信抓取，
   现有的「静态 HTML + 局部无刷新」是正确取舍，不要为了手感牺牲可索引性。
+
+---
+
+本次同步（2026-12-13）：补上每日 CI 校验与产物一致性检查、仓库体积预算 `tools/check_size.py` 与 `docs/REPO_SIZE.md`，并把已落地条目从待办里标出。
