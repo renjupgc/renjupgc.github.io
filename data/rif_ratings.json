@@ -1,6 +1,6 @@
 {
  "source": "https://rating.renju.net",
- "fetched": "2026-12-12",
+ "fetched": "2026-12-14",
  "players": {
   "100208": {
    "id": "100208",
@@ -10,7 +10,7 @@
    "place": "Qinhuangdao, China",
    "birth": "1998-09-21",
    "rating": 2627.59,
-   "std": 79.5,
+   "std": 79.74,
    "rank": 48,
    "first": "2006-08-08",
    "last": "2026-11-16",
@@ -36,7 +36,7 @@
     ],
     [
      1258502400000,
-     2006.97
+     2006.98
     ],
     [
      1258848000000,
@@ -56,7 +56,7 @@
     ],
     [
      1321401600000,
-     2046.03
+     2046.04
     ],
     [
      1563321600000,
@@ -476,7 +476,7 @@
        "opp": "Kang Tingrui",
        "opp_id": "100732",
        "opp_native": "康庭瑞",
-       "opp_rating": 2496.79
+       "opp_rating": 2496.8
       },
       {
        "r": 8,
@@ -487,7 +487,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       },
       {
        "r": 9,
@@ -522,7 +522,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "175185",
-       "opp_rating": 2664.83
+       "opp_rating": 2664.84
       },
       {
        "r": 3,
@@ -533,7 +533,7 @@
        "opp": "Zhu Tianyi",
        "opp_id": "100601",
        "opp_native": "朱天逸",
-       "opp_rating": 2461.31
+       "opp_rating": 2461.32
       },
       {
        "r": 4,
@@ -555,7 +555,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2750.49
+       "opp_rating": 2750.5
       },
       {
        "r": 6,
@@ -577,7 +577,7 @@
        "opp": "Li Dong",
        "opp_id": "100290",
        "opp_native": "李东",
-       "opp_rating": 2688.61
+       "opp_rating": 2688.62
       }
      ]
     },
@@ -670,7 +670,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2745.26
+       "opp_rating": 2745.27
       },
       {
        "r": 9,
@@ -859,7 +859,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2717.96
+       "opp_rating": 2717.97
       },
       {
        "r": 2,
@@ -1155,7 +1155,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2634.76
+       "opp_rating": 2634.77
       },
       {
        "r": 5,
@@ -1188,7 +1188,7 @@
        "opp": "Dong Jiahao",
        "opp_id": "101509",
        "opp_native": "董家豪",
-       "opp_rating": 2450.8
+       "opp_rating": 2450.81
       },
       {
        "r": 8,
@@ -1229,7 +1229,7 @@
        "opp": "Kawamoto Shoma",
        "opp_id": "010414",
        "opp_native": "河本翔真",
-       "opp_rating": 2336.92
+       "opp_rating": 2336.93
       },
       {
        "r": 2,
@@ -1354,7 +1354,7 @@
        "opp": "Chen Xin",
        "opp_id": "100173",
        "opp_native": "陈新",
-       "opp_rating": 2572.25
+       "opp_rating": 2572.26
       },
       {
        "r": 4,
@@ -1502,7 +1502,7 @@
        "opp": "Zhou Ruilei",
        "opp_id": "101176",
        "opp_native": "周瑞磊",
-       "opp_rating": 1695.19
+       "opp_rating": 1695.2
       }
      ]
     },
@@ -1787,7 +1787,7 @@
      "tid": "2643",
      "name": "2nd National Mind Sports Games of China, Men Group B",
      "date": "2011-11-16",
-     "rating": 2046.03,
+     "rating": 2046.04,
      "games": [
       {
        "r": 1,
@@ -1934,7 +1934,7 @@
        "opp": "Feng Xiaofeng",
        "opp_id": "100398",
        "opp_native": "冯小峰",
-       "opp_rating": 2329.95
+       "opp_rating": 2329.96
       },
       {
        "r": 5,
@@ -1945,7 +1945,7 @@
        "opp": "Cai Lijie",
        "opp_id": "100046",
        "opp_native": "蔡力捷",
-       "opp_rating": 2450.96
+       "opp_rating": 2450.97
       },
       {
        "r": 6,
@@ -2011,7 +2011,7 @@
      "tid": "2650",
      "name": "1st National Mind Sports Games of China, Men Group",
      "date": "2009-11-18",
-     "rating": 2006.97,
+     "rating": 2006.98,
      "games": [
       {
        "r": 1,
@@ -2033,7 +2033,7 @@
        "opp": "Wang Tengfei",
        "opp_id": "100082",
        "opp_native": "王腾飞",
-       "opp_rating": 2057.95
+       "opp_rating": 2057.96
       },
       {
        "r": 3,
@@ -2066,7 +2066,7 @@
        "opp": "Wu Bo",
        "opp_id": "100152",
        "opp_native": "吴博",
-       "opp_rating": 2091.27
+       "opp_rating": 2091.28
       },
       {
        "r": 6,
@@ -2088,7 +2088,7 @@
        "opp": "Wang Zhiquan",
        "opp_id": "100457",
        "opp_native": "王智权",
-       "opp_rating": 1781.13
+       "opp_rating": 1781.14
       },
       {
        "r": 8,
@@ -2249,7 +2249,7 @@
    "place": "Guangxi A.R., China",
    "birth": "",
    "rating": 2600.26,
-   "std": 85.71,
+   "std": 85.94,
    "rank": 64,
    "first": "2009-10-06",
    "last": "2026-11-16",
@@ -2275,7 +2275,7 @@
     ],
     [
      1543104000000,
-     2445.93
+     2445.94
     ],
     [
      1556928000000,
@@ -2307,7 +2307,7 @@
     ],
     [
      1679270400000,
-     2615.9
+     2615.91
     ],
     [
      1682985600000,
@@ -2319,7 +2319,7 @@
     ],
     [
      1683331200000,
-     2616.47
+     2616.48
     ],
     [
      1698624000000,
@@ -2343,7 +2343,7 @@
     ],
     [
      1731283200000,
-     2575.81
+     2575.82
     ],
     [
      1746835200000,
@@ -2819,7 +2819,7 @@
        "opp": "Ling Shijie",
        "opp_id": "100974",
        "opp_native": "凌世杰",
-       "opp_rating": 2817.81
+       "opp_rating": 2817.82
       },
       {
        "r": 6,
@@ -2849,7 +2849,7 @@
      "tid": "3307",
      "name": "Chinese National Amateur King Tournament 2024",
      "date": "2024-11-11",
-     "rating": 2575.81,
+     "rating": 2575.82,
      "games": [
       {
        "r": 1,
@@ -3191,7 +3191,7 @@
        "opp": "Meng Jiehuan",
        "opp_id": "100824",
        "opp_native": "蒙杰焕",
-       "opp_rating": 2561.66
+       "opp_rating": 2561.67
       },
       {
        "r": 2,
@@ -3213,7 +3213,7 @@
        "opp": "Zhang Jiguo",
        "opp_id": "100545",
        "opp_native": "张纪国",
-       "opp_rating": 2320.18
+       "opp_rating": 2320.19
       },
       {
        "r": 4,
@@ -3331,7 +3331,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2590.65
+       "opp_rating": 2590.66
       },
       {
        "r": 7,
@@ -3342,7 +3342,7 @@
        "opp": "Liu Chao",
        "opp_id": "100431",
        "opp_native": "刘超",
-       "opp_rating": 2501.01
+       "opp_rating": 2501.02
       },
       {
        "r": 8,
@@ -3372,7 +3372,7 @@
      "tid": "2975",
      "name": "Chinese National Championship 2023, Men Group Final",
      "date": "2023-05-06",
-     "rating": 2616.47,
+     "rating": 2616.48,
      "games": []
     },
     {
@@ -3549,7 +3549,7 @@
      "tid": "2961",
      "name": "Chinese National Championship 2022, Men Group Preliminary",
      "date": "2023-03-20",
-     "rating": 2615.9,
+     "rating": 2615.91,
      "games": [
       {
        "r": 1,
@@ -3932,7 +3932,7 @@
        "opp": "Tang Shiqi",
        "opp_id": "101100",
        "opp_native": "唐世祺",
-       "opp_rating": 2467.49
+       "opp_rating": 2467.5
       },
       {
        "r": 4,
@@ -3976,7 +3976,7 @@
        "opp": "Wang Qian",
        "opp_id": "100482",
        "opp_native": "王骞",
-       "opp_rating": 2244.79
+       "opp_rating": 2244.8
       },
       {
        "r": 8,
@@ -4176,7 +4176,7 @@
      "tid": "2072",
      "name": "“SOPAI Cup” 1st World Renju Open",
      "date": "2018-11-25",
-     "rating": 2445.93,
+     "rating": 2445.94,
      "games": [
       {
        "r": 1,
@@ -4225,7 +4225,7 @@
        "opp": "Tao Junji",
        "opp_id": "100734",
        "opp_native": "陶俊吉",
-       "opp_rating": 2255.05
+       "opp_rating": 2255.06
       },
       {
        "r": 6,
@@ -4258,7 +4258,7 @@
        "opp": "Fedotov Denis",
        "opp_id": "020682",
        "opp_native": "Денис Федотов",
-       "opp_rating": 2667.7
+       "opp_rating": 2667.71
       },
       {
        "r": 9,
@@ -4364,7 +4364,7 @@
    "place": "Zhejiang Prov., China",
    "birth": "2006-07-10",
    "rating": 2501.28,
-   "std": 80.14,
+   "std": 80.38,
    "rank": 123,
    "first": "2014-08-13",
    "last": "2026-11-16",
@@ -4426,7 +4426,7 @@
     ],
     [
      1764547200000,
-     2496.79
+     2496.8
     ],
     [
      1780272000000,
@@ -4720,7 +4720,7 @@
      "tid": "3502",
      "name": "Chinese National Amateur King Tournament 2025",
      "date": "2025-12-01",
-     "rating": 2496.79,
+     "rating": 2496.8,
      "games": [
       {
        "r": 1,
@@ -4943,7 +4943,7 @@
        "opp": "Startsev Maksim",
        "opp_id": "020975",
        "opp_native": "Максим Старцев",
-       "opp_rating": 2148.48
+       "opp_rating": 2148.49
       },
       {
        "r": 5,
@@ -5158,7 +5158,7 @@
        "opp": "Jiao Zhengrui",
        "opp_id": "100977",
        "opp_native": "焦政瑞",
-       "opp_rating": 2486.2
+       "opp_rating": 2486.21
       },
       {
        "r": 8,
@@ -5169,7 +5169,7 @@
        "opp": "Zhang Junyu",
        "opp_id": "100945",
        "opp_native": "张俊宇",
-       "opp_rating": 2366.97
+       "opp_rating": 2366.98
       },
       {
        "r": 9,
@@ -5399,7 +5399,7 @@
        "opp": "Fu Liang",
        "opp_id": "100151",
        "opp_native": "傅亮",
-       "opp_rating": 2377.76
+       "opp_rating": 2377.77
       },
       {
        "r": 3,
@@ -5407,7 +5407,7 @@
        "res": "Loss",
        "kind": "loss",
        "gid": "84283",
-       "opp_rating": 2511.12
+       "opp_rating": 2511.13
       },
       {
        "r": 4,
@@ -5450,7 +5450,7 @@
        "opp": "Hao Tianyi",
        "opp_id": "100753",
        "opp_native": "郝天一",
-       "opp_rating": 2359.27
+       "opp_rating": 2359.28
       },
       {
        "r": 8,
@@ -5526,7 +5526,7 @@
        "opp": "Jiao Zhengrui",
        "opp_id": "100977",
        "opp_native": "焦政瑞",
-       "opp_rating": 2410.3
+       "opp_rating": 2410.31
       },
       {
        "r": 6,
@@ -5593,7 +5593,7 @@
        "opp": "Zhou Zhongchao",
        "opp_id": "100056",
        "opp_native": "周忠超",
-       "opp_rating": 2071.55
+       "opp_rating": 2071.56
       },
       {
        "r": 5,
@@ -5615,7 +5615,7 @@
        "opp": "Gu Wei",
        "opp_id": "100020",
        "opp_native": "顾炜",
-       "opp_rating": 2517.56
+       "opp_rating": 2517.57
       },
       {
        "r": 7,
@@ -5669,7 +5669,7 @@
    "place": "Hunan Prov., China",
    "birth": "",
    "rating": 2415.2,
-   "std": 84.76,
+   "std": 84.98,
    "rank": 193,
    "first": "2015-09-20",
    "last": "2026-11-16",
@@ -5958,7 +5958,7 @@
        "opp": "Zhao Yun",
        "opp_id": "100943",
        "opp_native": "赵云",
-       "opp_rating": 2752.18
+       "opp_rating": 2752.19
       },
       {
        "r": 6,
@@ -6032,7 +6032,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       },
       {
        "r": 6,
@@ -6418,7 +6418,7 @@
        "opp": "Liu Jie",
        "opp_id": "100684",
        "opp_native": "刘杰",
-       "opp_rating": 2511.06
+       "opp_rating": 2511.07
       },
       {
        "r": 3,
@@ -6574,7 +6574,7 @@
        "opp": "Xu Jianxin",
        "opp_id": "100654",
        "opp_native": "徐建鑫",
-       "opp_rating": 2544.91
+       "opp_rating": 2544.92
       },
       {
        "r": 5,
@@ -6585,7 +6585,7 @@
        "opp": "Gu Wei",
        "opp_id": "100020",
        "opp_native": "顾炜",
-       "opp_rating": 2517.56
+       "opp_rating": 2517.57
       },
       {
        "r": 6,
@@ -6670,7 +6670,7 @@
        "opp": "Shi Xiaolin",
        "opp_id": "100132",
        "opp_native": "师晓林",
-       "opp_rating": 2488.02
+       "opp_rating": 2488.03
       },
       {
        "r": 4,
@@ -6750,7 +6750,7 @@
    "place": "Beijing, China",
    "birth": "",
    "rating": 1841.79,
-   "std": 84.32,
+   "std": 84.55,
    "rank": 1014,
    "first": "2015-12-27",
    "last": "2026-11-16",
@@ -6762,7 +6762,7 @@
    "gy2": 33,
    "gy5": 54,
    "top": [
-    1877.99,
+    1878.0,
     "2024-11-17"
    ],
    "curve": [
@@ -6772,7 +6772,7 @@
     ],
     [
      1702771200000,
-     1859.94
+     1859.95
     ],
     [
      1703376000000,
@@ -6788,7 +6788,7 @@
     ],
     [
      1731801600000,
-     1877.99
+     1878.0
     ],
     [
      1757808000000,
@@ -6804,7 +6804,7 @@
     ],
     [
      1789257600000,
-     1845.2
+     1845.21
     ],
     [
      1794787200000,
@@ -6857,7 +6857,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 5,
@@ -6917,7 +6917,7 @@
      "tid": "3657",
      "name": "2026 Beijing Renju Championship, A Group",
      "date": "2026-09-13",
-     "rating": 1845.2,
+     "rating": 1845.21,
      "games": [
       {
        "r": 1,
@@ -7207,7 +7207,7 @@
      "tid": "3320",
      "name": "2024 Beijing Renju Championship",
      "date": "2024-11-17",
-     "rating": 1877.99,
+     "rating": 1878.0,
      "games": [
       {
        "r": 1,
@@ -7408,7 +7408,7 @@
      "tid": "3113",
      "name": "2nd Beijing Championship",
      "date": "2023-12-17",
-     "rating": 1859.94,
+     "rating": 1859.95,
      "games": [
       {
        "r": 2,
@@ -7430,7 +7430,7 @@
        "opp": "Shi Hongju",
        "opp_id": "101968",
        "opp_native": "石宏举",
-       "opp_rating": 1895.64
+       "opp_rating": 1895.65
       },
       {
        "r": 4,
@@ -7473,7 +7473,7 @@
    "place": "Guangxi A.R., China",
    "birth": "1997-01-23",
    "rating": 2497.86,
-   "std": 72.73,
+   "std": 73.0,
    "rank": 127,
    "first": "2016-10-05",
    "last": "2026-11-16",
@@ -7495,7 +7495,7 @@
     ],
     [
      1503273600000,
-     2458.59
+     2458.6
     ],
     [
      1506988800000,
@@ -7539,7 +7539,7 @@
     ],
     [
      1633564800000,
-     2585.01
+     2585.02
     ],
     [
      1641600000000,
@@ -7559,7 +7559,7 @@
     ],
     [
      1669680000000,
-     2598.76
+     2598.77
     ],
     [
      1679270400000,
@@ -7587,7 +7587,7 @@
     ],
     [
      1699056000000,
-     2561.66
+     2561.67
     ],
     [
      1710547200000,
@@ -7603,7 +7603,7 @@
     ],
     [
      1726444800000,
-     2571.09
+     2571.1
     ],
     [
      1730160000000,
@@ -7925,7 +7925,7 @@
        "opp": "Zhao Yun",
        "opp_id": "100943",
        "opp_native": "赵云",
-       "opp_rating": 2752.18
+       "opp_rating": 2752.19
       }
      ]
     },
@@ -8048,7 +8048,7 @@
        "res": "Draw",
        "kind": "draw",
        "gid": "178307",
-       "opp_rating": 2652.44
+       "opp_rating": 2652.45
       },
       {
        "r": 4,
@@ -8059,7 +8059,7 @@
        "opp": "Wai Chan Keong",
        "opp_id": "200001",
        "opp_native": "韋振強",
-       "opp_rating": 2760.6
+       "opp_rating": 2760.61
       }
      ]
     },
@@ -8163,7 +8163,7 @@
        "opp": "Xia Jianjin",
        "opp_id": "101865",
        "opp_native": "夏建晋",
-       "opp_rating": 2516.62
+       "opp_rating": 2516.63
       },
       {
        "r": 2,
@@ -8193,7 +8193,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2750.49
+       "opp_rating": 2750.5
       },
       {
        "r": 5,
@@ -8204,7 +8204,7 @@
        "opp": "Zhu Tianyi",
        "opp_id": "100601",
        "opp_native": "朱天逸",
-       "opp_rating": 2461.31
+       "opp_rating": 2461.32
       },
       {
        "r": 6,
@@ -8300,7 +8300,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2745.26
+       "opp_rating": 2745.27
       },
       {
        "r": 7,
@@ -8508,7 +8508,7 @@
      "tid": "3272",
      "name": "Chinese National Team Championship 2024, Men's Group",
      "date": "2024-09-16",
-     "rating": 2571.09,
+     "rating": 2571.1,
      "games": [
       {
        "r": 2,
@@ -8615,7 +8615,7 @@
        "opp": "He Shujun",
        "opp_id": "101007",
        "opp_native": "何舒军",
-       "opp_rating": 2716.39
+       "opp_rating": 2716.4
       },
       {
        "r": 4,
@@ -8710,7 +8710,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "163251",
-       "opp_rating": 1789.77
+       "opp_rating": 1789.78
       },
       {
        "r": 8,
@@ -8822,7 +8822,7 @@
      "tid": "3077",
      "name": "5th National Mind Sports Games of China, Mixed Team",
      "date": "2023-11-04",
-     "rating": 2561.66,
+     "rating": 2561.67,
      "games": [
       {
        "r": 1,
@@ -9071,7 +9071,7 @@
        "opp": "Ni Zhongxing",
        "opp_id": "100961",
        "opp_native": "倪仲星",
-       "opp_rating": 2754.49
+       "opp_rating": 2754.5
       },
       {
        "r": 7,
@@ -9101,7 +9101,7 @@
        "opp": "Lu Hai",
        "opp_id": "100230",
        "opp_native": "芦海",
-       "opp_rating": 2748.84
+       "opp_rating": 2748.85
       },
       {
        "r": 2,
@@ -9156,7 +9156,7 @@
        "opp": "Chen Xin",
        "opp_id": "100173",
        "opp_native": "陈新",
-       "opp_rating": 2573.18
+       "opp_rating": 2573.19
       },
       {
        "r": 7,
@@ -9304,7 +9304,7 @@
        "opp": "Li Dong",
        "opp_id": "100290",
        "opp_native": "李东",
-       "opp_rating": 2561.32
+       "opp_rating": 2561.33
       },
       {
        "r": 4,
@@ -9337,7 +9337,7 @@
        "opp": "Dong Jiahao",
        "opp_id": "101509",
        "opp_native": "董家豪",
-       "opp_rating": 2447.13
+       "opp_rating": 2447.14
       },
       {
        "r": 7,
@@ -9441,7 +9441,7 @@
      "tid": "2894",
      "name": "Chinese National Amateur King Tournament 2022",
      "date": "2022-11-29",
-     "rating": 2598.76,
+     "rating": 2598.77,
      "games": [
       {
        "r": 1,
@@ -9471,7 +9471,7 @@
        "opp": "Ding Kailun",
        "opp_id": "101673",
        "opp_native": "丁楷伦",
-       "opp_rating": 2037.39
+       "opp_rating": 2037.4
       },
       {
        "r": 4,
@@ -9501,7 +9501,7 @@
        "opp": "Huang Shengming",
        "opp_id": "100144",
        "opp_native": "黄圣明",
-       "opp_rating": 2749.34
+       "opp_rating": 2749.35
       },
       {
        "r": 7,
@@ -9749,7 +9749,7 @@
        "opp": "Cao Dong",
        "opp_id": "100069",
        "opp_native": "曹冬",
-       "opp_rating": 2754.37
+       "opp_rating": 2754.38
       },
       {
        "r": 3,
@@ -9823,7 +9823,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2686.97
+       "opp_rating": 2686.98
       }
      ]
     },
@@ -9831,7 +9831,7 @@
      "tid": "2429",
      "name": "Chinese National Championship 2021, Men Group",
      "date": "2021-10-07",
-     "rating": 2585.01,
+     "rating": 2585.02,
      "games": [
       {
        "r": 1,
@@ -9864,7 +9864,7 @@
        "opp": "Cao Dong",
        "opp_id": "100069",
        "opp_native": "曹冬",
-       "opp_rating": 2748.06
+       "opp_rating": 2748.07
       },
       {
        "r": 4,
@@ -10138,7 +10138,7 @@
        "opp": "Chen Jie",
        "opp_id": "100861",
        "opp_native": "陈杰",
-       "opp_rating": 2344.11
+       "opp_rating": 2344.12
       },
       {
        "r": 6,
@@ -10245,7 +10245,7 @@
        "opp": "Chen Jing",
        "opp_id": "100353",
        "opp_native": "陈靖",
-       "opp_rating": 2708.52
+       "opp_rating": 2708.53
       },
       {
        "r": 8,
@@ -10817,7 +10817,7 @@
      "tid": "2600",
      "name": "Chinese National University Championship 2017, Men Group",
      "date": "2017-08-21",
-     "rating": 2458.59,
+     "rating": 2458.6,
      "games": [
       {
        "r": 1,
@@ -10968,7 +10968,7 @@
        "opp": "Ma Chenzhi",
        "opp_id": "100827",
        "opp_native": "马晨致",
-       "opp_rating": 2107.16
+       "opp_rating": 2107.17
       },
       {
        "r": 7,
@@ -10990,7 +10990,7 @@
        "opp": "Zhou Zhongchao",
        "opp_id": "100056",
        "opp_native": "周忠超",
-       "opp_rating": 2071.55
+       "opp_rating": 2071.56
       },
       {
        "r": 9,
@@ -11015,7 +11015,7 @@
    "place": "Hunan Prov., China",
    "birth": "",
    "rating": 2213.27,
-   "std": 81.82,
+   "std": 82.06,
    "rank": 428,
    "first": "2017-04-04",
    "last": "2026-11-16",
@@ -11329,7 +11329,7 @@
        "opp": "Qiu Wuxiang",
        "opp_id": "102332",
        "opp_native": "邱吴祥",
-       "opp_rating": 2195.9
+       "opp_rating": 2195.91
       },
       {
        "r": 2,
@@ -11477,7 +11477,7 @@
        "opp": "Huang Jianguang",
        "opp_id": "100448",
        "opp_native": "黄健光",
-       "opp_rating": 2575.81
+       "opp_rating": 2575.82
       },
       {
        "r": 7,
@@ -11622,7 +11622,7 @@
        "opp": "Yao Yujie",
        "opp_id": "100600",
        "opp_native": "姚宇杰",
-       "opp_rating": 2219.31
+       "opp_rating": 2219.32
       },
       {
        "r": 5,
@@ -11685,7 +11685,7 @@
        "opp": "Ma Hongzhou",
        "opp_id": "100751",
        "opp_native": "马宏洲",
-       "opp_rating": 2413.42
+       "opp_rating": 2413.43
       },
       {
        "r": 5,
@@ -11707,7 +11707,7 @@
        "opp": "Fan Xingcen",
        "opp_id": "100143",
        "opp_native": "樊星岑",
-       "opp_rating": 2512.81
+       "opp_rating": 2512.82
       },
       {
        "r": 7,
@@ -11718,7 +11718,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2593.67
+       "opp_rating": 2593.68
       }
      ]
     }
@@ -11732,7 +11732,7 @@
    "place": "Hubei Prov., China",
    "birth": "",
    "rating": 2523.9,
-   "std": 167.52,
+   "std": 167.64,
    "rank": 107,
    "first": "2017-08-21",
    "last": "2023-10-30",
@@ -12354,7 +12354,7 @@
        "opp": "Xue Wenxi",
        "opp_id": "100043",
        "opp_native": "薛文曦",
-       "opp_rating": 2560.56
+       "opp_rating": 2560.57
       },
       {
        "r": 2,
@@ -12365,7 +12365,7 @@
        "opp": "Ge Lingfeng",
        "opp_id": "100027",
        "opp_native": "葛凌峰",
-       "opp_rating": 2586.22
+       "opp_rating": 2586.23
       },
       {
        "r": 3,
@@ -12519,7 +12519,7 @@
    "place": "Shandong Prov., China",
    "birth": "",
    "rating": 2436.4,
-   "std": 80.44,
+   "std": 80.68,
    "rank": 177,
    "first": "2017-10-03",
    "last": "2026-11-16",
@@ -12964,7 +12964,7 @@
        "opp": "Ge Lingfeng",
        "opp_id": "100027",
        "opp_native": "葛凌峰",
-       "opp_rating": 2660.58
+       "opp_rating": 2660.59
       },
       {
        "r": 4,
@@ -13057,7 +13057,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "175223",
-       "opp_rating": 1945.78
+       "opp_rating": 1945.79
       },
       {
        "r": 5,
@@ -13140,7 +13140,7 @@
        "opp": "Jiao Zhengrui",
        "opp_id": "100977",
        "opp_native": "焦政瑞",
-       "opp_rating": 2486.2
+       "opp_rating": 2486.21
       },
       {
        "r": 5,
@@ -13195,7 +13195,7 @@
        "opp": "Zhang Junyu",
        "opp_id": "100945",
        "opp_native": "张俊宇",
-       "opp_rating": 2366.97
+       "opp_rating": 2366.98
       }
      ]
     },
@@ -13578,7 +13578,7 @@
    "place": "Nanyang, China",
    "birth": "1998-06-16",
    "rating": 1833.77,
-   "std": 192.48,
+   "std": 192.58,
    "rank": 1020,
    "first": "2018-02-25",
    "last": "2025-12-01",
@@ -13762,7 +13762,7 @@
    "place": "Shanghai, China",
    "birth": "",
    "rating": 2568.41,
-   "std": 120.23,
+   "std": 120.39,
    "rank": 83,
    "first": "2018-08-05",
    "last": "2026-11-16",
@@ -14103,7 +14103,7 @@
    "place": "Shanghai, China",
    "birth": "2005-02-07",
    "rating": 2772.98,
-   "std": 76.74,
+   "std": 76.99,
    "rank": 11,
    "first": "2018-08-05",
    "last": "2026-11-16",
@@ -14145,7 +14145,7 @@
     ],
     [
      1779321600000,
-     2752.18
+     2752.19
     ],
     [
      1780272000000,
@@ -14425,7 +14425,7 @@
      "tid": "3564",
      "name": "Chinese National Championship 2026, Men Preliminary",
      "date": "2026-05-21",
-     "rating": 2752.18,
+     "rating": 2752.19,
      "games": [
       {
        "r": 1,
@@ -14562,7 +14562,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2756.89
+       "opp_rating": 2756.9
       },
       {
        "r": 6,
@@ -14819,7 +14819,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "175236",
-       "opp_rating": 2420.68
+       "opp_rating": 2420.69
       },
       {
        "r": 6,
@@ -14890,7 +14890,7 @@
        "opp": "Ling Shijie",
        "opp_id": "100974",
        "opp_native": "凌世杰",
-       "opp_rating": 2817.81
+       "opp_rating": 2817.82
       },
       {
        "r": 5,
@@ -14944,7 +14944,7 @@
    "place": "Chengdu, China",
    "birth": "2007-05-17",
    "rating": 2681.37,
-   "std": 74.13,
+   "std": 74.39,
    "rank": 28,
    "first": "2018-10-03",
    "last": "2026-11-16",
@@ -14994,7 +14994,7 @@
     ],
     [
      1658102400000,
-     2370.65
+     2370.66
     ],
     [
      1710547200000,
@@ -15354,7 +15354,7 @@
        "opp": "Zhao Yun",
        "opp_id": "100943",
        "opp_native": "赵云",
-       "opp_rating": 2752.18
+       "opp_rating": 2752.19
       },
       {
        "r": 4,
@@ -15472,7 +15472,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2756.89
+       "opp_rating": 2756.9
       },
       {
        "r": 7,
@@ -15590,7 +15590,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       }
      ]
     },
@@ -15639,7 +15639,7 @@
        "opp": "Li Dong",
        "opp_id": "100290",
        "opp_native": "李东",
-       "opp_rating": 2688.61
+       "opp_rating": 2688.62
       },
       {
        "r": 5,
@@ -15672,7 +15672,7 @@
        "opp": "Xia Jianjin",
        "opp_id": "101865",
        "opp_native": "夏建晋",
-       "opp_rating": 2516.62
+       "opp_rating": 2516.63
       }
      ]
     },
@@ -15735,7 +15735,7 @@
        "opp": "Wu Di",
        "opp_id": "100067",
        "opp_native": "吴镝",
-       "opp_rating": 2745.26
+       "opp_rating": 2745.27
       },
       {
        "r": 6,
@@ -15894,7 +15894,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2579.12
+       "opp_rating": 2579.13
       },
       {
        "r": 3,
@@ -16075,7 +16075,7 @@
        "opp": "Pan Guanchen",
        "opp_id": "102247",
        "opp_native": "潘冠臣",
-       "opp_rating": 2429.9
+       "opp_rating": 2429.91
       },
       {
        "r": 5,
@@ -16302,7 +16302,7 @@
      "tid": "2512",
      "name": "World Renju Youth Cup 2022 (online) C Group",
      "date": "2022-07-18",
-     "rating": 2370.65,
+     "rating": 2370.66,
      "games": [
       {
        "r": 1,
@@ -16322,7 +16322,7 @@
        "gid": "105153",
        "opp": "Kirkan Alp Ali",
        "opp_id": "190018",
-       "opp_rating": 2287.13
+       "opp_rating": 2287.14
       },
       {
        "r": 3,
@@ -16699,7 +16699,7 @@
        "opp": "Hao Tianyi",
        "opp_id": "100753",
        "opp_native": "郝天一",
-       "opp_rating": 2359.27
+       "opp_rating": 2359.28
       },
       {
        "r": 5,
@@ -16952,7 +16952,7 @@
        "opp": "Tao Junji",
        "opp_id": "100734",
        "opp_native": "陶俊吉",
-       "opp_rating": 2255.05
+       "opp_rating": 2255.06
       },
       {
        "r": 7,
@@ -16963,7 +16963,7 @@
        "opp": "Zhao Duping",
        "opp_id": "100748",
        "opp_native": "赵杜平",
-       "opp_rating": 2421.63
+       "opp_rating": 2421.64
       },
       {
        "r": 8,
@@ -17081,7 +17081,7 @@
    "place": "Hainan Prov., China",
    "birth": "",
    "rating": 2228.35,
-   "std": 92.45,
+   "std": 92.65,
    "rank": 405,
    "first": "2018-10-03",
    "last": "2026-11-16",
@@ -17183,7 +17183,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 6,
@@ -17380,7 +17380,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2567.5
+       "opp_rating": 2567.51
       },
       {
        "r": 7,
@@ -17495,7 +17495,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2634.76
+       "opp_rating": 2634.77
       },
       {
        "r": 2,
@@ -17657,7 +17657,7 @@
        "opp": "Cao Shuang",
        "opp_id": "100741",
        "opp_native": "曹霜",
-       "opp_rating": 2140.97
+       "opp_rating": 2140.98
       }
      ]
     },
@@ -17676,7 +17676,7 @@
        "opp": "Huang Shengming",
        "opp_id": "100144",
        "opp_native": "黄圣明",
-       "opp_rating": 2599.69
+       "opp_rating": 2599.7
       },
       {
        "r": 2,
@@ -17687,7 +17687,7 @@
        "opp": "Huang Guangyuan",
        "opp_id": "100971",
        "opp_native": "黄光源",
-       "opp_rating": 1672.0
+       "opp_rating": 1672.01
       },
       {
        "r": 3,
@@ -17756,7 +17756,7 @@
    "place": "Jinan, China",
    "birth": "2008-03-30",
    "rating": 2569.35,
-   "std": 97.33,
+   "std": 97.53,
    "rank": 81,
    "first": "2018-11-24",
    "last": "2026-11-16",
@@ -17774,7 +17774,7 @@
    "curve": [
     [
      1543017600000,
-     2410.3
+     2410.31
     ],
     [
      1570233600000,
@@ -17790,7 +17790,7 @@
     ],
     [
      1596672000000,
-     2486.2
+     2486.21
     ],
     [
      1658102400000,
@@ -17925,7 +17925,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       }
      ]
     },
@@ -18380,7 +18380,7 @@
        "opp": "Fan Jiahao",
        "opp_id": "101101",
        "opp_native": "范家豪",
-       "opp_rating": 2517.76
+       "opp_rating": 2517.77
       },
       {
        "r": 7,
@@ -18505,7 +18505,7 @@
      "tid": "2308",
      "name": "World Renju Youth Cup 2020, C Group",
      "date": "2020-08-06",
-     "rating": 2486.2,
+     "rating": 2486.21,
      "games": [
       {
        "r": 1,
@@ -18559,7 +18559,7 @@
        "opp": "Zhang Junyu",
        "opp_id": "100945",
        "opp_native": "张俊宇",
-       "opp_rating": 2366.97
+       "opp_rating": 2366.98
       },
       {
        "r": 6,
@@ -18886,7 +18886,7 @@
      "tid": "2109",
      "name": "“SOPAI Cup” 1st World Renju Open, Group B",
      "date": "2018-11-24",
-     "rating": 2410.3,
+     "rating": 2410.31,
      "games": [
       {
        "r": 5,
@@ -18911,7 +18911,7 @@
    "place": "Shenzhen, China",
    "birth": "1998-11-06",
    "rating": 2740.05,
-   "std": 66.0,
+   "std": 66.29,
    "rank": 17,
    "first": "2019-04-07",
    "last": "2026-11-16",
@@ -18981,7 +18981,7 @@
     ],
     [
      1692662400000,
-     2676.36
+     2676.37
     ],
     [
      1698624000000,
@@ -19009,7 +19009,7 @@
     ],
     [
      1723248000000,
-     2716.39
+     2716.4
     ],
     [
      1726444800000,
@@ -19424,7 +19424,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2756.89
+       "opp_rating": 2756.9
       },
       {
        "r": 2,
@@ -19509,7 +19509,7 @@
        "opp": "Wai Chan Keong",
        "opp_id": "200001",
        "opp_native": "韋振強",
-       "opp_rating": 2760.6
+       "opp_rating": 2760.61
       },
       {
        "r": 2,
@@ -19517,7 +19517,7 @@
        "res": "Loss",
        "kind": "loss",
        "gid": "178302",
-       "opp_rating": 2652.44
+       "opp_rating": 2652.45
       },
       {
        "r": 3,
@@ -19569,7 +19569,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       },
       {
        "r": 3,
@@ -19676,7 +19676,7 @@
        "opp": "Huang Liqin",
        "opp_id": "100274",
        "opp_native": "黄立勤",
-       "opp_rating": 2776.9
+       "opp_rating": 2776.91
       },
       {
        "r": 3,
@@ -19882,7 +19882,7 @@
        "res": "Draw",
        "kind": "draw",
        "gid": "175186",
-       "opp_rating": 2420.68
+       "opp_rating": 2420.69
       },
       {
        "r": 3,
@@ -20322,7 +20322,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2717.96
+       "opp_rating": 2717.97
       },
       {
        "r": 5,
@@ -20363,7 +20363,7 @@
      "tid": "3259",
      "name": "2024 Guangzhou Renju Open Tournament",
      "date": "2024-08-10",
-     "rating": 2716.39,
+     "rating": 2716.4,
      "games": [
       {
        "r": 1,
@@ -20374,7 +20374,7 @@
        "opp": "Gu Jian",
        "opp_id": "101813",
        "opp_native": "谷剑",
-       "opp_rating": 1576.3
+       "opp_rating": 1576.31
       },
       {
        "r": 2,
@@ -20816,7 +20816,7 @@
        "opp": "Li Dong",
        "opp_id": "100290",
        "opp_native": "李东",
-       "opp_rating": 2571.02
+       "opp_rating": 2571.03
       },
       {
        "r": 4,
@@ -20956,7 +20956,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2634.76
+       "opp_rating": 2634.77
       },
       {
        "r": 9,
@@ -20975,7 +20975,7 @@
      "tid": "3038",
      "name": "Chinese National Ding'an Open 2023",
      "date": "2023-08-22",
-     "rating": 2676.36,
+     "rating": 2676.37,
      "games": [
       {
        "r": 1,
@@ -21062,7 +21062,7 @@
        "opp": "Cao Dong",
        "opp_id": "100069",
        "opp_native": "曹冬",
-       "opp_rating": 2746.99
+       "opp_rating": 2747.0
       },
       {
        "r": 2,
@@ -21196,7 +21196,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "149374",
-       "opp_rating": 2602.8
+       "opp_rating": 2602.81
       },
       {
        "r": 7,
@@ -21418,7 +21418,7 @@
        "opp": "Huang Shengming",
        "opp_id": "100144",
        "opp_native": "黄圣明",
-       "opp_rating": 2749.34
+       "opp_rating": 2749.35
       },
       {
        "r": 2,
@@ -21448,7 +21448,7 @@
        "opp": "Meng Jiehuan",
        "opp_id": "100824",
        "opp_native": "蒙杰焕",
-       "opp_rating": 2598.76
+       "opp_rating": 2598.77
       },
       {
        "r": 5,
@@ -21955,7 +21955,7 @@
        "opp": "Meng Jiehuan",
        "opp_id": "100824",
        "opp_native": "蒙杰焕",
-       "opp_rating": 2585.01
+       "opp_rating": 2585.02
       },
       {
        "r": 7,
@@ -21966,7 +21966,7 @@
        "opp": "He Qifa",
        "opp_id": "100276",
        "opp_native": "贺启发",
-       "opp_rating": 2634.88
+       "opp_rating": 2634.89
       }
      ]
     },
@@ -22122,7 +22122,7 @@
        "opp": "Zhan Liyang",
        "opp_id": "100853",
        "opp_native": "詹力洋",
-       "opp_rating": 2193.16
+       "opp_rating": 2193.17
       },
       {
        "r": 5,
@@ -22169,7 +22169,7 @@
    "place": "Hainan Prov., China",
    "birth": "",
    "rating": 2437.91,
-   "std": 112.87,
+   "std": 113.04,
    "rank": 176,
    "first": "2019-10-05",
    "last": "2026-11-16",
@@ -22389,7 +22389,7 @@
        "opp": "Zhang Jiguo",
        "opp_id": "100545",
        "opp_native": "张纪国",
-       "opp_rating": 2320.18
+       "opp_rating": 2320.19
       }
      ]
     },
@@ -22526,7 +22526,7 @@
        "opp": "Meng Jiehuan",
        "opp_id": "100824",
        "opp_native": "蒙杰焕",
-       "opp_rating": 2585.01
+       "opp_rating": 2585.02
       },
       {
        "r": 3,
@@ -22636,7 +22636,7 @@
    "place": "Shaanxi Prov., China",
    "birth": "",
    "rating": 2672.46,
-   "std": 81.57,
+   "std": 81.81,
    "rank": 32,
    "first": "2019-11-18",
    "last": "2026-11-16",
@@ -22730,7 +22730,7 @@
     ],
     [
      1764547200000,
-     2682.29
+     2682.3
     ],
     [
      1776729600000,
@@ -22761,7 +22761,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 2,
@@ -22912,7 +22912,7 @@
        "opp": "Ling Shijie",
        "opp_id": "100974",
        "opp_native": "凌世杰",
-       "opp_rating": 2868.99
+       "opp_rating": 2869.0
       },
       {
        "r": 6,
@@ -23016,7 +23016,7 @@
        "opp": "Chen Xin",
        "opp_id": "100173",
        "opp_native": "陈新",
-       "opp_rating": 2624.48
+       "opp_rating": 2624.49
       }
      ]
     },
@@ -23024,7 +23024,7 @@
      "tid": "3502",
      "name": "Chinese National Amateur King Tournament 2025",
      "date": "2025-12-01",
-     "rating": 2682.29,
+     "rating": 2682.3,
      "games": [
       {
        "r": 1,
@@ -23569,7 +23569,7 @@
        "opp": "Burtsev Peter",
        "opp_id": "020907",
        "opp_native": "Пётр Бурцев",
-       "opp_rating": 2570.82
+       "opp_rating": 2570.83
       }
      ]
     },
@@ -23684,7 +23684,7 @@
        "opp": "Li Dong",
        "opp_id": "100290",
        "opp_native": "李东",
-       "opp_rating": 2571.02
+       "opp_rating": 2571.03
       },
       {
        "r": 3,
@@ -23802,7 +23802,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2634.76
+       "opp_rating": 2634.77
       },
       {
        "r": 6,
@@ -23846,7 +23846,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2590.65
+       "opp_rating": 2590.66
       }
      ]
     },
@@ -24374,7 +24374,7 @@
        "opp": "Wang Bingxiang",
        "opp_id": "101365",
        "opp_native": "王昺翔",
-       "opp_rating": 2001.95
+       "opp_rating": 2001.96
       }
      ]
     },
@@ -24426,7 +24426,7 @@
        "opp": "Cao Dong",
        "opp_id": "100069",
        "opp_native": "曹冬",
-       "opp_rating": 2748.06
+       "opp_rating": 2748.07
       },
       {
        "r": 5,
@@ -24437,7 +24437,7 @@
        "opp": "He Qifa",
        "opp_id": "100276",
        "opp_native": "贺启发",
-       "opp_rating": 2634.88
+       "opp_rating": 2634.89
       },
       {
        "r": 6,
@@ -24459,7 +24459,7 @@
        "opp": "Meng Jiehuan",
        "opp_id": "100824",
        "opp_native": "蒙杰焕",
-       "opp_rating": 2585.01
+       "opp_rating": 2585.02
       }
      ]
     },
@@ -24587,7 +24587,7 @@
        "opp": "Cao Dong",
        "opp_id": "100069",
        "opp_native": "曹冬",
-       "opp_rating": 2773.45
+       "opp_rating": 2773.46
       },
       {
        "r": 3,
@@ -24656,7 +24656,7 @@
    "place": "Qinhuangdao, China",
    "birth": "",
    "rating": 2144.69,
-   "std": 78.85,
+   "std": 79.1,
    "rank": 534,
    "first": "2020-09-20",
    "last": "2026-11-16",
@@ -25127,7 +25127,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       },
       {
        "r": 7,
@@ -26202,7 +26202,7 @@
    "place": "Ningbo, China",
    "birth": "1997-12-13",
    "rating": 2513.49,
-   "std": 83.45,
+   "std": 83.68,
    "rank": 114,
    "first": "2020-10-18",
    "last": "2026-11-16",
@@ -26660,7 +26660,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2620.04
+       "opp_rating": 2620.05
       },
       {
        "r": 6,
@@ -26807,7 +26807,7 @@
        "opp": "Huang Jianguang",
        "opp_id": "100448",
        "opp_native": "黄健光",
-       "opp_rating": 2575.81
+       "opp_rating": 2575.82
       },
       {
        "r": 2,
@@ -27316,7 +27316,7 @@
        "opp": "He Shujun",
        "opp_id": "101007",
        "opp_native": "何舒军",
-       "opp_rating": 2676.36
+       "opp_rating": 2676.37
       },
       {
        "r": 5,
@@ -27433,7 +27433,7 @@
        "opp": "Huang Yimiao",
        "opp_id": "100859",
        "opp_native": "黄益苗",
-       "opp_rating": 2567.63
+       "opp_rating": 2567.64
       },
       {
        "r": 9,
@@ -27699,7 +27699,7 @@
        "opp": "Wang Youzhi",
        "opp_id": "100356",
        "opp_native": "王有志",
-       "opp_rating": 2408.12
+       "opp_rating": 2408.13
       }
      ]
     },
@@ -27915,7 +27915,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2653.33
+       "opp_rating": 2653.34
       },
       {
        "r": 3,
@@ -28218,7 +28218,7 @@
    "place": "Anhui Prov., China",
    "birth": "",
    "rating": 2128.42,
-   "std": 98.86,
+   "std": 99.05,
    "rank": 562,
    "first": "2020-10-18",
    "last": "2026-11-16",
@@ -28396,7 +28396,7 @@
        "opp": "Zhang Xiaojian",
        "opp_id": "101242",
        "opp_native": "章小剑",
-       "opp_rating": 2682.29
+       "opp_rating": 2682.3
       },
       {
        "r": 4,
@@ -28459,7 +28459,7 @@
        "opp": "Kang Tingrui",
        "opp_id": "100732",
        "opp_native": "康庭瑞",
-       "opp_rating": 2496.79
+       "opp_rating": 2496.8
       }
      ]
     },
@@ -28593,7 +28593,7 @@
        "opp": "Burtsev Peter",
        "opp_id": "020907",
        "opp_native": "Пётр Бурцев",
-       "opp_rating": 2570.82
+       "opp_rating": 2570.83
       },
       {
        "r": 6,
@@ -28759,7 +28759,7 @@
        "opp": "Zeng Zanjia",
        "opp_id": "101477",
        "opp_native": "曾赞嘉",
-       "opp_rating": 1488.77
+       "opp_rating": 1488.78
       },
       {
        "r": 4,
@@ -29063,7 +29063,7 @@
    "place": "Henan Prov., China",
    "birth": "",
    "rating": 2282.37,
-   "std": 158.87,
+   "std": 158.99,
    "rank": 340,
    "first": "2020-12-16",
    "last": "2024-03-16",
@@ -29377,7 +29377,7 @@
        "res": "Loss",
        "kind": "loss",
        "gid": "147963",
-       "opp_rating": 2319.08
+       "opp_rating": 2319.09
       },
       {
        "r": 7,
@@ -29537,7 +29537,7 @@
        "res": "Draw",
        "kind": "draw",
        "gid": "102245",
-       "opp_rating": 2490.44
+       "opp_rating": 2490.45
       },
       {
        "r": 4,
@@ -29680,7 +29680,7 @@
    "place": "Nantong, China",
    "birth": "2002-09-28",
    "rating": 2541.14,
-   "std": 78.16,
+   "std": 78.4,
    "rank": 95,
    "first": "2021-07-16",
    "last": "2026-11-16",
@@ -29702,7 +29702,7 @@
     ],
     [
      1698624000000,
-     2590.65
+     2590.66
     ],
     [
      1699833600000,
@@ -29714,11 +29714,11 @@
     ],
     [
      1730160000000,
-     2579.12
+     2579.13
     ],
     [
      1746835200000,
-     2567.5
+     2567.51
     ],
     [
      1764547200000,
@@ -30003,7 +30003,7 @@
        "opp": "Cui Zhanming",
        "opp_id": "102394",
        "opp_native": "崔展铭",
-       "opp_rating": 2107.9
+       "opp_rating": 2107.91
       }
      ]
     },
@@ -30189,7 +30189,7 @@
      "tid": "3387",
      "name": "Chinese National Championship 2025, Men Preliminary",
      "date": "2025-05-10",
-     "rating": 2567.5,
+     "rating": 2567.51,
      "games": [
       {
        "r": 1,
@@ -30274,7 +30274,7 @@
      "tid": "3291",
      "name": "Chinese National King Tournament 2024",
      "date": "2024-10-29",
-     "rating": 2579.12,
+     "rating": 2579.13,
      "games": [
       {
        "r": 1,
@@ -30359,7 +30359,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2717.96
+       "opp_rating": 2717.97
       },
       {
        "r": 7,
@@ -30482,7 +30482,7 @@
      "tid": "3071",
      "name": "5th National Mind Sports Games of China, Men Group Preliminary",
      "date": "2023-10-30",
-     "rating": 2590.65,
+     "rating": 2590.66,
      "games": [
       {
        "r": 1,
@@ -30570,7 +30570,7 @@
        "opp": "Liu Chao",
        "opp_id": "100431",
        "opp_native": "刘超",
-       "opp_rating": 2501.01
+       "opp_rating": 2501.02
       },
       {
        "r": 9,
@@ -30642,7 +30642,7 @@
        "opp": "Gromov Danila",
        "opp_id": "020885",
        "opp_native": "Данила Громов",
-       "opp_rating": 2477.74
+       "opp_rating": 2477.75
       },
       {
        "r": 6,
@@ -30663,7 +30663,7 @@
        "opp": "Burtsev Peter",
        "opp_id": "020907",
        "opp_native": "Пётр Бурцев",
-       "opp_rating": 2563.72
+       "opp_rating": 2563.73
       },
       {
        "r": 8,
@@ -30685,7 +30685,7 @@
        "opp": "Tao Junji",
        "opp_id": "100734",
        "opp_native": "陶俊吉",
-       "opp_rating": 2404.96
+       "opp_rating": 2404.97
       }
      ]
     }
@@ -30699,7 +30699,7 @@
    "place": "Hainan Prov., China",
    "birth": "",
    "rating": 2089.07,
-   "std": 114.05,
+   "std": 114.22,
    "rank": 634,
    "first": "2021-10-07",
    "last": "2026-11-16",
@@ -30955,7 +30955,7 @@
    "place": "Liaoning Prov., China",
    "birth": "",
    "rating": 2150.76,
-   "std": 112.77,
+   "std": 112.94,
    "rank": 527,
    "first": "2022-11-29",
    "last": "2026-11-16",
@@ -31011,7 +31011,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 3,
@@ -31254,7 +31254,7 @@
        "opp": "Ding Kailun",
        "opp_id": "101673",
        "opp_native": "丁楷伦",
-       "opp_rating": 2037.39
+       "opp_rating": 2037.4
       },
       {
        "r": 7,
@@ -31290,7 +31290,7 @@
    "place": "Henan Prov., China",
    "birth": "",
    "rating": 2293.98,
-   "std": 169.6,
+   "std": 169.71,
    "rank": 325,
    "first": "2023-03-20",
    "last": "2023-10-30",
@@ -31316,7 +31316,7 @@
     ],
     [
      1683244800000,
-     2319.08
+     2319.09
     ],
     [
      1698624000000,
@@ -31352,7 +31352,7 @@
        "res": "Loss",
        "kind": "loss",
        "gid": "154786",
-       "opp_rating": 2278.17
+       "opp_rating": 2278.18
       },
       {
        "r": 4,
@@ -31384,7 +31384,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "154881",
-       "opp_rating": 2072.03
+       "opp_rating": 2072.04
       },
       {
        "r": 8,
@@ -31408,7 +31408,7 @@
      "tid": "2974",
      "name": "Chinese National Championship 2023, Women Group Preliminary",
      "date": "2023-05-05",
-     "rating": 2319.08,
+     "rating": 2319.09,
      "games": [
       {
        "r": 1,
@@ -31504,7 +31504,7 @@
        "res": "Loss",
        "kind": "loss",
        "gid": "147624",
-       "opp_rating": 2485.96
+       "opp_rating": 2485.97
       },
       {
        "r": 5,
@@ -31592,7 +31592,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "147401",
-       "opp_rating": 2285.35
+       "opp_rating": 2285.36
       }
      ]
     }
@@ -31606,7 +31606,7 @@
    "place": "Jilin Prov., China",
    "birth": "",
    "rating": 2334.15,
-   "std": 74.21,
+   "std": 74.47,
    "rank": 272,
    "first": "2023-06-04",
    "last": "2026-11-16",
@@ -32061,7 +32061,7 @@
        "opp": "Chen Xin",
        "opp_id": "100173",
        "opp_native": "陈新",
-       "opp_rating": 2624.48
+       "opp_rating": 2624.49
       },
       {
        "r": 7,
@@ -32091,7 +32091,7 @@
        "opp": "Kang Tingrui",
        "opp_id": "100732",
        "opp_native": "康庭瑞",
-       "opp_rating": 2496.79
+       "opp_rating": 2496.8
       },
       {
        "r": 2,
@@ -32187,7 +32187,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2567.5
+       "opp_rating": 2567.51
       },
       {
        "r": 2,
@@ -32472,7 +32472,7 @@
        "opp": "Cao Shuang",
        "opp_id": "100741",
        "opp_native": "曹霜",
-       "opp_rating": 2230.11
+       "opp_rating": 2230.12
       },
       {
        "r": 6,
@@ -32646,7 +32646,7 @@
        "opp": "Burtsev Peter",
        "opp_id": "020907",
        "opp_native": "Пётр Бурцев",
-       "opp_rating": 2570.82
+       "opp_rating": 2570.83
       },
       {
        "r": 9,
@@ -32853,8 +32853,8 @@
    "flag": "CHN",
    "place": "Shanghai, China",
    "birth": "",
-   "rating": 2182.76,
-   "std": 76.18,
+   "rating": 2182.77,
+   "std": 76.43,
    "rank": 473,
    "first": "2023-06-18",
    "last": "2026-11-16",
@@ -32866,7 +32866,7 @@
    "gy2": 51,
    "gy5": 82,
    "top": [
-    2182.76,
+    2182.77,
     "2026-11-16"
    ],
    "curve": [
@@ -32888,7 +32888,7 @@
     ],
     [
      1738454400000,
-     2123.84
+     2123.85
     ],
     [
      1764547200000,
@@ -32912,7 +32912,7 @@
     ],
     [
      1794787200000,
-     2182.76
+     2182.77
     ]
    ],
    "tourneys": [
@@ -32920,7 +32920,7 @@
      "tid": "3692",
      "name": "Chinese National Amateur King Tournament 2026",
      "date": "2026-11-16",
-     "rating": 2182.76,
+     "rating": 2182.77,
      "games": [
       {
        "r": 1,
@@ -33422,7 +33422,7 @@
      "tid": "3348",
      "name": "2025 \"Lucky Cup\" Zhenjiang Renju Open",
      "date": "2025-02-02",
-     "rating": 2123.84,
+     "rating": 2123.85,
      "games": [
       {
        "r": 1,
@@ -33591,7 +33591,7 @@
        "opp": "Burtsev Peter",
        "opp_id": "020907",
        "opp_native": "Пётр Бурцев",
-       "opp_rating": 2570.82
+       "opp_rating": 2570.83
       },
       {
        "r": 3,
@@ -33764,7 +33764,7 @@
        "opp": "Huang Yimiao",
        "opp_id": "100859",
        "opp_native": "黄益苗",
-       "opp_rating": 2567.63
+       "opp_rating": 2567.64
       },
       {
        "r": 2,
@@ -33857,7 +33857,7 @@
    "place": "Liaocheng, China",
    "birth": "2010-08-19",
    "rating": 2675.02,
-   "std": 73.32,
+   "std": 73.58,
    "rank": 30,
    "first": "2023-06-18",
    "last": "2026-11-16",
@@ -34365,7 +34365,7 @@
        "opp": "Qiu Wuxiang",
        "opp_id": "102332",
        "opp_native": "邱吴祥",
-       "opp_rating": 2195.9
+       "opp_rating": 2195.91
       },
       {
        "r": 3,
@@ -34568,7 +34568,7 @@
        "opp": "Zhou Nan",
        "opp_id": "101423",
        "opp_native": "周楠",
-       "opp_rating": 2567.5
+       "opp_rating": 2567.51
       },
       {
        "r": 4,
@@ -34782,7 +34782,7 @@
        "opp": "Wang Yilin",
        "opp_id": "101327",
        "opp_native": "王弈霖",
-       "opp_rating": 2383.62
+       "opp_rating": 2383.63
       },
       {
        "r": 6,
@@ -35042,7 +35042,7 @@
    "place": "Jiangxi Prov., China",
    "birth": "",
    "rating": 2566.86,
-   "std": 82.41,
+   "std": 82.64,
    "rank": 84,
    "first": "2023-10-26",
    "last": "2026-11-16",
@@ -35092,7 +35092,7 @@
     ],
     [
      1753747200000,
-     2516.62
+     2516.63
     ],
     [
      1764547200000,
@@ -35411,7 +35411,7 @@
      "tid": "3440",
      "name": "Chinese National King Tournament 2025",
      "date": "2025-07-29",
-     "rating": 2516.62,
+     "rating": 2516.63,
      "games": [
       {
        "r": 1,
@@ -35441,7 +35441,7 @@
        "res": "Win",
        "kind": "win",
        "gid": "175198",
-       "opp_rating": 1945.78
+       "opp_rating": 1945.79
       },
       {
        "r": 4,
@@ -35557,7 +35557,7 @@
        "opp": "Xi Zhenyang",
        "opp_id": "100279",
        "opp_native": "奚振扬",
-       "opp_rating": 2620.04
+       "opp_rating": 2620.05
       },
       {
        "r": 8,
@@ -35650,7 +35650,7 @@
        "opp": "Ling Shijie",
        "opp_id": "100974",
        "opp_native": "凌世杰",
-       "opp_rating": 2817.81
+       "opp_rating": 2817.82
       },
       {
        "r": 7,
@@ -35702,7 +35702,7 @@
        "opp": "Wu Binbin",
        "opp_id": "101866",
        "opp_native": "吴彬彬",
-       "opp_rating": 2111.94
+       "opp_rating": 2111.95
       },
       {
        "r": 4,
@@ -35713,7 +35713,7 @@
        "opp": "Zhu Tianyi",
        "opp_id": "100601",
        "opp_native": "朱天逸",
-       "opp_rating": 2503.25
+       "opp_rating": 2503.26
       },
       {
        "r": 5,
@@ -36181,7 +36181,7 @@
    "place": "Henan Prov., China",
    "birth": "",
    "rating": 1922.76,
-   "std": 184.68,
+   "std": 184.79,
    "rank": 906,
    "first": "2023-10-31",
    "last": "2023-10-31",
@@ -36301,7 +36301,7 @@
    "place": "Henan Prov., China",
    "birth": "",
    "rating": 1898.1,
-   "std": 172.98,
+   "std": 173.1,
    "rank": 942,
    "first": "2023-10-31",
    "last": "2023-11-04",
@@ -36497,7 +36497,7 @@
    "place": "Jiangsu Prov., China",
    "birth": "1999-12-07",
    "rating": 2612.66,
-   "std": 93.5,
+   "std": 93.71,
    "rank": 55,
    "first": "2023-11-13",
    "last": "2026-11-16",
@@ -36669,7 +36669,7 @@
        "opp": "Mei Fan",
        "opp_id": "100074",
        "opp_native": "梅凡",
-       "opp_rating": 2756.89
+       "opp_rating": 2756.9
       },
       {
        "r": 4,
@@ -36905,7 +36905,7 @@
    "place": "Linyi, China",
    "birth": "2006-04-11",
    "rating": 2393.95,
-   "std": 91.1,
+   "std": 91.31,
    "rank": 208,
    "first": "2024-07-15",
    "last": "2026-07-27",
@@ -36923,11 +36923,11 @@
    "curve": [
     [
      1721001600000,
-     2429.9
+     2429.91
     ],
     [
      1731801600000,
-     2428.9
+     2428.91
     ],
     [
      1735430400000,
@@ -36966,7 +36966,7 @@
        "opp": "Sokolov Viktor",
        "opp_id": "021299",
        "opp_native": "Соколов Виктор",
-       "opp_rating": 1549.94
+       "opp_rating": 1549.95
       },
       {
        "r": 2,
@@ -37385,7 +37385,7 @@
      "tid": "3320",
      "name": "2024 Beijing Renju Championship",
      "date": "2024-11-17",
-     "rating": 2428.9,
+     "rating": 2428.91,
      "games": [
       {
        "r": 1,
@@ -37437,7 +37437,7 @@
      "tid": "3249",
      "name": "World Renju Youth Cup 2024 (online) B Group",
      "date": "2024-07-15",
-     "rating": 2429.9,
+     "rating": 2429.91,
      "games": [
       {
        "r": 1,
@@ -37459,7 +37459,7 @@
        "opp": "Kuvaev Vyacheslav",
        "opp_id": "020903",
        "opp_native": "Вячеслав Куваев",
-       "opp_rating": 2313.78
+       "opp_rating": 2313.79
       },
       {
        "r": 3,
@@ -37528,7 +37528,7 @@
    "place": "Yichun, Jiangxi, China",
    "birth": "2004-07-01",
    "rating": 2164.41,
-   "std": 85.84,
+   "std": 86.07,
    "rank": 506,
    "first": "2024-07-15",
    "last": "2026-11-16",
@@ -37546,7 +37546,7 @@
    "curve": [
     [
      1721001600000,
-     2081.58
+     2081.59
     ],
     [
      1764547200000,
@@ -37945,7 +37945,7 @@
      "tid": "3249",
      "name": "World Renju Youth Cup 2024 (online) B Group",
      "date": "2024-07-15",
-     "rating": 2081.58,
+     "rating": 2081.59,
      "games": [
       {
        "r": 1,
@@ -38036,7 +38036,7 @@
    "place": "?, China",
    "birth": "",
    "rating": 1986.82,
-   "std": 107.85,
+   "std": 108.03,
    "rank": 806,
    "first": "2024-11-11",
    "last": "2026-11-16",
@@ -38340,7 +38340,7 @@
    "place": "Jinzhou, China",
    "birth": "",
    "rating": 2131.84,
-   "std": 83.61,
+   "std": 83.84,
    "rank": 556,
    "first": "2024-11-23",
    "last": "2026-11-16",
@@ -38378,7 +38378,7 @@
     ],
     [
      1780272000000,
-     2107.9
+     2107.91
     ],
     [
      1783468800000,
@@ -38569,7 +38569,7 @@
      "tid": "3576",
      "name": "Youth World qualifying tournament 2026 Group A",
      "date": "2026-06-01",
-     "rating": 2107.9,
+     "rating": 2107.91,
      "games": [
       {
        "r": 1,
@@ -38935,7 +38935,7 @@
        "opp": "Wang Kaixin",
        "opp_id": "102458",
        "opp_native": "王凯鑫",
-       "opp_rating": 1598.18
+       "opp_rating": 1598.19
       },
       {
        "r": 3,
@@ -39078,7 +39078,7 @@
    "place": "Chongqing, China",
    "birth": "",
    "rating": 2343.27,
-   "std": 93.87,
+   "std": 94.08,
    "rank": 263,
    "first": "2025-05-10",
    "last": "2026-11-16",
@@ -39365,7 +39365,7 @@
        "opp": "Qiu Wuxiang",
        "opp_id": "102332",
        "opp_native": "邱吴祥",
-       "opp_rating": 2195.9
+       "opp_rating": 2195.91
       },
       {
        "r": 8,
@@ -39376,7 +39376,7 @@
        "opp": "Kang Tingrui",
        "opp_id": "100732",
        "opp_native": "康庭瑞",
-       "opp_rating": 2496.79
+       "opp_rating": 2496.8
       },
       {
        "r": 9,
@@ -39486,7 +39486,7 @@
    "place": "Beijing, China",
    "birth": "2007-04-21",
    "rating": 2182.8,
-   "std": 81.93,
+   "std": 82.17,
    "rank": 472,
    "first": "2025-05-10",
    "last": "2026-09-13",
@@ -40170,7 +40170,7 @@
        "opp": "Startsev Maksim",
        "opp_id": "020975",
        "opp_native": "Максим Старцев",
-       "opp_rating": 2395.78
+       "opp_rating": 2395.79
       },
       {
        "r": 3,
@@ -40344,7 +40344,7 @@
    "place": "Taiyuan, China",
    "birth": "2006-08-15",
    "rating": 2235.52,
-   "std": 103.64,
+   "std": 103.82,
    "rank": 397,
    "first": "2025-07-21",
    "last": "2026-07-08",
@@ -40612,7 +40612,7 @@
        "opp": "Startsev Maksim",
        "opp_id": "020975",
        "opp_native": "Максим Старцев",
-       "opp_rating": 2395.78
+       "opp_rating": 2395.79
       },
       {
        "r": 7,
@@ -40659,7 +40659,7 @@
    "place": "Foshan, China",
    "birth": "",
    "rating": 2252.64,
-   "std": 104.99,
+   "std": 105.17,
    "rank": 374,
    "first": "2025-08-09",
    "last": "2026-11-16",
@@ -40755,7 +40755,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 7,
@@ -40862,7 +40862,7 @@
    "place": "Shenzhen, China",
    "birth": "",
    "rating": 2315.62,
-   "std": 103.26,
+   "std": 103.45,
    "rank": 295,
    "first": "2026-08-08",
    "last": "2026-11-16",
@@ -40969,7 +40969,7 @@
        "opp": "Zhuang Yixiang",
        "opp_id": "101765",
        "opp_native": "庄义翔",
-       "opp_rating": 2182.76
+       "opp_rating": 2182.77
       },
       {
        "r": 8,
@@ -41018,7 +41018,7 @@
        "opp": "Tu Shuyan",
        "opp_id": "102293",
        "opp_native": "涂叔彦",
-       "opp_rating": 2272.55
+       "opp_rating": 2272.56
       },
       {
        "r": 3,
@@ -41062,7 +41062,7 @@
    "place": "Beijing, China",
    "birth": "",
    "rating": 1930.11,
-   "std": 145.47,
+   "std": 145.61,
    "rank": null,
    "first": "2026-11-16",
    "last": "2026-11-16",
@@ -41184,7 +41184,7 @@
    "place": "?, China",
    "birth": "",
    "rating": 1987.72,
-   "std": 127.61,
+   "std": 127.77,
    "rank": null,
    "first": "2026-11-16",
    "last": "2026-11-16",
@@ -41320,7 +41320,7 @@
    "place": "?, China",
    "birth": "",
    "rating": 1944.82,
-   "std": 140.37,
+   "std": 140.51,
    "rank": null,
    "first": "2026-11-16",
    "last": "2026-11-16",
@@ -41453,7 +41453,7 @@
    "place": "?, China",
    "birth": "",
    "rating": 1660.67,
-   "std": 190.08,
+   "std": 190.18,
    "rank": null,
    "first": "2026-11-16",
    "last": "2026-11-16",
