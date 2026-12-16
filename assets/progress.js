@@ -170,6 +170,9 @@
 
     /* 连珠英语的背词档案，和分数一起存进同一个云端进度对象 */
     var E = null;
+    /* 同一份云端档案还被复习题库等页面共用；保存本模块进度时原样带上其它键，
+       避免把别的模块数据冲掉。 */
+    var EXTRA = {};
     var cloudTimer = 0;
     var cloudBusy = false;
     var syncFail = false;   /* 连续重试仍失败：提示改成「稍后自动重试」 */
@@ -196,7 +199,9 @@
     function envelope() {
         var p = normalizeStore(D);
         p.at = Date.now();
-        return { app: 'zbx-progress-cloud', v: 3, at: p.at, progress: p, english: E || null };
+        var env = { app: 'zbx-progress-cloud', v: 3, at: p.at, progress: p, english: E || null };
+        Object.keys(EXTRA).forEach(function (k) { env[k] = EXTRA[k]; });
+        return env;
     }
 
     function cloudRpc(name, params) {
@@ -294,6 +299,10 @@
                 return saveCloud(true).then(function () { render(); return true; });
             }
 
+            EXTRA = {};
+            Object.keys(cloud).forEach(function (k) {
+                if (['app','v','at','progress','english'].indexOf(k) < 0) { EXTRA[k] = cloud[k]; }
+            });
             var cloudAt = Number(cloud.at || (cloud.progress && cloud.progress.at)) || 0;
             /* 本机比云端新（离线期间做过题）：以本机为准推上去，别把新分数冲掉 */
             if (localAt > cloudAt + 2000 && D.users[curUser]) {
@@ -852,6 +861,7 @@
         curUser = name;
         D = loadStore();
         E = null;
+        EXTRA = {};
         loadedFor = '';
         syncFail = false;
         if (curUser) {
