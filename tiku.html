@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期末复习题库 - 连珠杂箱</title>
+<meta name="description" content="河南师范大学水产学院期末复习题库：生物化学、细胞生物学、水产动物营养与饲料学三门学科交互作答，支持顺序练习、随机练习、模拟测验与错题重做，提交即显示答案与解析。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/tiku.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="期末复习题库">
+<meta property="og:description" content="河南师范大学水产学院期末复习题库：生物化学、细胞生物学、水产动物营养与饲料学三门学科交互作答，支持顺序练习、随机练习、模拟测验与错题重做，提交即显示答案与解析。">
+<meta property="og:url" content="https://renjupgc.github.io/tiku.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="期末复习题库">
+<meta name="twitter:description" content="河南师范大学水产学院期末复习题库：生物化学、细胞生物学、水产动物营养与饲料学三门学科交互作答，支持顺序练习、随机练习、模拟测验与错题重做，提交即显示答案与解析。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<meta name="theme-color" content="#f6f2e9">
+<link rel="stylesheet" href="assets/style.css?v=1.4.0">
+<style>
+.tk-head-note { margin:12px 0 20px; padding:12px 16px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.85 var(--sans); }
+.tk-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.tk-tab { padding:9px 17px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13.5px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
+.tk-tab:hover { border-color:var(--gold); }
+.tk-tab.is-on { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.tk-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 14px; }
+.tk-bar label { margin-right:2px; color:var(--muted); font:12px/1.6 var(--sans); }
+.tk-mini { padding:7px 13px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:12.5px/1.5 var(--sans); cursor:pointer; }
+.tk-mini.is-on { color:var(--gold-deep); background:var(--gold-tint); border-color:rgba(176,141,87,.55); }
+.tk-select { padding:7px 11px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink-2); font:12.5px var(--sans); }
+.tk-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:10px; margin:0 0 10px; }
+.tk-stat { padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.tk-stat span { display:block; color:var(--muted); font:11.5px/1.6 var(--sans); }
+.tk-stat b { display:block; margin-top:2px; color:var(--ink); font:600 21px/1.2 var(--mono); font-variant-numeric:tabular-nums; }
+.tk-track { height:6px; border-radius:999px; background:var(--line-soft); overflow:hidden; margin-bottom:16px; }
+.tk-track i { display:block; height:100%; background:var(--gold); transition:width .22s ease; }
+.tk-card { padding:20px 22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.tk-meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--muted); font:12px/1.6 var(--sans); }
+.tk-badge { padding:3px 9px; border-radius:999px; background:var(--gold-tint); color:var(--gold-deep); font:11.5px/1.6 var(--sans); }
+.tk-badge.alt { background:var(--surface-2); color:var(--ink-3); }
+.tk-q { margin:13px 0 17px; color:var(--ink); font:16.5px/1.85 var(--sans); }
+.tk-opts { display:grid; gap:8px; }
+.tk-opt { display:flex; gap:11px; align-items:flex-start; width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-2); text-align:left; cursor:pointer; font:14px/1.7 var(--sans); transition:all .15s ease; }
+.tk-opt:hover { border-color:var(--gold); }
+.tk-opt.is-picked { border-color:var(--gold-deep); background:var(--gold-tint); color:var(--ink); }
+.tk-opt.is-locked { cursor:default; }
+.tk-key { flex:none; width:22px; height:22px; border:1px solid var(--line); border-radius:6px; background:var(--surface); text-align:center; font:12px/20px var(--mono); color:var(--gold-deep); }
+.tk-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+.tk-btn { padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13px/1.5 var(--sans); cursor:pointer; }
+.tk-btn:hover:not(:disabled) { border-color:var(--gold); color:var(--gold-deep); }
+.tk-btn-main { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.tk-btn-main:hover:not(:disabled) { background:var(--gold); border-color:var(--gold); color:#fff; }
+.tk-btn:disabled { opacity:.45; cursor:default; }
+.tk-fb { margin-top:15px; padding:13px 16px; border-radius:10px; font:13px/1.9 var(--sans); }
+.tk-fb.ok { background:rgba(76,124,76,.1); border-left:3px solid #4c7c4c; color:var(--ink-2); }
+.tk-fb.bad { background:rgba(176,52,44,.09); border-left:3px solid #b0342c; color:var(--ink-2); }
+.tk-fb b { color:var(--gold-deep); }
+.tk-empty { padding:26px; text-align:center; color:var(--muted); font:14px/1.8 var(--sans); }
+.tk-result { margin-top:16px; padding:18px 20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.tk-result h3 { margin:0 0 8px; font:600 18px/1.6 var(--serif); color:var(--gold-deep); }
+.tk-result-item { padding:11px 0; border-top:1px solid var(--line-soft); font:13px/1.8 var(--sans); }
+.tk-result-item b { color:var(--ink); }
+.tk-jump { margin-left:8px; padding:2px 9px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--gold-deep); font:12px/1.6 var(--sans); cursor:pointer; }
+.tk-foot { margin-top:22px; color:var(--muted); font:12px/1.9 var(--sans); }
+@media (max-width:560px){ .tk-card { padding:15px; } .tk-q { font-size:15.5px; } }
+</style>
+</head>
+
+<body data-nav="学堂">
+
+<div class="container">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <header class="page-head">
+            <p class="eyebrow">学堂 · 课业</p>
+            <h1 class="page-title">期末复习题库</h1>
+            <p class="page-desc">面向河南师范大学水产学院的生物化学、细胞生物学、水产动物营养与饲料学三门课：按章节练、随机抽、整卷测验，答完立刻显示答案与解析，错题自动收进本子。</p>
+        </header>
+
+        <p class="tk-head-note">题库按课程与章节整理，题型含单选、多选与判断。进度、正确率与错题本只保存在这台设备的浏览器里，刷新或关页都不会丢；换设备请重新作答。</p>
+
+        <div class="tk-tabs" id="tk-tabs" role="tablist"></div>
+
+        <div class="tk-bar" id="tk-modes">
+            <label>练习方式</label>
+            <button class="tk-mini is-on" type="button" data-mode="order">顺序练习</button>
+            <button class="tk-mini" type="button" data-mode="random">随机练习</button>
+            <button class="tk-mini" type="button" data-mode="test">模拟测验</button>
+            <button class="tk-mini" type="button" data-mode="wrong">错题重做</button>
+        </div>
+
+        <div class="tk-bar">
+            <label for="tk-chapter">章节</label>
+            <select class="tk-select" id="tk-chapter"></select>
+            <button class="tk-btn" id="tk-rebuild" type="button">重新抽题</button>
+            <button class="tk-btn" id="tk-reset" type="button">清空本科进度</button>
+        </div>
+
+        <div class="tk-stats" id="tk-stats"></div>
+        <div class="tk-track"><i id="tk-track" style="width:0%"></i></div>
+
+        <section class="tk-card" id="tk-card"></section>
+
+        <div class="tk-result" id="tk-result" hidden></div>
+
+        <p class="tk-foot">键盘也能做：数字键 1–4 选项，回车提交／下一题，左右方向键翻题。题目用于期末自查，具体以授课教师和教材为准。</p>
+
+    </main>
+
+</div>
+
+<script src="assets/layout.js?v=1.4.0"></script>
+<script>
+(function () {
+    'use strict';
+
+    var BANK = {
+        bio: { name: '生物化学', qs: [
+            { id:'bio01', ch:'蛋白质化学', t:'s', q:'组成蛋白质的基本单位是？', o:['核苷酸','氨基酸','脂肪酸','单糖'], a:1, e:'蛋白质由20种 L-α-氨基酸经肽键连接而成；核苷酸是核酸的基本单位。' },
+            { id:'bio02', ch:'蛋白质化学', t:'s', q:'维持蛋白质一级结构的主要化学键是？', o:['氢键','二硫键','肽键','疏水作用'], a:2, e:'一级结构指氨基酸排列顺序，主要由肽键维系；氢键与疏水作用主要维持高级结构。' },
+            { id:'bio03', ch:'蛋白质化学', t:'s', q:'α-螺旋和 β-折叠属于蛋白质的哪一级结构？', o:['一级','二级','三级','四级'], a:1, e:'二级结构是多肽主链局部的规则构象，主要由氢键维系。' },
+            { id:'bio04', ch:'蛋白质化学', t:'j', q:'蛋白质变性后，其一级结构（氨基酸序列）一般不被破坏。', o:['正确','错误'], a:0, e:'变性破坏空间构象（二、三、四级），肽键不断裂，一级结构保留。' },
+            { id:'bio05', ch:'蛋白质化学', t:'s', q:'下列氨基酸中属于含硫氨基酸的是？', o:['甘氨酸','半胱氨酸','丙氨酸','丝氨酸'], a:1, e:'半胱氨酸与甲硫氨酸含硫；半胱氨酸的巯基可形成二硫键。' },
+            { id:'bio06', ch:'蛋白质化学', t:'m', q:'下列属于人体必需氨基酸的有？', o:['赖氨酸','色氨酸','丙氨酸','苯丙氨酸'], a:[0,1,3], e:'成人必需氨基酸为赖、色、苯丙、蛋、苏、异亮、亮、缬 8 种；丙氨酸为非必需。' },
+            { id:'bio07', ch:'酶学', t:'s', q:'酶催化作用的本质是？', o:['提高反应自由能','降低反应活化能','改变反应平衡常数','提供反应底物'], a:1, e:'酶通过降低活化能加速反应，不改变反应平衡点，也不改变反应的自由能变化。' },
+            { id:'bio08', ch:'酶学', t:'s', q:'米氏常数 Km 是指？', o:['最大反应速率','酶浓度','速率为 Vmax 一半时的底物浓度','抑制剂浓度'], a:2, e:'Km 为速率达 Vmax/2 时的底物浓度，近似反映酶与底物的亲和力，Km 越小亲和力越强。' },
+            { id:'bio09', ch:'酶学', t:'j', q:'竞争性抑制作用可以通过提高底物浓度来解除。', o:['正确','错误'], a:0, e:'竞争性抑制剂与底物争夺活性中心，加大底物浓度可克服；非竞争性抑制不能。' },
+            { id:'bio10', ch:'酶学', t:'s', q:'下列可作为酶辅酶的是？', o:['NAD+','葡萄糖','甘氨酸','水'], a:0, e:'NAD+、NADP+、FAD、辅酶 A 等是常见辅酶，多为维生素衍生物。' },
+            { id:'bio11', ch:'酶学', t:'m', q:'影响酶促反应速率的因素有？', o:['温度','pH','底物浓度','抑制剂'], a:[0,1,2,3], e:'温度与 pH 影响酶构象，底物浓度符合米氏关系，抑制剂降低反应速率。' },
+            { id:'bio12', ch:'酶学', t:'s', q:'酶原激活的实质是？', o:['重新合成酶蛋白','水解部分肽键使构象改变','加入辅酶','磷酸化修饰'], a:1, e:'酶原经有限水解切去部分肽段，构象改变后形成活性中心。' },
+            { id:'bio13', ch:'糖代谢', t:'s', q:'糖酵解在细胞的哪个部位进行？', o:['线粒体','细胞质','细胞核','内质网'], a:1, e:'糖酵解的全部反应都在胞质中进行，不需要氧。' },
+            { id:'bio14', ch:'糖代谢', t:'s', q:'1 分子葡萄糖经糖酵解净生成 ATP 的数目是？', o:['1','2','3','4'], a:1, e:'消耗 2 ATP、生成 4 ATP，净得 2 ATP，同时产生 2 NADH。' },
+            { id:'bio15', ch:'糖代谢', t:'s', q:'三羧酸循环每循环一周，底物水平磷酸化生成 GTP（相当于 ATP）的数目是？', o:['1','2','3','4'], a:0, e:'琥珀酰 CoA 合成酶催化生成 1 GTP；每轮还产生 3 NADH 和 1 FADH2。' },
+            { id:'bio16', ch:'糖代谢', t:'j', q:'三羧酸循环是糖、脂肪和氨基酸代谢的共同枢纽。', o:['正确','错误'], a:0, e:'三大营养物质分解的碳骨架多汇入乙酰 CoA 或三羧酸循环中间物。' },
+            { id:'bio17', ch:'糖代谢', t:'s', q:'下列酶中属于糖异生关键酶的是？', o:['己糖激酶','丙酮酸激酶','果糖-1,6-二磷酸酶','磷酸果糖激酶-1'], a:2, e:'果糖-1,6-二磷酸酶绕过糖酵解的磷酸果糖激酶-1，是糖异生关键酶之一。' },
+            { id:'bio18', ch:'糖代谢', t:'s', q:'糖原合成中葡萄糖的活化供体是？', o:['葡萄糖-6-磷酸','UDP-葡萄糖','葡萄糖-1-磷酸','游离葡萄糖'], a:1, e:'葡萄糖-1-磷酸与 UTP 反应生成 UDP-葡萄糖，由其提供葡萄糖基。' },
+            { id:'bio19', ch:'糖代谢', t:'m', q:'下列属于糖酵解关键酶（限速酶）的有？', o:['己糖激酶','磷酸果糖激酶-1','丙酮酸激酶','乳酸脱氢酶'], a:[0,1,2], e:'三个不可逆步骤的关键酶为己糖激酶、PFK-1、丙酮酸激酶；乳酸脱氢酶不是限速酶。' },
+            { id:'bio20', ch:'脂类代谢', t:'s', q:'脂肪酸 β-氧化前需活化为？', o:['游离脂肪酸','脂酰 CoA','甘油','乙酰 CoA'], a:1, e:'脂肪酸活化为脂酰 CoA，再经肉碱穿梭进入线粒体基质进行 β-氧化。' },
+            { id:'bio21', ch:'脂类代谢', t:'s', q:'软脂酸（16:0）完全 β-氧化生成的乙酰 CoA 数目是？', o:['6','7','8','9'], a:2, e:'16 个碳每 2 个生成 1 个乙酰 CoA，共 8 个，经历 7 轮 β-氧化。' },
+            { id:'bio22', ch:'脂类代谢', t:'j', q:'脂肪酸合成在细胞质中进行，以乙酰 CoA 为原料并由 NADPH 供氢。', o:['正确','错误'], a:0, e:'乙酰 CoA 羧化生成丙二酰 CoA，脂肪酸合酶系在胞质中延长碳链。' },
+            { id:'bio23', ch:'脂类代谢', t:'s', q:'下列哪一组属于酮体？', o:['乙酰乙酸、β-羟丁酸、丙酮','乳酸、丙酮酸、乙醇','甘油、脂肪酸、胆固醇','尿素、尿酸、肌酐'], a:0, e:'肝脏由乙酰 CoA 生成这三种酮体，供肝外组织氧化利用。' },
+            { id:'bio24', ch:'氨基酸代谢', t:'s', q:'体内氨基酸脱氨基的主要方式是？', o:['氧化脱氨基','转氨基','联合脱氨基','直接脱氨基'], a:2, e:'转氨基与 L-谷氨酸氧化脱氨基偶联的联合脱氨基是体内主要方式。' },
+            { id:'bio25', ch:'氨基酸代谢', t:'s', q:'体内氨最主要的去路是？', o:['合成尿素','合成尿酸','合成胆固醇','合成糖原'], a:0, e:'氨在肝脏经鸟氨酸循环（尿素循环）转为尿素，由肾排出。' },
+            { id:'bio26', ch:'氨基酸代谢', t:'j', q:'尿素循环在肝脏进行，每合成 1 分子尿素消耗 3 分子 ATP（相当于 4 个高能磷酸键）。', o:['正确','错误'], a:0, e:'氨基甲酰磷酸合成酶 I 耗 2 ATP，精氨琥珀酸合成酶耗 1 ATP（生成 AMP+PPi，相当于 2 个高能键）。' },
+            { id:'bio27', ch:'核酸与蛋白质合成', t:'s', q:'DNA 双螺旋的碱基配对原则是？', o:['A-G、C-T','A-T、G-C','A-U、G-C','A-C、G-T'], a:1, e:'A 与 T 以 2 个氢键配对，G 与 C 以 3 个氢键配对；U 是 RNA 中的碱基。' },
+            { id:'bio28', ch:'核酸与蛋白质合成', t:'s', q:'蛋白质合成（翻译）的场所是？', o:['细胞核','核糖体','高尔基体','溶酶体'], a:1, e:'核糖体是翻译场所，可游离于胞质或附着在粗面内质网上。' },
+            { id:'bio29', ch:'核酸与蛋白质合成', t:'s', q:'mRNA 上决定一个氨基酸的三个相邻碱基称为？', o:['密码子','反密码子','启动子','终止子'], a:0, e:'密码子是 mRNA 上的三联体；反密码子位于 tRNA 上。' },
+            { id:'bio30', ch:'生物氧化与维生素', t:'m', q:'下列属于水溶性维生素的有？', o:['维生素 B1','维生素 C','维生素 A','维生素 D'], a:[0,1], e:'B 族与 C 为水溶性；A、D、E、K 为脂溶性。' },
+            { id:'bio31', ch:'生物氧化与维生素', t:'s', q:'呼吸链中最终的电子受体是？', o:['NAD+','氧气','水','细胞色素 c'], a:1, e:'电子经呼吸链传递给氧生成水，同时驱动质子跨膜转运。' },
+            { id:'bio32', ch:'生物氧化与维生素', t:'j', q:'氧化磷酸化是指电子传递释放的能量驱动 ADP 磷酸化生成 ATP。', o:['正确','错误'], a:0, e:'电子传递与 ATP 合成偶联，是需氧生物产生 ATP 的主要方式。' }
+        ] },
+
+        cell: { name: '细胞生物学', qs: [
+            { id:'cell01', ch:'细胞膜与运输', t:'s', q:'目前公认的细胞膜结构模型是？', o:['片层结构模型','流动镶嵌模型','三明治模型','单位膜模型'], a:1, e:'流动镶嵌模型强调脂双层为骨架，蛋白质镶嵌其中并可侧向扩散。' },
+            { id:'cell02', ch:'细胞膜与运输', t:'j', q:'细胞膜的主要化学成分是脂质、蛋白质和糖类。', o:['正确','错误'], a:0, e:'脂质（磷脂、胆固醇）为基础，蛋白质执行功能，糖类多以糖蛋白或糖脂形式位于膜外侧。' },
+            { id:'cell03', ch:'细胞膜与运输', t:'s', q:'下列属于被动运输的是？', o:['Na+-K+ 泵','简单扩散','胞吞','Ca2+ 泵'], a:1, e:'简单扩散顺浓度梯度、不耗能；泵与胞吞都需要能量。' },
+            { id:'cell04', ch:'细胞膜与运输', t:'m', q:'下列属于主动运输（含继发性主动运输）的有？', o:['Na+-K+ ATP 酶','胃壁细胞 H+ 泵','Na+-葡萄糖同向转运体','水分子自由扩散'], a:[0,1,2], e:'前三者直接或间接消耗能量；水的自由扩散属于被动运输。' },
+            { id:'cell05', ch:'细胞膜与运输', t:'s', q:'Na+-K+ 泵每水解 1 ATP 转运离子的方式是？', o:['2Na+ 出、3K+ 入','3Na+ 出、2K+ 入','2Na+ 入、3K+ 出','3Na+ 入、2K+ 出'], a:1, e:'每循环泵出 3 个 Na+、泵入 2 个 K+，造成膜内相对负电位。' },
+            { id:'cell06', ch:'细胞器', t:'s', q:'细胞有氧呼吸（氧化磷酸化）的主要场所是？', o:['线粒体','叶绿体','核糖体','溶酶体'], a:0, e:'线粒体内膜上有呼吸链和 ATP 合酶，基质中进行三羧酸循环。' },
+            { id:'cell07', ch:'细胞器', t:'j', q:'线粒体含有自身的 DNA 和核糖体，属于半自主性细胞器。', o:['正确','错误'], a:0, e:'线粒体基因组可自主复制并合成部分蛋白，但多数蛋白仍由核基因编码。' },
+            { id:'cell08', ch:'细胞器', t:'s', q:'蛋白质合成的场所是？', o:['核糖体','高尔基体','滑面内质网','中心体'], a:0, e:'核糖体由 rRNA 和蛋白质组成，是翻译的场所。' },
+            { id:'cell09', ch:'细胞器', t:'s', q:'对蛋白质进行加工、分类和包装的细胞器是？', o:['内质网','高尔基体','溶酶体','核仁'], a:1, e:'高尔基体接收来自内质网的蛋白，进行糖基化等修饰与分选。' },
+            { id:'cell10', ch:'细胞器', t:'s', q:'植物细胞光合作用的场所是？', o:['线粒体','叶绿体','液泡','细胞壁'], a:1, e:'叶绿体类囊体膜进行光反应，基质中进行暗反应（碳同化）。' },
+            { id:'cell11', ch:'细胞器', t:'s', q:'分解衰老细胞器与大分子的细胞器是？', o:['溶酶体','核糖体','高尔基体','中心体'], a:0, e:'溶酶体含多种酸性水解酶，是细胞内的消化场所。' },
+            { id:'cell12', ch:'细胞器', t:'m', q:'下列属于膜性细胞器的有？', o:['内质网','高尔基体','核糖体','溶酶体'], a:[0,1,3], e:'核糖体无膜包被，其余均由单层膜围成。' },
+            { id:'cell13', ch:'细胞骨架', t:'s', q:'构成微管的基本结构单位是？', o:['肌动蛋白','α/β 微管蛋白异二聚体','中间纤维蛋白','肌球蛋白'], a:1, e:'微管蛋白异二聚体聚合成中空管状结构，具有极性。' },
+            { id:'cell14', ch:'细胞骨架', t:'s', q:'与细胞运动、肌肉收缩关系最密切的是？', o:['微管','微丝（肌动蛋白丝）','中间纤维','核纤层'], a:1, e:'微丝与肌球蛋白相互作用产生收缩力，也参与胞质分裂。' },
+            { id:'cell15', ch:'细胞骨架', t:'j', q:'微管具有极性，其正端通常是生长较快的一端。', o:['正确','错误'], a:0, e:'微管正端（β 端）聚合快，负端（α 端）相对稳定。' },
+            { id:'cell16', ch:'细胞周期与分裂', t:'s', q:'细胞周期中 DNA 复制发生在？', o:['G1 期','S 期','G2 期','M 期'], a:1, e:'S 期完成 DNA 复制；G1 为生长期，G2 为分裂准备期。' },
+            { id:'cell17', ch:'细胞周期与分裂', t:'s', q:'有丝分裂中着丝粒（姐妹染色单体）分离发生在？', o:['前期','中期','后期','末期'], a:2, e:'后期着丝粒分裂，姐妹染色单体被纺锤丝拉向两极。' },
+            { id:'cell18', ch:'细胞周期与分裂', t:'s', q:'减数分裂中同源染色体分离发生在？', o:['减数第一次分裂后期','减数第二次分裂后期','有丝分裂后期','间期'], a:0, e:'减Ⅰ后期同源染色体分离，减Ⅱ后期姐妹染色单体分离。' },
+            { id:'cell19', ch:'细胞周期与分裂', t:'s', q:'调控细胞周期进程的核心蛋白是？', o:['周期蛋白 cyclin 与 CDK','血红蛋白','肌动蛋白','组蛋白 H1'], a:0, e:'cyclin 与 CDK 结合形成活性激酶复合物，驱动各检查点转换。' },
+            { id:'cell20', ch:'细胞周期与分裂', t:'j', q:'肿瘤细胞常表现为细胞周期调控失常并可无限增殖。', o:['正确','错误'], a:0, e:'原癌基因激活或抑癌基因失活，使细胞逃避周期检查点与凋亡。' },
+            { id:'cell21', ch:'信号转导', t:'s', q:'具有内在酪氨酸激酶活性的细胞表面受体是？', o:['G 蛋白偶联受体','受体酪氨酸激酶','离子通道受体','糖皮质激素受体'], a:1, e:'受体酪氨酸激酶配体结合后二聚化并自磷酸化，启动下游信号。' },
+            { id:'cell22', ch:'信号转导', t:'s', q:'下列属于第二信使的是？', o:['cAMP','ATP','葡萄糖','DNA'], a:0, e:'cAMP、Ca2+、IP3、DAG 等是常见的胞内第二信使。' },
+            { id:'cell23', ch:'信号转导', t:'m', q:'下列属于第二信使的有？', o:['cAMP','Ca2+','IP3','肾上腺素'], a:[0,1,2], e:'肾上腺素是胞外第一信使；cAMP、Ca2+、IP3 在胞内传递信号。' },
+            { id:'cell24', ch:'信号转导', t:'j', q:'G 蛋白偶联受体是七次跨膜蛋白。', o:['正确','错误'], a:0, e:'其肽链 7 次穿过质膜，胞质侧与异三聚体 G 蛋白偶联。' },
+            { id:'cell25', ch:'蛋白质分选与细胞连接', t:'s', q:'分泌蛋白进入内质网依赖于其 N 端的？', o:['信号肽','核定位信号','线粒体导肽','泛素'], a:0, e:'信号肽被信号识别颗粒 SRP 识别，引导核糖体到粗面内质网。' },
+            { id:'cell26', ch:'蛋白质分选与细胞连接', t:'s', q:'执行细胞凋亡的主要蛋白酶是？', o:['半胱天冬酶 caspase','溶酶体','核糖体','ATP 合酶'], a:0, e:'caspase 级联活化是细胞凋亡的核心执行机制。' },
+            { id:'cell27', ch:'蛋白质分选与细胞连接', t:'j', q:'细胞凋亡是程序性细胞死亡，通常不引起炎症反应。', o:['正确','错误'], a:0, e:'凋亡细胞被邻近细胞吞噬，内容物不外泄，与坏死不同。' },
+            { id:'cell28', ch:'蛋白质分选与细胞连接', t:'s', q:'与细胞衰老密切相关的端粒位于？', o:['染色体末端','细胞膜','线粒体基质','核糖体大亚基'], a:0, e:'端粒随细胞分裂逐渐缩短，短到一定程度触发复制性衰老。' },
+            { id:'cell29', ch:'蛋白质分选与细胞连接', t:'s', q:'动物细胞间实现细胞质直接通讯的连接是？', o:['紧密连接','缝隙连接','桥粒','黏着带'], a:1, e:'缝隙连接形成通道，允许小分子与离子直接在细胞间通过。' },
+            { id:'cell30', ch:'蛋白质分选与细胞连接', t:'s', q:'核糖体大小亚基的组装主要发生在？', o:['核仁','细胞质','高尔基体','滑面内质网'], a:0, e:'核仁是 rRNA 合成与核糖体亚基装配的场所。' }
+        ] },
+
+        nutri: { name: '水产动物营养与饲料学', qs: [
+            { id:'nut01', ch:'营养需求', t:'s', q:'多数鱼类最主要的能源与构建组织的营养素是？', o:['蛋白质','脂肪','碳水化合物','维生素'], a:0, e:'鱼类对糖的利用能力有限，蛋白质既是结构物质也是主要能源。' },
+            { id:'nut02', ch:'营养需求', t:'s', q:'评价蛋白质营养价值的核心是？', o:['粗蛋白含量','必需氨基酸组成与平衡','水分','灰分'], a:1, e:'氨基酸模式越接近需求，蛋白质质量越高；粗蛋白高不等于质量好。' },
+            { id:'nut03', ch:'营养需求', t:'m', q:'鱼类常见的必需氨基酸包括？', o:['赖氨酸','蛋氨酸','色氨酸','谷氨酸'], a:[0,1,2], e:'鱼类 10 种必需氨基酸为精、组、异亮、亮、赖、蛋、苯丙、苏、色、缬；谷氨酸为非必需。' },
+            { id:'nut04', ch:'营养需求', t:'s', q:'以植物蛋白替代鱼粉时，常需重点补充的合成氨基酸是？', o:['蛋氨酸和赖氨酸','谷氨酸和甘氨酸','丙氨酸和天冬氨酸','脯氨酸和丝氨酸'], a:0, e:'植物蛋白中蛋氨酸、赖氨酸常为第一或第二限制性氨基酸。' },
+            { id:'nut05', ch:'营养需求', t:'j', q:'水产动物对碳水化合物的利用能力普遍弱于陆生畜禽。', o:['正确','错误'], a:0, e:'鱼类尤其肉食性鱼类糖代谢酶活性较低，过量糖易造成肝糖沉积。' },
+            { id:'nut06', ch:'营养需求', t:'s', q:'脂类在水产饲料中的作用不包括？', o:['提供必需脂肪酸','提供高浓度能量','促进脂溶性维生素吸收','构成植物细胞壁'], a:3, e:'细胞壁主要由纤维素等多糖构成，不属于脂类的功能。' },
+            { id:'nut07', ch:'营养需求', t:'s', q:'海水鱼通常需要额外补充的长链多不饱和脂肪酸是？', o:['EPA 和 DHA','油酸','棕榈酸','硬脂酸'], a:0, e:'海水鱼将短链前体延长去饱和的能力弱，需直接从饲料获取 EPA 与 DHA。' },
+            { id:'nut08', ch:'营养需求', t:'s', q:'缺乏时可导致坏血病的维生素是？', o:['维生素 C','维生素 A','维生素 D','维生素 K'], a:0, e:'抗坏血酸缺乏影响胶原合成；多数鱼类不能在体内合成足量维生素 C。' },
+            { id:'nut09', ch:'营养需求', t:'m', q:'属于脂溶性维生素的有？', o:['维生素 A','维生素 D','维生素 E','维生素 B2'], a:[0,1,2], e:'A、D、E、K 为脂溶性；B 族与 C 为水溶性。' },
+            { id:'nut10', ch:'营养需求', t:'s', q:'参与骨骼和鳞片矿化的主要矿物质是？', o:['钙和磷','钠和氯','铁和锌','碘和硒'], a:0, e:'钙磷是骨、鳞、齿的主要成分，需注意比例与有效磷含量。' },
+            { id:'nut11', ch:'消化吸收', t:'s', q:'有胃鱼类胃的主要功能是？', o:['暂存食物并进行蛋白质初步消化','吸收大部分营养','分泌胆汁','进行气体交换'], a:0, e:'胃分泌胃酸和胃蛋白酶原初步消化蛋白；小肠才是主要吸收部位。' },
+            { id:'nut12', ch:'消化吸收', t:'j', q:'胰蛋白酶由胰腺分泌，进入肠道激活后参与蛋白质消化。', o:['正确','错误'], a:0, e:'胰蛋白酶原经肠激酶激活为胰蛋白酶，是鱼类蛋白消化的关键酶。' },
+            { id:'nut13', ch:'消化吸收', t:'s', q:'胆汁在脂肪消化中的主要作用是？', o:['乳化脂肪','直接水解脂肪','合成维生素 C','产生 ATP'], a:0, e:'胆汁酸盐把脂肪乳化成微滴，增加脂肪酶的作用面积。' },
+            { id:'nut14', ch:'饲料原料', t:'s', q:'水产配合饲料中最常用的优质植物蛋白源是？', o:['豆粕','玉米','小麦麸','鱼油'], a:0, e:'豆粕蛋白含量高、氨基酸较平衡，是鱼粉的主要替代源。' },
+            { id:'nut15', ch:'饲料原料', t:'s', q:'鱼粉作为优质蛋白源的优点不包括？', o:['氨基酸平衡好','适口性好','含未知促生长因子','价格低廉'], a:3, e:'鱼粉营养好但价格较高、资源有限，因此常寻求替代蛋白源。' },
+            { id:'nut16', ch:'饲料原料', t:'j', q:'豆粕含胰蛋白酶抑制剂等抗营养因子，使用前常需加热或发酵处理。', o:['正确','错误'], a:0, e:'加热可钝化胰蛋白酶抑制剂，发酵还能改善适口性与消化率。' },
+            { id:'nut17', ch:'饲料原料', t:'m', q:'常见的饲料抗营养因子有？', o:['胰蛋白酶抑制剂','植酸','棉酚','粗蛋白'], a:[0,1,2], e:'前三者会降低消化率或带来毒性；粗蛋白是营养成分而非抗营养因子。' },
+            { id:'nut18', ch:'饲料原料', t:'s', q:'测定饲料蛋白质消化率常用的方法是？', o:['体外消化率法','凯氏定氮法','索氏抽提法','烘干法'], a:0, e:'凯氏定氮测粗蛋白含量，索氏抽提测脂肪；消化率需体内或体外消化试验。' },
+            { id:'nut19', ch:'饲料添加剂', t:'s', q:'饲料中添加酶制剂的主要目的是？', o:['提高营养物质消化利用率','增加饲料重量','改变饲料颜色','延长保质期'], a:0, e:'植酸酶、蛋白酶等可降解抗营养因子或补足内源酶不足。' },
+            { id:'nut20', ch:'饲料添加剂', t:'m', q:'水产饲料中常用的功能性添加剂有？', o:['益生菌','维生素 C','抗氧化剂','促生长抗生素'], a:[0,1,2], e:'促生长抗生素在多国已被禁用或严格限制，不应作为常规添加剂。' },
+            { id:'nut21', ch:'饲料添加剂', t:'j', q:'饲料中添加维生素 C 有助于增强水产动物免疫与抗应激能力。', o:['正确','错误'], a:0, e:'维生素 C 参与胶原合成与抗氧化，应激期需求量增加。' },
+            { id:'nut22', ch:'配方设计', t:'s', q:'设计配合饲料配方的第一步是？', o:['确定养殖对象的营养需要','确定原料价格','选择加工工艺','设计包装'], a:0, e:'先明确品种、规格与生长阶段的目标营养需要，再选原料配平。' },
+            { id:'nut23', ch:'配方设计', t:'s', q:'线性规划在饲料配方中的主要用途是？', o:['在满足营养约束下使配方成本最低','预测产量','测定水温','计算溶氧'], a:0, e:'以成本为目标函数、营养指标为约束条件，求最优配比。' },
+            { id:'nut24', ch:'配方设计', t:'j', q:'只要饲料粗蛋白达标，氨基酸是否平衡并不重要。', o:['正确','错误'], a:1, e:'氨基酸不平衡会限制生长并增加氮排放，应按可消化氨基酸平衡。' },
+            { id:'nut25', ch:'配方设计', t:'s', q:'“等蛋白替代”是指？', o:['用另一种蛋白源替代并保持饲料蛋白水平不变','提高脂肪水平','降低水分','增加淀粉'], a:0, e:'替代时还要关注氨基酸平衡与消化率，不能只看粗蛋白数字。' },
+            { id:'nut26', ch:'投喂与健康', t:'s', q:'确定水产动物投喂量通常依据？', o:['体重百分比、水温与摄食情况','池塘面积','水深','光照强度'], a:0, e:'水温影响代谢与摄食，应结合摄食情况和生长阶段动态调整。' },
+            { id:'nut27', ch:'投喂与健康', t:'s', q:'饲料系数（FCR）是指？', o:['消耗饲料重量与增重之比','增重与饲料重量之比','饲料蛋白含量','每日投喂次数'], a:0, e:'FCR = 投喂量 / 增重，数值越低表示饲料效率越高。' },
+            { id:'nut28', ch:'投喂与健康', t:'j', q:'过量投喂会造成饲料浪费并恶化水质。', o:['正确','错误'], a:0, e:'残饵分解消耗溶氧、产生氨氮与亚硝酸盐，应少量多次、看食投喂。' },
+            { id:'nut29', ch:'投喂与健康', t:'s', q:'参与水产动物渗透压调节的主要矿物质元素是？', o:['钠、氯、钾','铁','锌','铜'], a:0, e:'钠钾氯等电解质维持体液渗透平衡，海水鱼还需饮水和排盐。' },
+            { id:'nut30', ch:'投喂与健康', t:'s', q:'评价饲料蛋白质量常用的氨基酸评分方法是？', o:['与理想氨基酸模式比较的化学评分/氨基酸评分','粗蛋白百分数','水分含量','脂肪含量'], a:0, e:'以第一限制性氨基酸与参考蛋白模式的比值评分，反映蛋白质质量。' }
+        ] }
+    };
+
+    var KEYS = { s: '单选', m: '多选', j: '判断' };
+    var PREFIX = 'zbx_tiku_';
+    var S = {
+        sub: 'bio', mode: 'order', ch: 'all', pool: [], i: 0,
+        picks: [], revealId: '', store: null, test: {}
+    };
+
+    function el(id) { return document.getElementById(id); }
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+    }
+    function key() { return PREFIX + S.sub + '_v1'; }
+    function loadStore() {
+        var raw = null;
+        try { raw = localStorage.getItem(key()); } catch (e) {}
+        var obj = { answers: {}, wrong: [] };
+        if (raw) { try { obj = JSON.parse(raw); } catch (e) {} }
+        if (!obj.answers) { obj.answers = {}; }
+        if (!obj.wrong) { obj.wrong = []; }
+        S.store = obj;
+    }
+    function saveStore() {
+        try { localStorage.setItem(key(), JSON.stringify(S.store)); } catch (e) {}
+    }
+    function bank() { return BANK[S.sub]; }
+    function same(a, b) {
+        if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) { return false; }
+        var x = a.slice().sort(), y = b.slice().sort();
+        return x.every(function (v, i) { return v === y[i]; });
+    }
+    function answerOf(q) { return Array.isArray(q.a) ? q.a.slice() : [q.a]; }
+    function labelOf(q, arr) {
+        return arr.slice().sort(function (a, b) { return a - b; }).map(function (i) {
+            return String.fromCharCode(65 + i);
+        }).join('');
+    }
+
+    function buildPool() {
+        var all = bank().qs;
+        if (S.mode === 'wrong') {
+            S.pool = all.filter(function (q) { return S.store.wrong.indexOf(q.id) >= 0; });
+        } else {
+            S.pool = all.filter(function (q) { return S.ch === 'all' || q.ch === S.ch; });
+            if (S.mode === 'random') {
+                S.pool = S.pool.slice().sort(function () { return Math.random() - 0.5; });
+            }
+        }
+        S.i = 0; S.picks = []; S.revealId = ''; S.test = {};
+        el('tk-result').hidden = true;
+    }
+
+    function renderTabs() {
+        var html = '';
+        Object.keys(BANK).forEach(function (k) {
+            html += '<button class="tk-tab' + (k === S.sub ? ' is-on' : '') + '" type="button" data-sub="' + k + '">' + esc(BANK[k].name) + '</button>';
+        });
+        el('tk-tabs').innerHTML = html;
+    }
+    function renderModes() {
+        Array.prototype.forEach.call(el('tk-modes').querySelectorAll('[data-mode]'), function (b) {
+            b.classList.toggle('is-on', b.getAttribute('data-mode') === S.mode);
+        });
+    }
+    function renderChapters() {
+        var chapters = [];
+        bank().qs.forEach(function (q) { if (chapters.indexOf(q.ch) < 0) { chapters.push(q.ch); } });
+        var html = '<option value="all">全部章节（' + bank().qs.length + ' 题）</option>';
+        chapters.forEach(function (c) {
+            var n = bank().qs.filter(function (q) { return q.ch === c; }).length;
+            html += '<option value="' + esc(c) + '">' + esc(c) + '（' + n + '）</option>';
+        });
+        el('tk-chapter').innerHTML = html;
+        el('tk-chapter').value = S.ch;
+    }
+    function renderStats() {
+        var all = bank().qs;
+        var answered = all.filter(function (q) { return !!S.store.answers[q.id]; });
+        var correct = answered.filter(function (q) { return S.store.answers[q.id].ok; }).length;
+        var rate = answered.length ? Math.round(correct / answered.length * 100) : 0;
+        var html = '';
+        html += stat('本科目题量', all.length);
+        html += stat('已作答', answered.length);
+        html += stat('答对', correct);
+        html += stat('正确率', rate + '%');
+        html += stat('错题本', S.store.wrong.length);
+        el('tk-stats').innerHTML = html;
+        var done = 0;
+        if (S.mode === 'test') {
+            done = Object.keys(S.test).length;
+        } else {
+            done = S.pool.filter(function (q) { return !!S.store.answers[q.id]; }).length;
+        }
+        var pct = S.pool.length ? Math.round(done / S.pool.length * 100) : 0;
+        el('tk-track').style.width = pct + '%';
+    }
+    function stat(label, value) {
+        return '<div class="tk-stat"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>';
+    }
+
+    function selectOpt(i) {
+        var q = S.pool[S.i];
+        if (!q) { return; }
+        var locked = !!S.store.answers[q.id] || S.revealId === q.id || (S.mode === 'test' && !!S.test[q.id]);
+        if (locked) { return; }
+        if (q.t === 'm') {
+            var at = S.picks.indexOf(i);
+            if (at >= 0) { S.picks.splice(at, 1); } else { S.picks.push(i); }
+        } else {
+            S.picks = [i];
+        }
+        renderCard();
+    }
+
+    function renderCard() {
+        if (!S.pool.length) {
+            el('tk-card').innerHTML = '<div class="tk-empty">' +
+                (S.mode === 'wrong' ? '错题本是空的。先去做几道题，答错的会自动收进来。' : '这个章节暂时没有题目。') + '</div>';
+            return;
+        }
+        var q = S.pool[S.i];
+        var answered = !!S.store.answers[q.id];
+        var revealed = S.revealId === q.id;
+        var tested = S.mode === 'test' && !!S.test[q.id];
+        var locked = answered || revealed || tested;
+
+        var html = '<div class="tk-meta"><span>第 ' + (S.i + 1) + ' / ' + S.pool.length + ' 题</span>' +
+            '<span class="tk-badge">' + esc(KEYS[q.t]) + '</span>' +
+            '<span class="tk-badge alt">' + esc(q.ch) + '</span></div>';
+        html += '<div class="tk-q">' + esc(q.q) + '</div>';
+        html += '<div class="tk-opts">';
+        q.o.forEach(function (opt, i) {
+            var picked = S.picks.indexOf(i) >= 0;
+            html += '<button class="tk-opt' + (picked ? ' is-picked' : '') + (locked ? ' is-locked' : '') +
+                '" type="button" data-opt="' + i + '"><span class="tk-key">' + String.fromCharCode(65 + i) +
+                '</span><span>' + esc(opt) + '</span></button>';
+        });
+        html += '</div>';
+
+        html += '<div class="tk-actions">';
+        html += '<button class="tk-btn tk-btn-main" id="tk-submit" type="button"' +
+            ((!S.picks.length || locked) ? ' disabled' : '') + '>' + (S.mode === 'test' ? '记下答案' : '提交答案') + '</button>';
+        html += '<button class="tk-btn" id="tk-reveal" type="button"' + (locked ? ' disabled' : '') + '>显示答案</button>';
+        if (S.i > 0) { html += '<button class="tk-btn" id="tk-prev" type="button">上一题</button>'; }
+        if (S.i < S.pool.length - 1) { html += '<button class="tk-btn" id="tk-next" type="button">下一题</button>'; }
+        if (S.mode === 'test') { html += '<button class="tk-btn" id="tk-finish" type="button">交卷看结果</button>'; }
+        html += '</div>';
+
+        if (locked) {
+            var rec = answered ? S.store.answers[q.id] : (tested ? S.test[q.id] : null);
+            var pick = rec ? rec.pick : S.picks.slice();
+            var ok = rec ? rec.ok : null;
+            var right = answerOf(q);
+            var cls = ok === null ? '' : (ok ? ' ok' : ' bad');
+            var title = ok === null ? '答案（未计入作答）' : (ok ? '回答正确' : '回答错误');
+            html += '<div class="tk-fb' + cls + '"><b>' + title + '</b>　你的答案：' +
+                (pick.length ? esc(labelOf(q, pick)) : '未作答') + '　正确答案：' + esc(labelOf(q, right)) +
+                '<br><b>解析：</b>' + esc(q.e) + '</div>';
+        }
+        el('tk-card').innerHTML = html;
+
+        Array.prototype.forEach.call(el('tk-card').querySelectorAll('[data-opt]'), function (b) {
+            b.addEventListener('click', function () { selectOpt(parseInt(b.getAttribute('data-opt'), 10)); });
+        });
+        var sub = el('tk-submit'); if (sub) { sub.addEventListener('click', submitAnswer); }
+        var rev = el('tk-reveal'); if (rev) { rev.addEventListener('click', reveal); }
+        var prv = el('tk-prev'); if (prv) { prv.addEventListener('click', function () { go(S.i - 1); }); }
+        var nxt = el('tk-next'); if (nxt) { nxt.addEventListener('click', function () { go(S.i + 1); }); }
+        var fin = el('tk-finish'); if (fin) { fin.addEventListener('click', finishTest); }
+    }
+
+    function submitAnswer() {
+        var q = S.pool[S.i];
+        if (!q || !S.picks.length) { return; }
+        var ok = same(S.picks, answerOf(q));
+        if (S.mode === 'test') {
+            S.test[q.id] = { pick: S.picks.slice(), ok: ok };
+            S.picks = [];
+        } else {
+            S.store.answers[q.id] = { pick: S.picks.slice(), ok: ok };
+            var at = S.store.wrong.indexOf(q.id);
+            if (!ok && at < 0) { S.store.wrong.push(q.id); }
+            if (ok && at >= 0) { S.store.wrong.splice(at, 1); }
+            saveStore();
+        }
+        S.revealId = '';
+        renderStats();
+        renderCard();
+    }
+    function reveal() {
+        var q = S.pool[S.i];
+        if (!q) { return; }
+        S.revealId = q.id;
+        S.picks = [];
+        renderCard();
+    }
+    function go(i) {
+        if (i < 0 || i >= S.pool.length) { return; }
+        S.i = i; S.picks = []; S.revealId = '';
+        renderCard();
+    }
+    function finishTest() {
+        if (!S.pool.length) { return; }
+        var done = 0;
+        S.pool.forEach(function (q) {
+            var rec = S.test[q.id];
+            if (!rec) { return; }
+            done++;
+            S.store.answers[q.id] = { pick: rec.pick.slice(), ok: rec.ok };
+            var at = S.store.wrong.indexOf(q.id);
+            if (!rec.ok && at < 0) { S.store.wrong.push(q.id); }
+            if (rec.ok && at >= 0) { S.store.wrong.splice(at, 1); }
+        });
+        saveStore();
+        var correct = S.pool.filter(function (q) { return S.test[q.id] && S.test[q.id].ok; }).length;
+        var score = S.pool.length ? Math.round(correct / S.pool.length * 100) : 0;
+        var html = '<h3>测验结果</h3><div>共 ' + S.pool.length + ' 题，已作答 ' + done + ' 题，答对 ' + correct +
+            ' 题，按全卷计分 <b>' + score + ' 分</b>。</div>';
+        html += '<div class="tk-bar" style="margin:10px 0 0"><button class="tk-btn" id="tk-again" type="button">再做一遍</button></div>';
+        S.pool.forEach(function (q, i) {
+            var rec = S.test[q.id];
+            var ok = rec && rec.ok;
+            html += '<div class="tk-result-item"><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' +
+                '<br>你的答案：' + (rec ? esc(labelOf(q, rec.pick)) : '未作答') +
+                '　正确答案：' + esc(labelOf(q, answerOf(q))) + '　' + (ok ? '✓' : '✗') +
+                '<button class="tk-jump" data-jump="' + i + '" type="button">回到本题</button>' +
+                '<br><span style="color:var(--muted)">' + esc(q.e) + '</span></div>';
+        });
+        var box = el('tk-result');
+        box.innerHTML = html;
+        box.hidden = false;
+        Array.prototype.forEach.call(box.querySelectorAll('[data-jump]'), function (b) {
+            b.addEventListener('click', function () {
+                go(parseInt(b.getAttribute('data-jump'), 10));
+                box.scrollIntoView({ block: 'start' });
+            });
+        });
+        var again = el('tk-again');
+        if (again) { again.addEventListener('click', function () { buildPool(); renderChapters(); renderStats(); renderCard(); }); }
+        renderStats();
+    }
+
+    function rerender() {
+        renderTabs(); renderModes(); renderChapters(); renderStats(); renderCard();
+    }
+
+    Array.prototype.forEach.call(el('tk-tabs').querySelectorAll('*'), function () {});
+    el('tk-tabs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sub]');
+        if (!b) { return; }
+        S.sub = b.getAttribute('data-sub');
+        if (S.mode === 'wrong' || S.ch !== 'all') { S.ch = 'all'; S.mode = 'order'; }
+        loadStore(); buildPool(); rerender();
+    });
+    el('tk-modes').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mode]');
+        if (!b) { return; }
+        S.mode = b.getAttribute('data-mode');
+        buildPool(); renderModes(); renderStats(); renderCard();
+    });
+    el('tk-chapter').addEventListener('change', function () {
+        S.ch = el('tk-chapter').value;
+        buildPool(); renderStats(); renderCard();
+    });
+    el('tk-rebuild').addEventListener('click', function () {
+        buildPool(); renderStats(); renderCard();
+    });
+    el('tk-reset').addEventListener('click', function () {
+        if (!window.confirm('清空「' + bank().name + '」的作答记录与错题本？此操作不可撤销。')) { return; }
+        S.store = { answers: {}, wrong: [] }; saveStore();
+        buildPool(); renderStats(); renderCard();
+    });
+    document.addEventListener('keydown', function (e) {
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { return; }
+        var n = parseInt(e.key, 10);
+        if (!isNaN(n) && n >= 1 && n <= 9) { selectOpt(n - 1); return; }
+        if (e.key === 'Enter') {
+            var sub = el('tk-submit');
+            if (sub && !sub.disabled) { sub.click(); }
+            else { go(S.i + 1); }
+        } else if (e.key === 'ArrowRight') { go(S.i + 1); }
+        else if (e.key === 'ArrowLeft') { go(S.i - 1); }
+    });
+
+    loadStore();
+    buildPool();
+    rerender();
+})();
+</script>
+
+</body>
+</html>
