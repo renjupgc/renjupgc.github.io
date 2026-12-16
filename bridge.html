@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桥牌工具箱 - 连珠杂箱</title>
+<meta name="description" content="桥牌便捷工具箱：随机发牌与牌型分析、叫牌盒与叫牌记录、复式计分与 IMP 换算、花色分布概率速查，随身携带的一页式桥牌工具台。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/bridge.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="桥牌工具箱">
+<meta property="og:description" content="桥牌便捷工具箱：随机发牌与牌型分析、叫牌盒与叫牌记录、复式计分与 IMP 换算、花色分布概率速查，随身携带的一页式桥牌工具台。">
+<meta property="og:url" content="https://renjupgc.github.io/bridge.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="桥牌工具箱">
+<meta name="twitter:description" content="桥牌便捷工具箱：随机发牌与牌型分析、叫牌盒与叫牌记录、复式计分与 IMP 换算、花色分布概率速查，随身携带的一页式桥牌工具台。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<meta name="theme-color" content="#f6f2e9">
+<link rel="stylesheet" href="assets/style.css?v=1.4.0">
+<style>
+.bp-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.bp-tab { padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
+.bp-tab:hover { border-color:var(--gold); }
+.bp-tab.is-on { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.bp-panel[hidden] { display:none; }
+.bp-card { padding:18px 20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.bp-card + .bp-card { margin-top:14px; }
+.bp-hint { margin:0 0 12px; color:var(--muted); font:12.5px/1.8 var(--sans); }
+.bp-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; }
+.bp-input, .bp-select, .bp-area { padding:8px 11px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink); font:13px/1.5 var(--sans); }
+.bp-input { width:150px; }
+.bp-select { min-width:110px; }
+.bp-area { width:100%; min-height:72px; resize:vertical; font-family:var(--mono); }
+.bp-btn { padding:8px 15px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
+.bp-btn:hover { border-color:var(--gold); color:var(--gold-deep); }
+.bp-btn-main { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.bp-btn-main:hover { background:var(--gold); border-color:var(--gold); color:#fff; }
+.bp-hands { display:grid; grid-template-columns:repeat(auto-fit,minmax(228px,1fr)); gap:12px; margin-top:16px; }
+.bp-hand { padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(160deg,var(--surface),var(--surface-2)); }
+.bp-hand h3 { margin:0 0 10px; font:600 15px/1.4 var(--serif); color:var(--gold-deep); letter-spacing:.14em; }
+.bp-suit-row { display:flex; gap:10px; align-items:baseline; padding:3px 0; font:15px/1.45 var(--mono); }
+.bp-suit { width:18px; text-align:center; }
+.bp-red { color:#b0342c; }
+.bp-black { color:var(--ink); }
+.bp-cards { letter-spacing:.08em; }
+.bp-out { margin-top:14px; padding:12px 14px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.9 var(--sans); }
+.bp-out b { color:var(--gold-deep); }
+.bp-chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 2px; }
+.bp-chip { padding:6px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--ink-2); font:13px/1.5 var(--mono); }
+.bp-chip i { font-style:normal; color:var(--faint); font-family:var(--sans); font-size:11.5px; }
+.bp-bid-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(66px,1fr)); gap:6px; margin:8px 0 4px; }
+.bp-bid { padding:9px 4px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink); font:14px/1.3 var(--mono); cursor:pointer; }
+.bp-bid:hover { background:var(--gold-tint); border-color:var(--gold); }
+.bp-bid.is-special { font-family:var(--sans); color:var(--gold-deep); }
+.bp-auction { min-height:44px; padding:10px 12px; border:1px dashed var(--line); border-radius:10px; background:var(--surface-2); font:13px/1.9 var(--sans); color:var(--ink-2); word-break:break-word; }
+.bp-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px 16px; margin:6px 0 14px; }
+.bp-field label { display:block; margin-bottom:5px; color:var(--muted); font:12px/1.5 var(--sans); }
+.bp-field .bp-select, .bp-field .bp-input { width:100%; }
+.bp-score { padding:16px 18px; border-radius:12px; background:var(--ink); color:var(--paper); }
+.bp-score b { display:block; font:600 34px/1.2 var(--mono); }
+.bp-score span { font:12.5px/1.7 var(--sans); color:rgba(246,242,233,.72); }
+.bp-lines { margin:12px 0 0; padding-left:18px; font:13px/1.9 var(--sans); color:var(--ink-2); }
+.bp-table-wrap { overflow-x:auto; margin-top:8px; }
+.bp-table { width:100%; border-collapse:collapse; font:12.5px/1.7 var(--sans); }
+.bp-table th, .bp-table td { padding:8px 10px; border-bottom:1px solid var(--line-soft); text-align:center; }
+.bp-table th { color:var(--gold-deep); font-weight:600; background:var(--surface-2); }
+.bp-table td:first-child { text-align:left; color:var(--ink-3); }
+.bp-note { margin-top:26px; padding:14px 18px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.9 var(--sans); }
+@media (max-width:560px){ .bp-card { padding:14px; } .bp-bid-grid { grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); } }
+</style>
+</head>
+
+<body data-nav="学堂">
+
+<div class="container">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <header class="page-head">
+            <p class="eyebrow">学堂 · 桥牌</p>
+            <h1 class="page-title">桥牌工具箱</h1>
+            <p class="page-desc">打牌与复盘时用得上的小工具：发牌看牌型、叫牌留记录、复式算分、分布查概率。一页切换，不必再翻书或打开表格。</p>
+        </header>
+
+        <section>
+
+            <div class="bp-tabs" role="tablist">
+                <button class="bp-tab is-on" data-tab="deal" type="button">发牌与牌型</button>
+                <button class="bp-tab" data-tab="bid" type="button">叫牌盒</button>
+                <button class="bp-tab" data-tab="score" type="button">复式计分</button>
+                <button class="bp-tab" data-tab="odds" type="button">概率速查</button>
+            </div>
+
+            <!-- 发牌 -->
+            <div class="bp-panel" id="bp-panel-deal">
+                <div class="bp-card">
+                    <p class="bp-hint">四家各 13 张，花色按 ♠ ♥ ♦ ♣ 排列。填种子可复现同一副牌，留空则随机发。</p>
+                    <div class="bp-row">
+                        <input class="bp-input" id="bp-seed" type="text" placeholder="种子（可选）" aria-label="发牌种子">
+                        <button class="bp-btn bp-btn-main" id="bp-deal-btn" type="button">发牌</button>
+                        <button class="bp-btn" id="bp-copy-btn" type="button">复制牌型</button>
+                    </div>
+                    <div class="bp-hands" id="bp-hands"></div>
+                </div>
+
+                <div class="bp-card">
+                    <p class="bp-hint">贴一手牌进去，立刻算出大牌点、牌型、快速赢墩与开叫建议。支持「♠AKQ ♥AJ9 ♦432 ♣KQ」或「S AKQ H AJ9 D 432 C KQ」写法。</p>
+                    <textarea class="bp-area" id="bp-hand-input" placeholder="♠AKQJ10 ♥AJ9 ♦432 ♣KQ"></textarea>
+                    <div class="bp-row">
+                        <button class="bp-btn bp-btn-main" id="bp-analyze-btn" type="button">分析这手牌</button>
+                        <button class="bp-btn" id="bp-use-north-btn" type="button">用上面北家的牌</button>
+                    </div>
+                    <div class="bp-out" id="bp-analyze-out">点「分析这手牌」后，结果显示在这里。</div>
+                </div>
+            </div>
+
+            <!-- 叫牌 -->
+            <div class="bp-panel" id="bp-panel-bid" hidden>
+                <div class="bp-card">
+                    <p class="bp-hint">选首叫者后点叫品，记录自动标座位；叫满三门不叫即提示定约与庄家。</p>
+                    <div class="bp-row">
+                        <label class="bp-hint" for="bp-dealer" style="margin:0">首叫</label>
+                        <select class="bp-select" id="bp-dealer">
+                            <option value="N">北 N</option><option value="E">东 E</option>
+                            <option value="S">南 S</option><option value="W">西 W</option>
+                        </select>
+                        <button class="bp-btn" id="bp-bid-undo" type="button">撤销</button>
+                        <button class="bp-btn" id="bp-bid-reset" type="button">清空</button>
+                        <button class="bp-btn" id="bp-bid-copy" type="button">复制记录</button>
+                    </div>
+                    <div class="bp-bid-grid" id="bp-bid-grid"></div>
+                    <div class="bp-auction" id="bp-auction">尚未叫牌。</div>
+                    <div class="bp-out" id="bp-bid-status"></div>
+                </div>
+            </div>
+
+            <!-- 计分 -->
+            <div class="bp-panel" id="bp-panel-score" hidden>
+                <div class="bp-card">
+                    <p class="bp-hint">按复式桥牌标准算分：定约方得分记正，宕墩则防守方得分。加倍/再加倍与局况都已计入。</p>
+                    <div class="bp-form">
+                        <div class="bp-field"><label for="bp-level">定约水平</label><select class="bp-select" id="bp-level"></select></div>
+                        <div class="bp-field"><label for="bp-strain">花色</label><select class="bp-select" id="bp-strain"><option value="C">♣ 梅花</option><option value="D">♦ 方块</option><option value="H">♥ 红心</option><option value="S">♠ 黑桃</option><option value="N">NT 无将</option></select></div>
+                        <div class="bp-field"><label for="bp-dbl">加倍</label><select class="bp-select" id="bp-dbl"><option value="">不加倍</option><option value="X">加倍 X</option><option value="XX">再加倍 XX</option></select></div>
+                        <div class="bp-field"><label for="bp-vul">局况</label><select class="bp-select" id="bp-vul"><option value="none">双方无局</option><option value="ns">南北有局</option><option value="ew">东西有局</option><option value="both">双方有局</option></select></div>
+                        <div class="bp-field"><label for="bp-declarer">庄家方</label><select class="bp-select" id="bp-declarer"><option value="ns">南北</option><option value="ew">东西</option></select></div>
+                        <div class="bp-field"><label for="bp-tricks">庄家实际赢墩（0–13）</label><input class="bp-input" id="bp-tricks" type="number" min="0" max="13" value="9" inputmode="numeric"></div>
+                    </div>
+                    <div class="bp-row"><button class="bp-btn bp-btn-main" id="bp-score-btn" type="button">计算得分</button></div>
+                    <div class="bp-score" id="bp-score-out"><b>—</b><span>填好定约与赢墩，点「计算得分」。</span></div>
+                    <ul class="bp-lines" id="bp-score-lines"></ul>
+                </div>
+
+                <div class="bp-card">
+                    <p class="bp-hint">IMP 换算：输入两桌得分，取差的绝对值折算。</p>
+                    <div class="bp-row">
+                        <input class="bp-input" id="bp-imp-a" type="number" value="420" inputmode="numeric" aria-label="第一桌得分">
+                        <input class="bp-input" id="bp-imp-b" type="number" value="400" inputmode="numeric" aria-label="第二桌得分">
+                        <button class="bp-btn" id="bp-imp-btn" type="button">换算 IMP</button>
+                        <span class="bp-out" id="bp-imp-out" style="margin:0">差值 0 → 0 IMP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 概率 -->
+            <div class="bp-panel" id="bp-panel-odds" hidden>
+                <div class="bp-card">
+                    <p class="bp-hint">缺牌在外面的分布概率（按两家各 13 张的超几何分布计算）。点一行可高亮。</p>
+                    <div class="bp-table-wrap">
+                        <table class="bp-table" id="bp-odds-table">
+                            <thead><tr><th>缺牌数</th><th colspan="5">分布（概率）</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="bp-out" id="bp-odds-note">常用口诀：3-3 约 35.5%，4-4 约 32.7%，单飞约 50%，双飞约 75%。</div>
+                </div>
+                <div class="bp-card">
+                    <p class="bp-hint">几条随手可查的经验值：</p>
+                    <ul class="bp-lines" style="margin-top:2px">
+                        <li>缺 6 张：3-3 约 35.5%，4-2 约 48.5%，5-1 约 14.5%，6-0 约 1.5%。</li>
+                        <li>缺 5 张：3-2 约 68%，4-1 约 28%，5-0 约 4%。</li>
+                        <li>缺 4 张：2-2 约 41%，3-1 约 50%，4-0 约 10%。</li>
+                        <li>两家各有 13 张，表中把 (i, k−i) 与 (k−i, i) 合并展示。</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <p class="bp-note">工具只做本地计算，不上传任何牌型或成绩；叫法建议采用自然叫法、15–17 点开 1NT，仅作练习参考，实战请与同伴的约定体系一致。</p>
+
+    </main>
+
+</div>
+
+<script src="assets/layout.js?v=1.4.0"></script>
+<script>
+(function () {
+    'use strict';
+
+    var SUITS = [
+        { k: 'S', s: '\u2660', red: false },
+        { k: 'H', s: '\u2665', red: true },
+        { k: 'D', s: '\u2666', red: true },
+        { k: 'C', s: '\u2663', red: false }
+    ];
+    var SYM = { S: '\u2660', H: '\u2665', D: '\u2666', C: '\u2663' };
+    var RANKS = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'];
+    var DECK = [];
+    SUITS.forEach(function (s) { RANKS.forEach(function (r) { DECK.push({ s: s.k, r: r }); }); });
+
+    var state = { deal: null, seed: '', auction: [], dealer: 'N' };
+
+    function el(id) { return document.getElementById(id); }
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+    }
+    function hash(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return h >>> 0;
+    }
+    function makeRng(seed) {
+        var a = seed >>> 0;
+        return function () {
+            a |= 0; a = a + 0x6D2B79F5 | 0;
+            var t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+    function shuffle(arr, r) {
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(r() * (i + 1));
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+    }
+    function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+        } else {
+            var ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    }
+
+    /* ---------- 发牌 ---------- */
+    function dealCards() {
+        var seedText = el('bp-seed').value.trim();
+        var r = seedText ? makeRng(hash(seedText)) : makeRng((Math.random() * 4294967296) >>> 0);
+        var cards = shuffle(DECK.slice(), r);
+        state.seed = seedText;
+        state.deal = { N: [], E: [], S: [], W: [] };
+        ['N', 'E', 'S', 'W'].forEach(function (seat, i) { state.deal[seat] = cards.slice(i * 13, (i + 1) * 13); });
+        renderDeal();
+    }
+    function renderDeal() {
+        if (!state.deal) { return; }
+        var html = '';
+        ['N', 'E', 'S', 'W'].forEach(function (seat) {
+            var title = { N: '北 N', E: '东 E', S: '南 S', W: '西 W' }[seat];
+            html += '<div class="bp-hand"><h3>' + title + '</h3>';
+            SUITS.forEach(function (s) {
+                var cards = state.deal[seat].filter(function (c) { return c.s === s.k; })
+                    .sort(function (a, b) { return RANKS.indexOf(a.r) - RANKS.indexOf(b.r); });
+                html += '<div class="bp-suit-row"><span class="bp-suit ' + (s.red ? 'bp-red' : 'bp-black') + '">' + s.s +
+                    '</span><span class="bp-cards">' + (cards.map(function (c) { return c.r; }).join(' ') || '—') + '</span></div>';
+            });
+            html += '</div>';
+        });
+        el('bp-hands').innerHTML = html;
+    }
+    function dealText() {
+        if (!state.deal) { return ''; }
+        var lines = [];
+        ['N', 'E', 'S', 'W'].forEach(function (seat) {
+            var parts = SUITS.map(function (s) {
+                var cards = state.deal[seat].filter(function (c) { return c.s === s.k; })
+                    .sort(function (a, b) { return RANKS.indexOf(a.r) - RANKS.indexOf(b.r); });
+                return s.s + cards.map(function (c) { return c.r; }).join('');
+            });
+            lines.push(seat + ': ' + parts.join(' '));
+        });
+        if (state.seed) { lines.push('种子: ' + state.seed); }
+        return lines.join('\n');
+    }
+
+    /* ---------- 牌型分析 ---------- */
+    function parseHand(text) {
+        var out = { S: [], H: [], D: [], C: [] };
+        var map = { '♠': 'S', 'S': 'S', 's': 'S', '♥': 'H', 'H': 'H', 'h': 'H', '♦': 'D', 'D': 'D', 'd': 'D', '♣': 'C', 'C': 'C', 'c': 'C' };
+        var suitOrder = ['S', 'H', 'D', 'C'];
+        var plain = 0;
+        var norm = String(text).replace(/10/g, 'T').replace(/[,，]/g, ' ');
+        norm.split(/\s+/).forEach(function (tok) {
+            if (!tok) { return; }
+            if (tok.length === 1 && map[tok]) { plain = suitOrder.indexOf(map[tok]); return; }
+            var suit = null, body = tok;
+            if (map[tok.charAt(0)]) { suit = map[tok.charAt(0)]; body = tok.slice(1); }
+            if (!suit) { suit = suitOrder[Math.min(plain, 3)]; plain++; }
+            body = body.toUpperCase();
+            for (var i = 0; i < body.length; i++) {
+                if ('AKQJT98765432'.indexOf(body.charAt(i)) >= 0) { out[suit].push(body.charAt(i)); }
+            }
+        });
+        return out;
+    }
+    function handDisplay(hand) {
+        return SUITS.map(function (s) {
+            return s.s + (hand[s.k].join('') || '—');
+        }).join('  ');
+    }
+    function analyzeHand() {
+        var text = el('bp-hand-input').value.trim();
+        if (!text) { el('bp-analyze-out').innerHTML = '请先贴一手牌。'; return; }
+        var hand = parseHand(text);
+        var total = SUITS.reduce(function (n, s) { return n + hand[s.k].length; }, 0);
+        if (!total) { el('bp-analyze-out').innerHTML = '没读到牌，检查一下写法。'; return; }
+
+        var hcp = 0, quick = 0, lens = {}, suitHcp = {};
+        SUITS.forEach(function (s) {
+            var cards = hand[s.k];
+            lens[s.k] = cards.length;
+            var v = 0;
+            cards.forEach(function (r) { v += r === 'A' ? 4 : r === 'K' ? 3 : r === 'Q' ? 2 : r === 'J' ? 1 : 0; });
+            suitHcp[s.k] = v; hcp += v;
+            var has = function (r) { return cards.indexOf(r) >= 0; };
+            if (has('A') && has('K')) { quick += 2; }
+            else if (has('A') && (has('Q') || has('J'))) { quick += 1.5; }
+            else if (has('A')) { quick += 1; }
+            else if (has('K') && has('Q')) { quick += 1; }
+            else if (has('K') && cards.length >= 2) { quick += 0.5; }
+        });
+        var shape = [lens.S, lens.H, lens.D, lens.C].sort(function (a, b) { return b - a; }).join('-');
+        var balanced = ['4-3-3-3', '4-4-3-2', '5-3-3-2'].indexOf(shape) >= 0;
+
+        var suggestion;
+        if (hcp >= 25) { suggestion = '2♣（强牌开叫）'; }
+        else if (balanced && hcp >= 22) { suggestion = '2NT（22–24 均型）'; }
+        else if (balanced && hcp >= 15 && hcp <= 17) { suggestion = '1NT（15–17 均型）'; }
+        else if (hcp >= 13) {
+            var order = SUITS.map(function (s) { return s.k; }).sort(function (a, b) { return lens[b] - lens[a] || a.localeCompare(b); });
+            var top = order[0];
+            suggestion = '1' + SYM[top] + '（最长 ' + lens[top] + ' 张）';
+        } else if (balanced && hcp >= 12) { suggestion = 'pass 或按 20 法则酌情开叫（12–14 均型）'; }
+        else { suggestion = 'pass（点数不足 13）'; }
+
+        var detail = SUITS.map(function (s) {
+            return s.s + ' ' + lens[s.k] + ' 张 / ' + suitHcp[s.k] + ' 点';
+        }).join('　');
+
+        el('bp-analyze-out').innerHTML =
+            '<div><b>牌型：</b>' + esc(handDisplay(hand)) + '</div>' +
+            '<div><b>大牌点：</b>' + hcp + ' 点　<b>牌型分布：</b>' + shape + '（' + (balanced ? '均型' : '非均型') + '）　<b>快速赢墩：</b>' + quick + '</div>' +
+            '<div><b>分花色：</b>' + esc(detail) + '</div>' +
+            '<div><b>开叫建议：</b>' + esc(suggestion) + '（自然叫法，仅供练习参考）</div>';
+    }
+
+    /* ---------- 叫牌盒 ---------- */
+    function buildBidGrid() {
+        var html = '<button class="bp-bid is-special" type="button" data-call="Pass">Pass</button>';
+        for (var lv = 1; lv <= 7; lv++) {
+            ['C', 'D', 'H', 'S', 'N'].forEach(function (st) {
+                var label = lv + (st === 'N' ? 'NT' : SYM[st]);
+                html += '<button class="bp-bid" type="button" data-call="' + label + '">' + label + '</button>';
+            });
+        }
+        html += '<button class="bp-bid is-special" type="button" data-call="X">X</button>';
+        html += '<button class="bp-bid is-special" type="button" data-call="XX">XX</button>';
+        el('bp-bid-grid').innerHTML = html;
+    }
+    function renderAuction() {
+        var order = ['N', 'E', 'S', 'W'];
+        var di = order.indexOf(state.dealer);
+        if (!state.auction.length) {
+            el('bp-auction').textContent = '尚未叫牌。';
+            el('bp-bid-status').innerHTML = '';
+            return;
+        }
+        el('bp-auction').innerHTML = state.auction.map(function (call, i) {
+            return '<span class="bp-chip"><i>' + order[(di + i) % 4] + '</i> ' + esc(call) + '</span>';
+        }).join(' ');
+
+        var a = state.auction;
+        var status = '';
+        if (a.length >= 4 && a.slice(-3).every(function (x) { return x === 'Pass'; })) {
+            var bids = a.filter(function (x) { return x !== 'Pass' && x !== 'X' && x !== 'XX'; });
+            if (!bids.length) {
+                status = '四家不叫，叫牌结束。';
+            } else {
+                var finalBid = bids[bids.length - 1];
+                var idx = a.indexOf(finalBid);
+                var declarer = order[(di + idx) % 4];
+                var doubled = a.slice(idx + 1).indexOf('X') >= 0 ? 'X' : '';
+                if (a.slice(idx + 1).indexOf('XX') >= 0) { doubled = 'XX'; }
+                status = '叫牌结束 · 定约 ' + finalBid + (doubled ? ' ' + doubled : '') + ' · 庄家 ' + declarer;
+            }
+        }
+        el('bp-bid-status').innerHTML = status ? '<b>' + esc(status) + '</b>' : '';
+    }
+
+    /* ---------- 计分 ---------- */
+    function scoreContract(level, strain, dbl, vul, tricks) {
+        var need = level + 6;
+        var per = strain === 'N' || strain === 'H' || strain === 'S' ? 30 : 20;
+        var base = 0;
+        for (var i = 0; i < level; i++) { base += (i === 0 && strain === 'N' ? 40 : per); }
+        var mult = dbl === 'X' ? 2 : dbl === 'XX' ? 4 : 1;
+        var trickScore = base * mult;
+        var lines = [];
+
+        if (tricks >= need) {
+            var over = tricks - need;
+            var game = trickScore >= 100;
+            var bonus = game ? (vul === 'none' ? 300 : 500) : 50;
+            var overPts = 0;
+            if (over > 0) {
+                if (dbl === 'X') { overPts = over * (vul === 'none' ? 100 : 200); }
+                else if (dbl === 'XX') { overPts = over * (vul === 'none' ? 200 : 400); }
+                else { overPts = over * per; }
+            }
+            var insult = dbl === 'X' ? 50 : dbl === 'XX' ? 100 : 0;
+            var slam = tricks === 13 ? (vul === 'none' ? 1000 : 1500)
+                : tricks === 12 ? (vul === 'none' ? 500 : 750) : 0;
+            var total = trickScore + bonus + overPts + insult + slam;
+            lines.push('墩分：' + trickScore + (mult > 1 ? '（' + base + ' × ' + mult + '）' : ''));
+            lines.push((game ? '成局奖：' : '部分定约奖：') + bonus);
+            if (overPts) { lines.push('超额 ' + over + ' 墩：' + overPts); }
+            if (insult) { lines.push('加倍/再加倍奖：' + insult); }
+            if (slam) { lines.push((tricks === 13 ? '大满贯' : '小满贯') + '奖：' + slam); }
+            lines.push('合计：' + total + '（庄家方得）');
+            return { total: total, lines: lines, made: true };
+        }
+
+        var down = need - tricks;
+        var def, firstDown, rest;
+        if (!dbl) { def = down * (vul === 'none' ? 50 : 100); }
+        else if (dbl === 'X') {
+            firstDown = vul === 'none' ? 100 : 200; rest = vul === 'none' ? 200 : 400;
+            def = firstDown + (down - 1) * rest;
+        } else {
+            firstDown = vul === 'none' ? 200 : 400; rest = vul === 'none' ? 400 : 800;
+            def = firstDown + (down - 1) * rest;
+        }
+        lines.push('宕 ' + down + ' 墩（' + (vul === 'none' ? '无局' : '有局') + (dbl ? '，' + dbl : '') + '）：' + def);
+        lines.push('合计：' + def + '（防守方得）');
+        return { total: def, lines: lines, made: false };
+    }
+    function impOf(diff) {
+        var d = Math.abs(diff);
+        if (d < 20) { return 0; }
+        var table = [
+            [20, 1], [40, 2], [80, 3], [120, 4], [160, 5], [210, 6], [260, 7],
+            [310, 8], [360, 9], [420, 10], [490, 11], [590, 12], [740, 13],
+            [890, 14], [1090, 15], [1290, 16], [1490, 17], [1740, 18], [1990, 19],
+            [2240, 20], [2490, 21], [2990, 22], [3490, 23], [3990, 24]
+        ];
+        for (var i = 0; i < table.length; i++) { if (d <= table[i][0]) { return table[i][1]; } }
+        return 24;
+    }
+
+    /* ---------- 概率 ---------- */
+    function comb(n, k) {
+        if (k < 0 || k > n) { return 0; }
+        k = Math.min(k, n - k);
+        var r = 1;
+        for (var i = 1; i <= k; i++) { r = r * (n - k + i) / i; }
+        return r;
+    }
+    function buildOdds() {
+        var tbody = el('bp-odds-table').getElementsByTagName('tbody')[0];
+        var html = '';
+        for (var k = 2; k <= 8; k++) {
+            var denom = comb(26, k);
+            var cells = '';
+            for (var i = 0; i <= Math.floor(k / 2); i++) {
+                var j = k - i;
+                var p = (i === j ? 1 : 2) * comb(13, i) * comb(13, j) / denom * 100;
+                cells += '<td>' + i + '-' + j + ' ' + p.toFixed(1) + '%</td>';
+            }
+            html += '<tr><td>缺 ' + k + ' 张</td>' + cells + '</tr>';
+        }
+        tbody.innerHTML = html;
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    Array.prototype.forEach.call(document.querySelectorAll('.bp-tab'), function (btn) {
+        btn.addEventListener('click', function () {
+            Array.prototype.forEach.call(document.querySelectorAll('.bp-tab'), function (b) { b.classList.remove('is-on'); });
+            btn.classList.add('is-on');
+            Array.prototype.forEach.call(document.querySelectorAll('.bp-panel'), function (p) { p.hidden = true; });
+            el('bp-panel-' + btn.getAttribute('data-tab')).hidden = false;
+        });
+    });
+
+    el('bp-deal-btn').addEventListener('click', dealCards);
+    el('bp-copy-btn').addEventListener('click', function () { copy(dealText()); });
+    el('bp-analyze-btn').addEventListener('click', analyzeHand);
+    el('bp-use-north-btn').addEventListener('click', function () {
+        if (!state.deal) { dealCards(); }
+        var hand = { S: [], H: [], D: [], C: [] };
+        state.deal.N.forEach(function (c) { hand[c.s].push(c.r); });
+        el('bp-hand-input').value = handDisplay(hand);
+        analyzeHand();
+    });
+
+    buildBidGrid();
+    el('bp-dealer').addEventListener('change', function () { state.dealer = el('bp-dealer').value; renderAuction(); });
+    el('bp-bid-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-call]');
+        if (!btn) { return; }
+        state.auction.push(btn.getAttribute('data-call'));
+        renderAuction();
+    });
+    el('bp-bid-undo').addEventListener('click', function () { state.auction.pop(); renderAuction(); });
+    el('bp-bid-reset').addEventListener('click', function () { state.auction = []; renderAuction(); });
+    el('bp-bid-copy').addEventListener('click', function () {
+        var order = ['N', 'E', 'S', 'W'];
+        var di = order.indexOf(state.dealer);
+        copy(state.auction.map(function (call, i) { return order[(di + i) % 4] + ':' + call; }).join('  '));
+    });
+
+    (function () {
+        var sel = el('bp-level');
+        for (var i = 1; i <= 7; i++) {
+            var op = document.createElement('option');
+            op.value = String(i); op.textContent = String(i);
+            sel.appendChild(op);
+        }
+        sel.value = '3';
+    })();
+    el('bp-score-btn').addEventListener('click', function () {
+        var level = parseInt(el('bp-level').value, 10);
+        var strain = el('bp-strain').value;
+        var dbl = el('bp-dbl').value;
+        var vul = el('bp-vul').value === 'none' ? 'none' : 'vul';
+        var tricks = parseInt(el('bp-tricks').value, 10);
+        if (isNaN(tricks) || tricks < 0 || tricks > 13) { el('bp-score-out').innerHTML = '<b>—</b><span>赢墩请填 0–13。</span>'; return; }
+        var r = scoreContract(level, strain, dbl, vul, tricks);
+        var label = level + (strain === 'N' ? 'NT' : SYM[strain]) + (dbl ? ' ' + dbl : '');
+        el('bp-score-out').innerHTML = '<b>' + (r.made ? '+' : '−') + r.total + '</b><span>' + label + ' · ' +
+            (el('bp-declarer').value === 'ns' ? '南北' : '东西') + (vul === 'none' ? ' 无局' : ' 有局') + ' · ' +
+            (r.made ? '庄家方得分' : '防守方得分') + '</span>';
+        el('bp-score-lines').innerHTML = r.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    });
+    el('bp-imp-btn').addEventListener('click', function () {
+        var a = parseInt(el('bp-imp-a').value, 10) || 0;
+        var b = parseInt(el('bp-imp-b').value, 10) || 0;
+        var diff = Math.abs(a - b);
+        el('bp-imp-out').textContent = '差值 ' + diff + ' → ' + impOf(diff) + ' IMP';
+    });
+
+    buildOdds();
+    dealCards();
+    renderAuction();
+})();
+</script>
+
+</body>
+</html>
