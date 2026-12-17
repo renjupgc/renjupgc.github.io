@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=1.4.12">
+<link rel="stylesheet" href="assets/style.css?v=1.4.11">
 <style>
 .lb-note { margin:12px 0 20px; padding:12px 16px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.85 var(--sans); }
 .lb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
@@ -48,12 +48,19 @@
 .lb-frm h3 i { background:var(--gold); }
 .lb-nt { border-left:3px solid var(--win); }
 .lb-nt h3 i { background:var(--win); }
-.lb-formula { padding:18px 16px; margin:6px 0 14px; text-align:center; border:1px dashed var(--gold); border-radius:10px; background:var(--surface-2); color:var(--ink); font:400 21px/1.9 "Cambria Math", "STIX Two Math", "Noto Sans Math", "Latin Modern Math", "Times New Roman", serif; font-variant-numeric:lining-nums tabular-nums; letter-spacing:.01em; overflow-x:auto; }
-.lb-formula sub, .lb-formula sup { font-family:inherit; font-size:.72em; line-height:0; vertical-align:-.25em; }
-.lb-formula sup { vertical-align:.45em; }
+.lb-math { font-family:"Cambria Math", "STIX Two Math", "Noto Sans Math", "Latin Modern Math", "Times New Roman", serif; font-weight:400; font-variant-numeric:lining-nums tabular-nums; letter-spacing:.01em; }
+.lb-math sub, .lb-math sup { font-family:inherit; font-size:.72em; line-height:0; vertical-align:-.25em; }
+.lb-math sup { vertical-align:.45em; }
+.lb-formula { padding:18px 16px; margin:6px 0 14px; text-align:center; border:1px dashed var(--gold); border-radius:10px; background:var(--surface-2); color:var(--ink); font-size:21px; line-height:1.9; overflow-x:auto; }
 .lb-frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.25; margin:0 .18em; font-size:.95em; }
 .lb-frac>span:first-child { border-bottom:1.4px solid currentColor; padding:0 .38em .08em; }
 .lb-frac>span:last-child { padding:.08em .38em 0; }
+.lb-math-table { font-size:12.5px; line-height:1.55; color:var(--ink); }
+.lb-math-table .lb-frac { margin:0 .08em; font-size:1em; line-height:1.2; }
+.lb-math-table .lb-frac>span { max-width:100%; overflow-wrap:anywhere; }
+.lb-math-table .lb-frac>span:first-child { padding:0 .22em .04em; border-bottom-width:1px; }
+.lb-math-table .lb-frac>span:last-child { padding:.04em .22em 0; }
+.lb-table th:nth-child(5), .lb-table td:nth-child(5) { min-width:250px; }
 .lb-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:6px 18px; padding:12px 16px; border:1px solid var(--line-soft); border-radius:8px; background:var(--surface-2); }
 .lb-vars div { font:12.5px/1.7 var(--sans); color:var(--ink-3); }
 .lb-vars .s { font-weight:600; color:var(--gold-deep); margin-right:6px; font-family:"Cambria Math", "STIX Two Math", "Times New Roman", serif; }
@@ -159,7 +166,7 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
 
 </div>
 
-<script src="assets/layout.js?v=1.4.12"></script>
+<script src="assets/layout.js?v=1.4.11"></script>
 <script>
 const EXPS = [
   {
@@ -375,7 +382,7 @@ EXPS.forEach(function(e){
       '<div class="lb-lead">'+e.lead+'</div>'+
       '<div class="lb-sec lb-pri lb-ans"><h3><i></i>实验原理</h3><div>'+e.principle+'</div></div>'+
       '<div class="lb-sec lb-stp lb-ans"><h3><i></i>实验操作步骤</h3><ol>'+e.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol></div>'+
-      '<div class="lb-sec lb-frm lb-ans"><h3><i></i>计算公式</h3><div class="lb-formula">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div></div>'+
+      '<div class="lb-sec lb-frm lb-ans"><h3><i></i>计算公式</h3><div class="lb-formula lb-math">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div></div>'+
       '<div class="lb-sec lb-nt lb-ans"><h3><i></i>实验注意事项</h3><ul>'+e.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul><div class="lb-nums">'+e.numbers.map(function(n){return '<span class="lb-num">'+n[0]+'：<b>'+n[1]+'</b></span>';}).join('')+'</div></div>'+
       '<div><h3 class="lb-h3">高频思考题（点开看答案）</h3>'+e.questions.map(function(q,i){return '<details class="lb-qa lb-ans"><summary><span class="qn">Q'+(i+1)+'</span>'+q[0]+'</summary><div class="ans">'+q[1]+'</div></details>';}).join('')+'</div>'+
     '</div>';
@@ -389,7 +396,7 @@ document.getElementById('lb-summary-table').innerHTML =
       '<td>'+e.method.split('（')[0]+'</td>'+
       '<td>'+e.lead.replace('考点一句话：','')+'</td>'+
       '<td>'+e.numbers.map(function(n){return n[0]+' '+n[1];}).join('；')+'</td>'+
-      '<td>'+e.formulaHTML.replace(/<[^>]+>/g,'')+'</td>'+
+      '<td class="lb-math lb-math-table">'+e.formulaHTML+'</td>'+
       '<td>'+e.notes[0].replace(/<[^>]+>/g,'')+'</td></tr>';
   }).join('')+'</tbody>';
 
@@ -424,7 +431,7 @@ function draw(){
       '<details class="lb-qa lb-ans" style="margin-top:12px"><summary><span class="qn">对答案</span>展开查看本题四部分标准答案</summary><div class="ans">'+
         '<p><b>① 原理：</b>'+e.principle+'</p>'+
         '<p><b>② 步骤：</b></p><ol>'+e.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>'+
-        '<p><b>③ 公式：</b></p><div class="lb-formula">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div>'+
+        '<p><b>③ 公式：</b></p><div class="lb-formula lb-math">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div>'+
         '<p><b>④ 注意事项：</b></p><ul>'+e.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
       '</div></details></div>';
   }).join('');
