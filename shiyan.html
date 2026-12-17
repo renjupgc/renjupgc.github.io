@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验考前冲刺 - 连珠杂箱</title>
+<meta name="description" content="水产动物营养与饲料学实验考前冲刺：水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定的实验原理、操作步骤、计算公式与注意事项，附速记提要、问答题库与随机抽考模拟，可直接打印。">
+<!-- zbx:seo -->
+<link rel="canonical" href="https://renjupgc.github.io/shiyan.html">
+<meta property="og:site_name" content="连珠杂箱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="实验考前冲刺">
+<meta property="og:description" content="水产动物营养与饲料学实验考前冲刺：七项营养成分测定的原理、步骤、公式与注意事项，附速记提要、问答题库与随机抽考模拟。">
+<meta property="og:url" content="https://renjupgc.github.io/shiyan.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="实验考前冲刺">
+<meta name="twitter:description" content="水产动物营养与饲料学实验考前冲刺：七项营养成分测定的原理、步骤、公式与注意事项。">
+<meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
+<!-- /zbx:seo -->
+<meta name="theme-color" content="#f6f2e9">
+<link rel="stylesheet" href="assets/style.css?v=1.4.7">
+<style>
+.lb-note { margin:12px 0 20px; padding:12px 16px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.85 var(--sans); }
+.lb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.lb-tab { padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13.5px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
+.lb-tab:hover { border-color:var(--gold); }
+.lb-tab.is-on { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.lb-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0 16px; }
+.lb-btn { padding:8px 15px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-3); font:13px/1.5 var(--sans); cursor:pointer; transition:all .15s ease; }
+.lb-btn:hover { border-color:var(--gold); color:var(--gold-deep); }
+.lb-btn-main { background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+.lb-btn-main:hover { background:var(--gold); border-color:var(--gold); color:#fff; }
+.lb-card { padding:20px 22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); margin-bottom:16px; }
+.lb-lead { padding:11px 15px; border-left:3px solid var(--gold-deep); background:var(--gold-tint); color:var(--ink-2); font:13.5px/1.85 var(--sans); margin-bottom:18px; }
+.lb-sec { padding:15px 18px; border:1px solid var(--line); border-radius:10px; margin-bottom:13px; background:var(--surface); }
+.lb-sec h3 { display:flex; align-items:center; gap:9px; margin:0 0 10px; font:600 15.5px/1.6 var(--serif); color:var(--ink); letter-spacing:.04em; }
+.lb-sec h3 i { flex:none; width:8px; height:8px; border-radius:50%; }
+.lb-sec p, .lb-sec li { font:13.5px/1.9 var(--sans); color:var(--ink-2); }
+.lb-sec ol, .lb-sec ul { margin:8px 0; padding-left:22px; }
+.lb-sec li { margin:6px 0; }
+.lb-pri { border-left:3px solid var(--gold-deep); background:linear-gradient(180deg,var(--gold-tint),var(--surface) 60%); }
+.lb-pri h3 i { background:var(--gold-deep); }
+.lb-stp { border-left:3px solid var(--loss); }
+.lb-stp h3 i { background:var(--loss); }
+.lb-frm { border-left:3px solid var(--gold); background:linear-gradient(180deg,#fbf7ee,var(--surface) 60%); }
+.lb-frm h3 i { background:var(--gold); }
+.lb-nt { border-left:3px solid var(--win); }
+.lb-nt h3 i { background:var(--win); }
+.lb-formula { padding:16px; margin:6px 0 14px; text-align:center; border:1px dashed var(--gold); border-radius:10px; background:var(--surface-2); color:var(--gold-deep); font:600 20px/1.9 var(--serif); overflow-x:auto; }
+.lb-frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.25; margin:0 .15em; }
+.lb-frac>span:first-child { border-bottom:1.6px solid currentColor; padding:0 .35em; }
+.lb-frac>span:last-child { padding:0 .35em; }
+.lb-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:6px 18px; padding:12px 16px; border:1px solid var(--line-soft); border-radius:8px; background:var(--surface-2); }
+.lb-vars div { font:12.5px/1.7 var(--sans); color:var(--ink-3); }
+.lb-vars .s { font-weight:700; color:var(--gold-deep); margin-right:6px; font-family:var(--mono); }
+.lb-nums { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.lb-num { padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink-3); font:12px/1.6 var(--sans); }
+.lb-num b { color:var(--gold-deep); font-family:var(--mono); }
+.lb-h3 { font:600 15px/1.6 var(--serif); color:var(--gold-deep); margin:18px 0 8px; }
+details.lb-qa { border:1px solid var(--line); border-radius:9px; margin:8px 0; background:var(--surface); overflow:hidden; }
+details.lb-qa summary { cursor:pointer; padding:11px 15px; list-style:none; display:flex; gap:10px; align-items:flex-start; font:13.5px/1.7 var(--sans); color:var(--ink); }
+details.lb-qa summary::-webkit-details-marker { display:none; }
+details.lb-qa summary .qn { color:var(--gold-deep); font-family:var(--mono); flex:none; }
+details.lb-qa summary::after { content:"＋"; margin-left:auto; color:var(--muted); }
+details.lb-qa[open] summary::after { content:"－"; }
+details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--line); color:var(--ink-2); font:13px/1.9 var(--sans); }
+.lb-panel { display:none; animation:lbFade .22s ease; }
+.lb-panel.is-on { display:block; }
+@keyframes lbFade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.lb-table { width:100%; border-collapse:collapse; font:12.5px/1.7 var(--sans); background:var(--surface); }
+.lb-table th, .lb-table td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+.lb-table th { background:var(--surface-2); color:var(--ink-2); font-weight:600; }
+.lb-table td:first-child { font-weight:700; color:var(--gold-deep); white-space:nowrap; }
+.lb-tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+.lb-tip { margin-top:15px; padding:15px 18px; border-left:3px solid var(--gold); background:var(--gold-tint); border-radius:8px; color:var(--ink-2); font:13px/1.9 var(--sans); }
+.lb-tip h3 { margin:0 0 6px; color:var(--gold-deep); font:600 15px/1.6 var(--serif); }
+.lb-tip p { margin:5px 0; }
+.lb-paper { padding:18px 20px; margin-top:12px; border:1px dashed var(--gold); border-radius:10px; background:#fffdf6; font:16px/2 var(--serif); color:var(--ink); }
+.lb-paper h4 { margin:0 0 12px; text-align:center; font:600 17px/1.6 var(--serif); color:var(--gold-deep); }
+.lb-blank { border-bottom:1px solid var(--line); display:inline-block; min-width:130px; }
+.hidden-answer .lb-ans { filter:blur(6px); user-select:none; cursor:pointer; transition:.2s; }
+.hidden-answer .lb-ans:hover { filter:none; }
+@media (max-width:560px){ .lb-card { padding:15px; } .lb-formula { font-size:17px; } }
+@media print {
+  .lb-bar, .lb-tabs { display:none !important; }
+  .lb-panel { display:block !important; page-break-before:always; }
+  .lb-card { break-inside:avoid; box-shadow:none; }
+  details.lb-qa .ans { display:block !important; }
+  .hidden-answer .lb-ans { filter:none !important; }
+  body { font-size:12px; }
+}
+</style>
+</head>
+
+<body data-nav="学堂">
+
+<div class="container">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <header class="page-head">
+            <p class="eyebrow">学堂 · 课业 · 期末</p>
+            <h1 class="page-title">实验考前冲刺</h1>
+            <p class="page-desc">水产动物营养与饲料学实验考前复习：从七项水分与营养成分测定中随机抽两项，默写实验原理、操作步骤、计算公式与注意事项。这里按实验逐项整理完整详解，再配速记提要、问答题库与随机抽考模拟，可打印背诵。</p>
+        </header>
+
+        <p class="lb-note">考试安排：本周五第 3–4 节，207 实验室。考试形式：从水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定中随机抽取两项，在实验报告纸上默写①实验原理、②实验操作步骤、③计算公式、④实验注意事项。七项详解依据课程实验课件整理，氨基酸按 GB/T 18246-2019 补全。</p>
+
+        <div class="lb-tabs" id="lb-tabs" role="tablist"></div>
+
+        <div class="lb-bar">
+            <button class="lb-btn lb-btn-main" id="lb-draw" type="button">随机抽考（两项）</button>
+            <button class="lb-btn" id="lb-hide" type="button">背诵模式（遮住答案）</button>
+            <button class="lb-btn" id="lb-print" type="button">打印 / 存为 PDF</button>
+        </div>
+
+        <div id="lb-panels"></div>
+
+        <section id="lb-summary">
+            <h2>考前速记提要</h2>
+            <div class="lb-tablewrap">
+                <table class="lb-table" id="lb-summary-table"></table>
+            </div>
+            <div class="lb-tip">
+                <h3>关键数字速记</h3>
+                <p><b>温度：</b>水分 105±2℃；灰分/钙/磷灰化 550℃；脂肪样品烘干 130℃、水浴 60–75℃；钙陈化 90℃ 水浴 2 h、滴定 75–85℃；氨基酸水解 110℃、22–24 h。</p>
+                <p><b>筛孔与缩分：</b>试样粉碎过 0.42 mm 筛，四分法缩分至 250 g；氨基酸为酸水解后上机。</p>
+                <p><b>称样：</b>水分/灰分/脂肪各约 5 g；粗蛋白约 0.5 g；钙 2 g；总磷 2–5 g；氨基酸 50–100 mg。</p>
+                <p><b>常数：</b>蛋白系数 6.25、氮毫摩尔质量 0.014、钙 0.02、磷/氨基酸换算 10⁶；总磷 400 nm／10 mm 比色皿；氨基酸茚三酮 570 nm（脯氨酸 440 nm）。</p>
+            </div>
+            <div class="lb-tip" style="border-left-color:var(--loss);background:var(--surface-2)">
+                <h3 style="color:var(--ink)">四步答题模板（每项都这样默）</h3>
+                <p><b>原理：</b>一句话说清“用什么方法 + 把待测物转成什么 + 怎么测/算”。</p>
+                <p><b>步骤：</b>制样 → 处理（烘干/消煮/灰化/抽提/沉淀/显色/水解）→ 测定（称重/滴定/比色/上机）→ 计算。</p>
+                <p><b>公式：</b>写表达式 + 逐个解释符号（符号解释常单独给分）。</p>
+                <p><b>注意：</b>温度、时间、恒重/终点判定、试剂顺序与量、空白对照、安全各 1–2 条。</p>
+            </div>
+        </section>
+
+        <section id="lb-bank">
+            <h2>问答题库（自测）</h2>
+            <div id="lb-bank-list"></div>
+        </section>
+
+        <section id="lb-exam">
+            <h2>随机抽考模拟</h2>
+            <p class="tk-foot" style="margin-top:0">模拟考场随机抽两项，在报告纸上默写四部分，再展开对照答案。</p>
+            <button class="lb-btn" id="lb-draw2" type="button">重新抽题</button>
+            <div id="lb-exam-area"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="assets/layout.js?v=1.4.7"></script>
+<script>
+const EXPS = [
+  {
+    id:"water", no:"实验一", name:"水分含量的测定", method:"烘干法（GB/T 6435）",
+    lead:"考点一句话：样品在 (105±2)℃ 烘至恒重，减少的质量即水分，用烘干前后质量差计算。",
+    principle:`根据样品性质，在特定条件下对试样进行干燥，<b>干燥所损失的质量占试样质量的比例</b>即为水分等挥发性物质的含量。饲料中水分包括初水分（游离水）和吸附水（结合水）；现行饲料水分测定以<b>烘箱干燥法</b>为标准分析方法。测定水分还可间接获得干物质含量，并为其他营养成分分析制备样品。`,
+    steps:[
+      "称量瓶准备：称量瓶洗净，放入 (105±2)℃ 干燥箱干燥 30 min，取出在干燥器中冷却至室温，称重（准确至 1 mg），记为 m₀。",
+      "称取试样：称取约 5 g 试样于称量瓶中（准确至 1 mg）并摊匀，质量记为 m₁。",
+      "干燥：将瓶盖垫在下面，称量瓶与盖一同放入干燥箱，温度达 (105±2)℃ 后干燥 (4±1) h；取出盖上盖，在干燥器中冷却 30 min 至室温后称量。再同样烘干 1 h、冷却、称重，直至两次质量之差小于 2 mg，取较小值为 m₂。",
+      "按公式计算水分含量（两个平行样取算术平均值）。"
+    ],
+    formulaHTML:`<span class="frac"><span>m₁ − (m₂ − m₀)</span><span>m₁</span></span> × 100%`,
+    vars:[["水分含量","以质量分数 % 表示"],["m₁","试样质量（g）"],["m₂","(105±2)℃ 烘干后试样及称量瓶质量（g）"],["m₀","已干燥称量瓶质量（g）"]],
+    notes:[
+      "温度严格控制在 (105±2)℃，温度过高会使部分有机物分解、过低水分不易除尽。",
+      "试样要摊匀，厚度适中，利于水分充分蒸发。",
+      "冷却必须在干燥器中进行至室温再称重，防止吸潮影响结果。",
+      "以“两次质量差 &lt; 2 mg”为恒重标准，并取其中较小值计算。",
+      "称量准确至 1 mg；称量瓶盖烘干时要垫在下面。"
+    ],
+    numbers:[["烘干温度","105±2℃"],["烘干时间","(4±1) h"],["恒重差","&lt; 2 mg"],["称样","5 g"]],
+    questions:[
+      ["饲料中的游离水和吸附水分别指什么？测定水分有何指导意义？","游离水（初水分）是存在于细胞间隙和毛细管中、可自由移动的水；吸附水（结合水）是与蛋白质、淀粉等胶体颗粒结合的水。测定水分可间接获得干物质含量、为其他营养成分分析制备样品，使不同饲料营养成分的比较有一致基础，也与饲料营养价值和贮藏密切相关。"],
+      ["简述水分测定的常用方法及其原理。","常用烘箱干燥法（标准法）：在特定温度（105±2℃）下烘干试样至恒重，以减少的质量占试样的比例表示水分；此外还有真空干燥法、甲苯蒸馏法、卡尔·费休法等。"],
+      ["为什么干燥后要在干燥器中冷却至室温再称量？","防止烘干样品在空气中重新吸潮，并避免热称量产生对流误差，保证称量结果准确、稳定。"]
+    ]
+  },
+  {
+    id:"protein", no:"实验二", name:"粗蛋白质含量的测定", method:"凯氏定氮法（GB/T 6432）",
+    lead:"考点一句话：硫酸消煮把氮转成硫酸铵 → 加碱蒸馏出氨 → 硼酸吸收 → 盐酸滴定 → 氮×6.25 得粗蛋白。",
+    principle:`样品在催化剂（CuSO₄ + K₂SO₄）存在下用浓硫酸消煮，蛋白质等含氮有机物被分解，其中的氮转变为氨并与硫酸结合成<b>硫酸铵</b>；加入浓碱（NaOH）蒸馏使氨游离逸出，被<b>硼酸吸收液</b>吸收生成硼酸铵；再用盐酸标准溶液滴定，根据盐酸消耗量算出氮含量，乘以蛋白质换算系数 <b>6.25</b> 即得粗蛋白含量。因该方法测得的是含氮总量（包含非蛋白氮），故称“粗蛋白”。
+    <br>主要反应：(NH₄)₂SO₄ + 2NaOH → 2NH₃↑ + Na₂SO₄ + 2H₂O；NH₃ + H₃BO₃ → NH₄H₂BO₃；NH₄H₂BO₃ + HCl → H₃BO₃ + NH₄Cl。`,
+    steps:[
+      "试样制备：代表性试样四分法缩分，粉碎过 0.42 mm 筛，混匀备用。",
+      "消煮：称取适量试样于消煮管/凯氏烧瓶，加入混合催化剂（0.4 g CuSO₄ + 6 g K₂SO₄）和浓硫酸，置消煮炉上消煮至溶液澄清透明（无黑色颗粒）。",
+      "稀释定容：消煮液冷却，加蒸馏水约 20 mL，转入 100 mL 容量瓶，冷却后用水稀释至刻度、摇匀，为试样分解液。",
+      "氨的蒸馏：准确吸取 15 mL 试样分解液于凯氏蒸馏装置，加 10 mL 饱和 NaOH，加热蒸馏；用盛有 20 mL 硼酸溶液并加 2 滴甲基红-溴甲酚绿混合指示剂的锥形瓶冷凝吸收。",
+      "滴定：吸收液立即用 0.1 mol/L 盐酸标准溶液滴定，溶液由蓝绿色变为灰红色为终点，记录体积；同时做空白滴定。",
+      "按公式计算结果。"
+    ],
+    formulaHTML:`<span class="frac"><span>(V₂ − V₁) × c × 0.014 × 6.25</span><span>m × (V₃ / V₄)</span></span> × 100%`,
+    vars:[["V₂","滴定试样所需盐酸标准溶液体积（mL）"],["V₁","滴定空白所需盐酸标准溶液体积（mL）"],["c","盐酸标准溶液浓度（mol/L）"],["m","试样质量（g）"],["V₄","试样分解液总体积（mL）"],["V₃","蒸馏时取用分解液体积（mL）"],["0.014","氮的毫摩尔质量（g/mmol）"],["6.25","氮换算成蛋白质的系数"]],
+    notes:[
+      "消化须完全，溶液应澄清透明无黑色颗粒，否则氮未全部转化，结果偏低。",
+      "蒸馏装置须气密、冷凝水通畅；加碱要足量，使氨充分逸出。",
+      "硼酸吸收液用量要足，吸收要完全，吸收液应及时滴定，防止氨挥发损失。",
+      "终点判断：由蓝绿色恰变为灰红色；须同时做空白对照（用蔗糖，不含氮）校正。",
+      "计算式中 V₃/V₄ 为分取比例，勿遗漏；平行样取平均值。"
+    ],
+    numbers:[["换算系数","6.25"],["氮毫摩尔质量","0.014"],["盐酸标液","0.1 mol/L"],["硼酸吸收","20 mL"],["NaOH","10 mL 饱和"]],
+    questions:[
+      ["为什么称为“粗蛋白质”？","因为凯氏定氮法测得的是样品中全部氮（包括蛋白质氮和非蛋白氮，如游离氨基酸、酰胺、硝酸盐等），再乘以 6.25 换算，并非纯蛋白质，故称粗蛋白。"],
+      ["对照组为什么使用蔗糖？可以用别的物品代替吗？","蔗糖不含氮，用于做空白对照，校正试剂和操作中引入的氮（或检验装置、试剂是否带氮）。可用其他不含氮且性质稳定的纯物质代替，但需全程一致。"],
+      ["简述凯氏定氮法测定粗蛋白的基本原理和主要步骤。","原理见上（消煮→铵盐→碱化蒸馏→硼酸吸收→盐酸滴定→换算）。主要步骤：试样制备、消煮、稀释定容、氨的蒸馏与硼酸吸收、盐酸滴定、按公式计算。"],
+      ["试分析导致粗蛋白结果偏低的主要原因。","消化不完全（氮未全转为铵盐）；蒸馏时装置漏气或加碱不足使氨未蒸出/吸收不完全；吸收液量不足致氨逸失；滴定终点判断偏早；标准液浓度或分取比例计算错误。"]
+    ]
+  },
+  {
+    id:"fat", no:"实验三", name:"粗脂肪含量的测定", method:"索氏抽提法（GB/T 6433）",
+    lead:"考点一句话：脂肪溶于石油醚/乙醚，用索氏提取器反复回流抽提，样品减少的质量即粗脂肪。",
+    principle:`索氏（Soxhlet）抽提法（乙醚萃取法）：饲料中的脂类易溶于有机溶剂（石油醚或乙醚），利用溶剂回流与虹吸作用反复抽提试样，使脂肪不断溶解并汇集于盛醚瓶中；抽提完毕后<b>试样所减少的质量即为该样本的脂肪含量</b>。因提取物中除脂肪外还含有机酸、磷脂、脂溶性维生素、叶绿素等，故称<b>粗脂肪</b>（石油醚/乙醚提取物）。`,
+    steps:[
+      "装置脂肪提取器：将索氏脂肪提取器洗净并装好（必须干燥无水），检查装置是否严密。",
+      "称样：称取约 5 g 试样（准确至 0.002 g）记为 m，装入滤纸筒，用脱脂棉线扎成样品包（高度不超过浸提管高度的 2/3，宽度以能放入为宜），用铅笔编号，称重记为 m₁。",
+      "乙醚浸提：将样品包放入提取管，盛醚瓶加石油醚 60–100 mL，在 60–75℃ 水浴锅上加热使溶剂回流，回流速度约 10 次/h，共回流约 6 h（含油量高可延长）；以提取管流出的石油醚挥发后不留油迹为抽提终点。",
+      "样品包烘干称重：取出样品包，置 130℃ 烘箱烘干至恒重（约 1 h），移入干燥器冷却 30 min，称重记为 m₂。",
+      "按公式计算结果（平行样取平均值）。"
+    ],
+    formulaHTML:`<span class="frac"><span>m₁ − m₂</span><span>m</span></span> × 100%`,
+    vars:[["粗脂肪含量","以质量分数 % 表示"],["m","风干试样质量（g）"],["m₁","抽提前：试样＋滤纸＋棉线质量（g）"],["m₂","抽提后恒重的试样＋滤纸＋棉线质量（g）"]],
+    notes:[
+      "装置必须干燥无水、严密；滤纸包高度不超过浸提管 2/3，保证回流浸提充分。",
+      "水浴温度控制在 60–75℃（思考题常问 60–90℃范围）：过高溶剂剧烈沸腾、乙醚大量挥发且不安全，脂肪可能氧化；过低溶解能力下降、抽提速度慢且不彻底。",
+      "回流速度约 10 次/h，以流出溶剂挥发后无油迹作为抽提终点，含油高者延长抽提时间。",
+      "烘干至恒重后再称重，冷却在干燥器中进行；石油醚/乙醚易燃，注意通风、远离明火。",
+      "重复性：粗脂肪 ≥10% 允许相对偏差 3%；&lt;10% 允许相对偏差 5%。"
+    ],
+    numbers:[["称样","约 5 g"],["水浴","60–75℃"],["回流","约 10 次/h，共 6 h"],["烘干","130℃"],["溶剂","石油醚 60–100 mL"]],
+    questions:[
+      ["水浴温度为什么要控制在 60~90℃之间？过高或过低有何影响？","温度过低，溶剂对脂肪的溶解能力下降、抽提速度慢且不彻底，结果偏低；温度过高，溶剂剧烈沸腾、乙醚大量挥发甚至暴沸，操作不安全，且脂肪可能受热氧化变质。故需控制在适宜范围（本实验 60–75℃ 回流）。"],
+      ["为什么提取物称为“粗脂肪”而不是“脂肪”？","因为石油醚/乙醚抽提出的不只是脂肪（甘油三酯），还含有有机酸、磷脂、脂溶性维生素、叶绿素等脂溶性物质，故称粗脂肪或乙醚提取物。"],
+      ["如何判断抽提终点？","检查提取管流出的石油醚，挥发后不留油迹即达终点；或抽提规定时间后样品包烘干至恒重。"]
+    ]
+  },
+  {
+    id:"ash", no:"实验四", name:"粗灰分含量的测定", method:"灼烧法（GB/T 6438）",
+    lead:"考点一句话：试样在 550℃ 灼烧，有机物全部氧化逸去，剩余无机残渣即粗灰分。",
+    principle:`试样在 550℃ 高温炉中灼烧，其中有机物被完全氧化分解（生成 CO₂、H₂O 等逸出），剩余的残渣主要为矿物质氧化物、盐类等无机物（有时含少量泥沙），用<b>质量分数</b>表示即为粗灰分。测定粗灰分可掌握饲料中灰分总量，了解矿物质组成，也是钙、磷等矿物质测定的基础。`,
+    steps:[
+      "坩埚恒重：坩埚洗净烘干后放入高温炉，(550±20)℃ 灼烧 30 min，冷却至约 200℃ 取出，空气中冷却约 1 min，再放入干燥器冷却 30 min，称重；重复灼烧、冷却、称重，直至两次质量差小于 0.0005 g 为恒重，记为 m₀。",
+      "称样并碳化：在已知质量的坩埚中称取约 5 g 试样（记为 m₁，样品不高于坩埚深度的 1/2），放于电炉上，坩埚盖留一小缝隙，低温加热碳化至无烟，再升温灼烧至样品无颗粒（勿着明火）。",
+      "灼烧灰化：将坩埚移入高温炉，在 (550±20)℃ 灼烧至残渣呈灰白色、恒重。",
+      "冷却称重：取出冷却（干燥器中）至室温后称重，记为 m₂，按公式计算。"
+    ],
+    formulaHTML:`<span class="frac"><span>m₂ − m₀</span><span>m₁</span></span> × 100%`,
+    vars:[["粗灰分含量","以质量分数 % 表示"],["m₂","灰化后坩埚＋灰分质量（g）"],["m₀","坩埚质量（g）"],["m₁","试样质量（g）"]],
+    notes:[
+      "碳化须在低温下进行，坩埚盖留缝隙，勿使样品着明火，防止样品飞溅或逸失造成结果偏低。",
+      "样品量不超过坩埚深度的 1/2，避免溢出。",
+      "灼烧温度控制 (550±20)℃，温度过高某些无机盐可能挥发损失，过低灰化不完全。",
+      "以“两次质量差 &lt; 0.0005 g”为恒重标准；冷却在干燥器中进行至室温再称重。"
+    ],
+    numbers:[["灼烧温度","550±20℃"],["灼烧时间","30 min（首次）"],["称样","约 5 g"],["恒重差","&lt; 0.0005 g"]],
+    questions:[
+      ["什么是粗灰分？测定它有何意义？","粗灰分是饲料样品在高温炉中所有有机物全部氧化后剩余的残渣，主要为矿物质氧化物或盐类等无机物，有时含少量泥沙。测定可掌握灰分总量、了解不同生长期和器官中灰分变动，并为钙、磷等测定提供基础。"],
+      ["灰化时为什么要先低温碳化、且勿使样品着明火？","防止样品因急剧受热而膨胀、飞溅或随烟气逸失，也可避免明火造成机械损失，保证灰化完全且结果准确。"],
+      ["如何判断灰化和坩埚已达到恒重？","重复灼烧、冷却、称重，直至相邻两次质量差小于规定值（坩埚 &lt; 0.0005 g）；残渣呈灰白色、无黑色炭粒。"]
+    ]
+  },
+  {
+    id:"calcium", no:"实验五", name:"钙的测定", method:"高锰酸钾滴定法（GB/T 6436，仲裁法）",
+    lead:"考点一句话：灰分溶解→钙转成氯化钙→草酸铵沉淀草酸钙→硫酸溶解→KMnO₄ 滴定草酸根算钙。",
+    principle:`样本粗灰分用盐酸处理溶解后，钙变成溶于水的氯化钙；氯化钙与草酸铵作用生成白色草酸钙沉淀：CaCl₂ + (NH₄)₂C₂O₄ → CaC₂O₄↓ + 2NH₄Cl；过滤洗涤后用硫酸溶解草酸钙：CaC₂O₄ + H₂SO₄ → CaSO₄ + H₂C₂O₄；再用高锰酸钾标准溶液滴定析出的草酸根，根据高锰酸钾用量即可计算试样中钙的含量。高锰酸钾法为钙测定的仲裁法。`,
+    steps:[
+      "试样制备：代表性试样四分法缩分至 250 g，粉碎过 0.42 mm 筛，混匀。",
+      "试样分解：称取约 2 g 试样（精确至 0.0002 g）于坩埚，电炉上低温碳化至无烟，马福炉 (550±20)℃ 灼烧约 3 h 灰化；灰分中加 10 mL 盐酸溶液(1:3)和浓硝酸数滴，小心煮沸；冷却后过滤转入 100 mL 容量瓶，用热水洗涤坩埚和滤纸，冷却、定容、摇匀，为试样分解液。",
+      "草酸钙沉淀：吸取 10 mL 分解液于烧杯，加蒸馏水 100 mL；加甲基红指示剂 2 滴（呈红色），逐滴加氨水(1:1)至橙色，再逐滴加盐酸(1:3)至恰呈红色（pH 2.5–3.0）；加热煮沸（勿外溅），慢慢滴加草酸铵溶液 10 mL 并不断搅拌；若溶液由红变无色应补滴盐酸至红色；煮沸 5 min 使沉淀颗粒增大，再于 90℃ 水浴加热 2 h（或放置过夜）使沉淀陈化。",
+      "沉淀洗涤：用滤纸过滤，以 1:50 氨水溶液洗涤沉淀 6–8 次，至无草酸根离子为止。",
+      "沉淀溶解与滴定：将沉淀和滤纸移入原烧杯，用玻璃棒捣碎滤纸，加硫酸溶液 10 mL、蒸馏水 50 mL，加热至 75–85℃ 后，立即用高锰酸钾标准溶液滴定至微红色且 30 s 不褪色；同时做空白测定。",
+      "按公式计算结果。"
+    ],
+    formulaHTML:`<span class="frac"><span>(V₂ − V₀) × c × 0.02</span><span>m × (V₁ / 100)</span></span> × 100%`,
+    vars:[["钙含量","以质量分数 % 表示"],["m","试样质量（g）"],["V₀","空白滴定消耗 KMnO₄ 体积（mL）"],["V₂","试样滴定消耗 KMnO₄ 体积（mL）"],["V₁","测定钙时移取分解液体积（mL）"],["c","KMnO₄ 标准溶液浓度（mol/L）"],["0.02","与 1 mL KMnO₄ 标液相当的钙质量（g）"]],
+    notes:[
+      "沉淀前严格调 pH 2.5–3.0（甲基红由红→橙→红），保证草酸钙沉淀完全。",
+      "沉淀需煮沸并 90℃ 水浴陈化（或过夜），使颗粒增大，便于过滤洗涤、减少穿滤损失。",
+      "用 1:50 氨水洗涤沉淀 6–8 次至无草酸根：稀氨水可降低草酸钙溶解度、减少沉淀溶解损失，同时洗去吸附的杂质和多余草酸根。",
+      "滴定温度保持 75–85℃：温度过低反应慢、终点拖尾，过高草酸易分解，均影响结果。",
+      "终点为微红色且 30 s 不褪色；必须同时做空白对照；计算勿漏 V₁/100 分取比例。"
+    ],
+    numbers:[["称样","2 g（0.0002 g）"],["灰化","550±20℃、3 h"],["陈化","90℃、2 h"],["滴定温度","75–85℃"],["KMnO₄","0.05 mol/L"]],
+    questions:[
+      ["为什么需用氨水溶液洗涤草酸钙沉淀？","稀氨水能降低草酸钙的溶解度，减少洗涤时沉淀的溶解损失；同时可洗去沉淀表面吸附的可溶性杂质和过量的草酸根离子，且不引入干扰滴定的物质。"],
+      ["简述高锰酸钾法测定钙的基本原理。","灰分经盐酸溶解使钙成为氯化钙，与草酸铵生成草酸钙沉淀，沉淀经洗涤后用硫酸溶解释放草酸，用 KMnO₄ 标准液滴定草酸根，据消耗量换算钙含量。"],
+      ["滴定时为什么要控制 75~85℃？滴定终点如何判断？","温度过低反应速度慢、终点不敏锐，过高草酸会分解使结果偏低，故控制 75–85℃。终点为溶液呈微红色且 30 s 内不褪色。"]
+    ]
+  },
+  {
+    id:"phosphorus", no:"实验六", name:"总磷的测定", method:"钒钼酸铵分光光度法（GB/T 6437）",
+    lead:"考点一句话：破坏有机物使磷游离→酸性条件下与钼酸铵、偏钒酸铵生成黄色磷钒钼酸复合物→400 nm 比色→标准曲线定量。",
+    principle:`将试样有机物破坏，使磷游离出来（以磷酸形式存在）；在酸性溶液中，磷与钼酸铵和偏钒酸铵混合试剂反应，生成<b>黄色的磷-钒-钼酸复合物</b>，在 400 nm 波长下比色测定，吸光度与磷含量成正比，据标准曲线即可求出试样含磷量。
+    <br>H₃PO₄ + 16(NH₄)₃MoO₄ + HNO₃ + NH₄VO₃ → (NH₄)₃PO₄·NH₄VO₃·16MoO₃ + NH₄NO₃ + …`,
+    steps:[
+      "试样制备：取代表性试样 2 kg，四分法缩分至 250 g，粉碎过 0.42 mm 筛，装瓶密封备用。",
+      "试样分解（干灰化法）：称取试样 2–5 g 于坩埚，电炉上小心碳化，马福炉 550℃ 灼烧约 3 h；冷却后加盐酸溶液(1:3) 10 mL 和浓硝酸数滴，小心煮沸约 10 min，冷却后转入 100 mL 容量瓶，定容、摇匀，为试样分解液。",
+      "标准曲线绘制：准确移取磷标准溶液（50 μg/mL）0、1.0、2.0、4.0、8.0、16.0 mL 于 50 mL 容量瓶，各加钒钼酸铵显色剂 10 mL，用水稀释至刻度、摇匀，放置 10 min 以上；以 0 mL 溶液为参比，用 10 mm 比色皿在 400 nm 下测吸光度，以磷含量为横坐标、吸光度为纵坐标绘制标准曲线。",
+      "试样测定：准确移取试样分解液 2 mL 于 50 mL 容量瓶，加钒钼酸铵显色剂 10 mL，用水稀释至刻度、摇匀，放置 10 min 以上；以 0 mL 为参比，10 mm 比色皿、400 nm 下测吸光度，在标准曲线上查得试样分解液的含磷量。若超出曲线范围，需稀释后重测。",
+      "按公式计算结果（平行样取平均值）。"
+    ],
+    formulaHTML:`<span class="frac"><span>m₁ × V</span><span>m × V₁ × 10⁶</span></span> × 100%`,
+    vars:[["磷含量 w","以质量分数 % 表示"],["m₁","由标准曲线查得的测定液中磷含量（μg）"],["V","试样溶液总体积（mL）"],["m","试样质量（g）"],["V₁","测定时移取试样溶液体积（mL）"],["10⁶","换算系数"]],
+    notes:[
+      "试样有机物必须破坏完全，使磷全部游离；灰化温度不可过高（≤550℃），以防磷挥发损失导致结果偏低。",
+      "显色剂用量要准确（各 10 mL），显色后放置 10 min 以上使颜色充分稳定。",
+      "以 0 mL 标准溶液作参比调零；使用 10 mm 比色皿、400 nm 波长。",
+      "标准曲线须在线性范围内使用，试样吸光度超范围应稀释后重测。",
+      "制定标准曲线注意事项：标准液准确移取、显色剂等量加入、显色时间与温度一致、空白参比、浓度覆盖并落在曲线范围内。平行样相对偏差按标准控制在 3%–10% 内。"
+    ],
+    numbers:[["灰化","550℃、3 h"],["显色剂","10 mL"],["波长","400 nm"],["比色皿","10 mm"],["放置","≥10 min"]],
+    questions:[
+      ["简述总磷测定的实验原理。","破坏试样有机物使磷游离，在酸性条件下磷与钼酸铵、偏钒酸铵生成黄色磷-钒-钼酸复合物，400 nm 下比色，吸光度与磷含量成正比，用标准曲线定量。"],
+      ["试样处理方法对测定结果有何影响？","干灰化不彻底，磷未完全游离，结果偏低；灰化温度过高或时间过长，磷可能挥发损失，也偏低；溶解转移不完全同样偏低。故须控制好灰化温度与时间，并定量转移。"],
+      ["制定标准曲线时有哪些注意事项？","标准溶液浓度准确、梯度合理并覆盖试样；各管显色剂等量、显色时间与温度一致；以零浓度作参比调零；比色皿配套、波长准确；试样浓度落在线性范围内，必要时稀释。"]
+    ]
+  },
+  {
+    id:"amino", no:"实验七", name:"氨基酸含量的测定", method:"酸水解 + 氨基酸自动分析仪（GB/T 18246-2019）",
+    lead:"考点一句话：6 mol/L 盐酸 110℃ 水解蛋白成氨基酸→离子交换色谱分离→茚三酮柱后衍生→外标法定量。",
+    principle:`蛋白质在 110℃、6 mol/L 盐酸溶液中水解成游离氨基酸；水解液经离子交换色谱柱分离（以不同 pH 和离子强度的柠檬酸钠缓冲液洗脱），氨基酸与茚三酮柱后衍生显色（生成紫色物质，570 nm 检测，脯氨酸 440 nm），以保留时间定性、单点外标法定量，从而测得饲料中各种氨基酸含量。含硫氨基酸（胱氨酸、蛋氨酸）需先用过甲酸氧化水解，色氨酸因酸水解损失大需用碱水解法。`,
+    steps:[
+      "样品前处理：平行做两份，称取试样 50–100 mg（含蛋白质约 7.5–25 mg，精确至 0.1 mg）于 20 mL 安瓿或水解管中，准确加入 10 mL 盐酸水解液（6 mol/L，含苯酚）；置液氮中冷冻，抽真空至 7 Pa 后封口（或充氮 1 min 后旋紧管盖）。",
+      "水解：将安瓿/水解管置于 (110±2)℃ 恒温干燥箱中水解 22–24 h。冷却、混匀、开管、过滤。",
+      "浓缩复溶：精确吸取适量滤液，置旋转蒸发仪 60℃ 抽真空蒸发至干（必要时加水重复蒸干 1–2 次）；加 3–5 mL 柠檬酸钠缓冲溶液复溶，使氨基酸浓度达 50–250 nmol/mL，摇匀、过滤或离心，上清液待上机。",
+      "上机测定：将氨基酸标准工作液注入氨基酸自动分析仪，以不同 pH 和离子强度的柠檬酸钠缓冲液与茚三酮溶液为流动相和衍生剂；保证苏氨酸-丝氨酸、甘氨酸-丙氨酸、亮氨酸-异亮氨酸分离度分别不低于 85%、90%、80%；每 5 个样品为一组，组间插入标准工作液校准；以保留时间定性、单点外标法定量，试样峰面积应在标准峰面积的 30%–200% 内，否则稀释后重测。",
+      "按公式计算（未脱脂试样按式1，脱脂试样按式2乘 (1−F)）。"
+    ],
+    formulaHTML:`<span class="frac"><span>n × Aᵢ × V × c × M × V<sub>st</sub></span><span>A<sub>st</sub> × m × Vᵢ × 10⁶</span></span> × 100%`,
+    vars:[["w","试样中某氨基酸含量（%）"],["n","试样水解溶液稀释倍数"],["Aᵢ / A_st","试样 / 标准工作液中该氨基酸峰面积"],["V","试样水解溶液体积（mL）"],["c","标准工作液中该氨基酸浓度（nmol/mL）"],["M","该氨基酸摩尔质量（g/mol）"],["m","试样质量（g）"],["Vᵢ / V_st","试样 / 标准工作液进样体积"],["F","脂肪含量（脱脂试样用）"]],
+    notes:[
+      "称样量按蛋白质含量确定，使含蛋白约 7.5–25 mg；准确至 0.1 mg。",
+      "封管前须冷冻抽真空或充氮，防水解过程中氧化；水解温度 (110±2)℃、时间 22–24 h 要严格。",
+      "含硫氨基酸（胱氨酸/蛋氨酸）用过甲酸氧化水解；色氨酸用碱水解；粗脂肪 ≥5% 的样品需先脱脂。",
+      "氨基酸标准液应于 4℃（2–8℃）保存；标准液失效时峰高、峰面积减小而氨峰变大。",
+      "上机须保证关键氨基酸分离度达标；试样峰面积在标准 30%–200% 范围内；平行测定结果相对偏差应符合要求。"
+    ],
+    numbers:[["水解温度","110±2℃"],["水解时间","22–24 h"],["称样","50–100 mg"],["检测波长","570/440 nm"],["浓度范围","50–250 nmol/mL"]],
+    questions:[
+      ["简述氨基酸测定的基本原理。","蛋白质经 6 mol/L 盐酸 110℃ 水解为游离氨基酸，离子交换色谱分离、茚三酮柱后衍生显色，由保留时间定性、单点外标法定量，计算各氨基酸含量。"],
+      ["为什么有的氨基酸要用氧化水解法或碱水解法？","含硫氨基酸（胱氨酸、蛋氨酸）在盐酸水解中易被破坏，需先用过甲酸氧化为稳定形式再水解；色氨酸在酸水解中损失大、极易分解，故改用碱水解法。"],
+      ["氨基酸测定中应注意哪些事项？","称样量依蛋白含量而定；抽真空/充氮封管防氧化；控制水解温度与时间；标准液低温保存；必要时脱脂；保证分离度与峰面积在线性范围；平行测定偏差符合要求。"]
+    ]
+  }
+];
+
+const tabsEl = document.getElementById('lb-tabs');
+const panelsEl = document.getElementById('lb-panels');
+const tabDefs = EXPS.map(function(e){ return {key:e.id, label:e.no+' · '+e.name.replace('含量的测定','').replace('含量的测定','')}; });
+tabDefs.push({key:'summary',label:'速记提要'},{key:'bank',label:'问答题库'},{key:'exam',label:'抽考模拟'});
+tabDefs.forEach(function(t,i){
+  const b=document.createElement('button');
+  b.className='lb-tab'+(i===0?' is-on':''); b.textContent=t.label; b.dataset.key=t.key;
+  b.onclick=function(){ show(t.key); }; tabsEl.appendChild(b);
+});
+
+EXPS.forEach(function(e){
+  const p=document.createElement('div');
+  p.className='lb-panel'+(e.id===EXPS[0].id?' is-on':''); p.id='lb-panel-'+e.id;
+  p.innerHTML =
+    '<div class="lb-card">'+
+      '<h2 style="font:600 21px/1.5 var(--serif);color:var(--ink);letter-spacing:.06em;margin:0 0 4px">'+e.no+'　'+e.name+'</h2>'+
+      '<p class="tk-foot" style="margin:0 0 14px">方法：'+e.method+'</p>'+
+      '<div class="lb-lead">'+e.lead+'</div>'+
+      '<div class="lb-sec lb-pri lb-ans"><h3><i></i>实验原理</h3><div>'+e.principle+'</div></div>'+
+      '<div class="lb-sec lb-stp lb-ans"><h3><i></i>实验操作步骤</h3><ol>'+e.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol></div>'+
+      '<div class="lb-sec lb-frm lb-ans"><h3><i></i>计算公式</h3><div class="lb-formula">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div></div>'+
+      '<div class="lb-sec lb-nt lb-ans"><h3><i></i>实验注意事项</h3><ul>'+e.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul><div class="lb-nums">'+e.numbers.map(function(n){return '<span class="lb-num">'+n[0]+'：<b>'+n[1]+'</b></span>';}).join('')+'</div></div>'+
+      '<div><h3 class="lb-h3">高频思考题（点开看答案）</h3>'+e.questions.map(function(q,i){return '<details class="lb-qa lb-ans"><summary><span class="qn">Q'+(i+1)+'</span>'+q[0]+'</summary><div class="ans">'+q[1]+'</div></details>';}).join('')+'</div>'+
+    '</div>';
+  panelsEl.appendChild(p);
+});
+
+document.getElementById('lb-summary-table').innerHTML =
+  '<thead><tr><th>实验</th><th>方法</th><th>核心原理</th><th>关键条件</th><th>公式要点</th><th>易错点</th></tr></thead><tbody>'+
+  EXPS.map(function(e){
+    return '<tr><td>'+e.no.replace('实验','')+' '+e.name.replace('含量的测定','').replace('含量的测定','')+'</td>'+
+      '<td>'+e.method.split('（')[0]+'</td>'+
+      '<td>'+e.lead.replace('考点一句话：','')+'</td>'+
+      '<td>'+e.numbers.map(function(n){return n[0]+' '+n[1];}).join('；')+'</td>'+
+      '<td>'+e.formulaHTML.replace(/<[^>]+>/g,'')+'</td>'+
+      '<td>'+e.notes[0].replace(/<[^>]+>/g,'')+'</td></tr>';
+  }).join('')+'</tbody>';
+
+document.getElementById('lb-bank-list').innerHTML = EXPS.map(function(e){
+  return '<div class="lb-card" style="padding:16px 18px">'+
+    '<h3 style="font:600 16px/1.6 var(--serif);color:var(--gold-deep);margin:0 0 8px">'+e.no+'　'+e.name+'</h3>'+
+    e.questions.map(function(q,i){return '<details class="lb-qa lb-ans"><summary><span class="qn">Q'+(i+1)+'</span>'+q[0]+'</summary><div class="ans">'+q[1]+'</div></details>';}).join('')+
+    '</div>';
+}).join('');
+
+function show(key){
+  document.querySelectorAll('.lb-panel').forEach(function(p){p.classList.remove('is-on');});
+  const target=document.getElementById('lb-panel-'+key);
+  if(target) target.classList.add('is-on');
+  document.querySelectorAll('.lb-tab').forEach(function(t){t.classList.toggle('is-on',t.dataset.key===key);});
+  // 只有实验页显示工具条，提要/题库/抽考页隐藏
+  document.querySelector('.lb-bar').style.display = (key==='summary'||key==='bank') ? 'none':'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function draw(){
+  const a=[].concat(EXPS).sort(function(){return Math.random()-0.5;}).slice(0,2);
+  document.getElementById('lb-exam-area').innerHTML = a.map(function(e,i){
+    return '<div class="lb-card" style="border-color:var(--gold);margin-top:14px">'+
+      '<div style="font-weight:600;color:var(--gold-deep)">抽中第 '+(i+1)+' 题：'+e.no+'　'+e.name+'</div>'+
+      '<div class="lb-paper"><h4>实验报告纸 · 默写（'+e.name+'）</h4>'+
+        '<p><b>一、实验原理：</b><br><span class="lb-blank"></span><span class="lb-blank"></span></p>'+
+        '<p><b>二、实验操作步骤：</b><br><span class="lb-blank"></span><span class="lb-blank"></span><span class="lb-blank"></span></p>'+
+        '<p><b>三、计算公式（并解释符号）：</b><br><span class="lb-blank"></span><span class="lb-blank"></span></p>'+
+        '<p><b>四、实验注意事项：</b><br><span class="lb-blank"></span><span class="lb-blank"></span></p>'+
+      '</div>'+
+      '<details class="lb-qa lb-ans" style="margin-top:12px"><summary><span class="qn">对答案</span>展开查看本题四部分标准答案</summary><div class="ans">'+
+        '<p><b>① 原理：</b>'+e.principle+'</p>'+
+        '<p><b>② 步骤：</b></p><ol>'+e.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>'+
+        '<p><b>③ 公式：</b></p><div class="lb-formula">'+e.formulaHTML+'</div><div class="lb-vars">'+e.vars.map(function(v){return '<div><span class="s">'+v[0]+'</span>'+v[1]+'</div>';}).join('')+'</div>'+
+        '<p><b>④ 注意事项：</b></p><ul>'+e.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>'+
+      '</div></details></div>';
+  }).join('');
+  show('exam');
+}
+
+document.getElementById('lb-draw').onclick=draw;
+document.getElementById('lb-draw2').onclick=draw;
+document.getElementById('lb-print').onclick=function(){window.print();};
+
+let hidden=false;
+document.getElementById('lb-hide').onclick=function(){
+  hidden=!hidden;
+  document.body.classList.toggle('hidden-answer',hidden);
+  this.textContent=hidden?'显示答案':'背诵模式（遮住答案）';
+};
+
+show(EXPS[0].id);
+</script>
+</body>
+</html>
