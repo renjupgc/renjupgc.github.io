@@ -48,13 +48,15 @@
 .lb-frm h3 i { background:var(--gold); }
 .lb-nt { border-left:3px solid var(--win); }
 .lb-nt h3 i { background:var(--win); }
-.lb-formula { padding:16px; margin:6px 0 14px; text-align:center; border:1px dashed var(--gold); border-radius:10px; background:var(--surface-2); color:var(--gold-deep); font:600 20px/1.9 var(--serif); overflow-x:auto; }
-.lb-frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.25; margin:0 .15em; }
-.lb-frac>span:first-child { border-bottom:1.6px solid currentColor; padding:0 .35em; }
-.lb-frac>span:last-child { padding:0 .35em; }
+.lb-formula { padding:18px 16px; margin:6px 0 14px; text-align:center; border:1px dashed var(--gold); border-radius:10px; background:var(--surface-2); color:var(--ink); font:400 21px/1.9 "Cambria Math", "STIX Two Math", "Noto Sans Math", "Latin Modern Math", "Times New Roman", serif; font-variant-numeric:lining-nums tabular-nums; letter-spacing:.01em; overflow-x:auto; }
+.lb-formula sub, .lb-formula sup { font-family:inherit; font-size:.72em; line-height:0; vertical-align:-.25em; }
+.lb-formula sup { vertical-align:.45em; }
+.lb-frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.25; margin:0 .18em; font-size:.95em; }
+.lb-frac>span:first-child { border-bottom:1.4px solid currentColor; padding:0 .38em .08em; }
+.lb-frac>span:last-child { padding:.08em .38em 0; }
 .lb-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:6px 18px; padding:12px 16px; border:1px solid var(--line-soft); border-radius:8px; background:var(--surface-2); }
 .lb-vars div { font:12.5px/1.7 var(--sans); color:var(--ink-3); }
-.lb-vars .s { font-weight:700; color:var(--gold-deep); margin-right:6px; font-family:var(--mono); }
+.lb-vars .s { font-weight:600; color:var(--gold-deep); margin-right:6px; font-family:"Cambria Math", "STIX Two Math", "Times New Roman", serif; }
 .lb-nums { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .lb-num { padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink-3); font:12px/1.6 var(--sans); }
 .lb-num b { color:var(--gold-deep); font-family:var(--mono); }
@@ -170,7 +172,7 @@ const EXPS = [
       "干燥：将瓶盖垫在下面，称量瓶与盖一同放入干燥箱，温度达 (105±2)℃ 后干燥 (4±1) h；取出盖上盖，在干燥器中冷却 30 min 至室温后称量。再同样烘干 1 h、冷却、称重，直至两次质量之差小于 2 mg，取较小值为 m₂。",
       "按公式计算水分含量（两个平行样取算术平均值）。"
     ],
-    formulaHTML:`<span class="frac"><span>m₁ − (m₂ − m₀)</span><span>m₁</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>m₁ − (m₂ − m₀)</span><span>m₁</span></span> × 100%`,
     vars:[["水分含量","以质量分数 % 表示"],["m₁","试样质量（g）"],["m₂","(105±2)℃ 烘干后试样及称量瓶质量（g）"],["m₀","已干燥称量瓶质量（g）"]],
     notes:[
       "温度严格控制在 (105±2)℃，温度过高会使部分有机物分解、过低水分不易除尽。",
@@ -199,7 +201,7 @@ const EXPS = [
       "滴定：吸收液立即用 0.1 mol/L 盐酸标准溶液滴定，溶液由蓝绿色变为灰红色为终点，记录体积；同时做空白滴定。",
       "按公式计算结果。"
     ],
-    formulaHTML:`<span class="frac"><span>(V₂ − V₁) × c × 0.014 × 6.25</span><span>m × (V₃ / V₄)</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>(V₂ − V₁) × c × 0.014 × 6.25</span><span>m × (V₃ / V₄)</span></span> × 100%`,
     vars:[["V₂","滴定试样所需盐酸标准溶液体积（mL）"],["V₁","滴定空白所需盐酸标准溶液体积（mL）"],["c","盐酸标准溶液浓度（mol/L）"],["m","试样质量（g）"],["V₄","试样分解液总体积（mL）"],["V₃","蒸馏时取用分解液体积（mL）"],["0.014","氮的毫摩尔质量（g/mmol）"],["6.25","氮换算成蛋白质的系数"]],
     notes:[
       "消化须完全，溶液应澄清透明无黑色颗粒，否则氮未全部转化，结果偏低。",
@@ -227,7 +229,7 @@ const EXPS = [
       "样品包烘干称重：取出样品包，置 130℃ 烘箱烘干至恒重（约 1 h），移入干燥器冷却 30 min，称重记为 m₂。",
       "按公式计算结果（平行样取平均值）。"
     ],
-    formulaHTML:`<span class="frac"><span>m₁ − m₂</span><span>m</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>m₁ − m₂</span><span>m</span></span> × 100%`,
     vars:[["粗脂肪含量","以质量分数 % 表示"],["m","风干试样质量（g）"],["m₁","抽提前：试样＋滤纸＋棉线质量（g）"],["m₂","抽提后恒重的试样＋滤纸＋棉线质量（g）"]],
     notes:[
       "装置必须干燥无水、严密；滤纸包高度不超过浸提管 2/3，保证回流浸提充分。",
@@ -253,7 +255,7 @@ const EXPS = [
       "灼烧灰化：将坩埚移入高温炉，在 (550±20)℃ 灼烧至残渣呈灰白色、恒重。",
       "冷却称重：取出冷却（干燥器中）至室温后称重，记为 m₂，按公式计算。"
     ],
-    formulaHTML:`<span class="frac"><span>m₂ − m₀</span><span>m₁</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>m₂ − m₀</span><span>m₁</span></span> × 100%`,
     vars:[["粗灰分含量","以质量分数 % 表示"],["m₂","灰化后坩埚＋灰分质量（g）"],["m₀","坩埚质量（g）"],["m₁","试样质量（g）"]],
     notes:[
       "碳化须在低温下进行，坩埚盖留缝隙，勿使样品着明火，防止样品飞溅或逸失造成结果偏低。",
@@ -280,7 +282,7 @@ const EXPS = [
       "沉淀溶解与滴定：将沉淀和滤纸移入原烧杯，用玻璃棒捣碎滤纸，加硫酸溶液 10 mL、蒸馏水 50 mL，加热至 75–85℃ 后，立即用高锰酸钾标准溶液滴定至微红色且 30 s 不褪色；同时做空白测定。",
       "按公式计算结果。"
     ],
-    formulaHTML:`<span class="frac"><span>(V₂ − V₀) × c × 0.02</span><span>m × (V₁ / 100)</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>(V₂ − V₀) × c × 0.02</span><span>m × (V₁ / 100)</span></span> × 100%`,
     vars:[["钙含量","以质量分数 % 表示"],["m","试样质量（g）"],["V₀","空白滴定消耗 KMnO₄ 体积（mL）"],["V₂","试样滴定消耗 KMnO₄ 体积（mL）"],["V₁","测定钙时移取分解液体积（mL）"],["c","KMnO₄ 标准溶液浓度（mol/L）"],["0.02","与 1 mL KMnO₄ 标液相当的钙质量（g）"]],
     notes:[
       "沉淀前严格调 pH 2.5–3.0（甲基红由红→橙→红），保证草酸钙沉淀完全。",
@@ -308,7 +310,7 @@ const EXPS = [
       "试样测定：准确移取试样分解液 2 mL 于 50 mL 容量瓶，加钒钼酸铵显色剂 10 mL，用水稀释至刻度、摇匀，放置 10 min 以上；以 0 mL 为参比，10 mm 比色皿、400 nm 下测吸光度，在标准曲线上查得试样分解液的含磷量。若超出曲线范围，需稀释后重测。",
       "按公式计算结果（平行样取平均值）。"
     ],
-    formulaHTML:`<span class="frac"><span>m₁ × V</span><span>m × V₁ × 10⁶</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>m₁ × V</span><span>m × V₁ × 10⁶</span></span> × 100%`,
     vars:[["磷含量 w","以质量分数 % 表示"],["m₁","由标准曲线查得的测定液中磷含量（μg）"],["V","试样溶液总体积（mL）"],["m","试样质量（g）"],["V₁","测定时移取试样溶液体积（mL）"],["10⁶","换算系数"]],
     notes:[
       "试样有机物必须破坏完全，使磷全部游离；灰化温度不可过高（≤550℃），以防磷挥发损失导致结果偏低。",
@@ -335,7 +337,7 @@ const EXPS = [
       "上机测定：将氨基酸标准工作液注入氨基酸自动分析仪，以不同 pH 和离子强度的柠檬酸钠缓冲液与茚三酮溶液为流动相和衍生剂；保证苏氨酸-丝氨酸、甘氨酸-丙氨酸、亮氨酸-异亮氨酸分离度分别不低于 85%、90%、80%；每 5 个样品为一组，组间插入标准工作液校准；以保留时间定性、单点外标法定量，试样峰面积应在标准峰面积的 30%–200% 内，否则稀释后重测。",
       "按公式计算（未脱脂试样按式1，脱脂试样按式2乘 (1−F)）。"
     ],
-    formulaHTML:`<span class="frac"><span>n × Aᵢ × V × c × M × V<sub>st</sub></span><span>A<sub>st</sub> × m × Vᵢ × 10⁶</span></span> × 100%`,
+    formulaHTML:`<span class="lb-frac"><span>n × Aᵢ × V × c × M × V<sub>st</sub></span><span>A<sub>st</sub> × m × Vᵢ × 10⁶</span></span> × 100%`,
     vars:[["w","试样中某氨基酸含量（%）"],["n","试样水解溶液稀释倍数"],["Aᵢ / A_st","试样 / 标准工作液中该氨基酸峰面积"],["V","试样水解溶液体积（mL）"],["c","标准工作液中该氨基酸浓度（nmol/mL）"],["M","该氨基酸摩尔质量（g/mol）"],["m","试样质量（g）"],["Vᵢ / V_st","试样 / 标准工作液进样体积"],["F","脂肪含量（脱脂试样用）"]],
     notes:[
       "称样量按蛋白质含量确定，使含蛋白约 7.5–25 mg；准确至 0.1 mg。",
