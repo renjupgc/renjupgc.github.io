@@ -56,7 +56,18 @@
 .tk-btn-main:hover:not(:disabled) { background:var(--gold); border-color:var(--gold); color:#fff; }
 .tk-btn:disabled { opacity:.45; cursor:default; }
 .tk-recite-answer { margin:0 0 12px; padding:14px 16px; border:1px solid rgba(176,141,87,.55); border-left:3px solid var(--gold-deep); border-radius:10px; background:var(--gold-tint); color:var(--ink); font:15px/1.9 var(--sans); white-space:pre-wrap; }
-.tk-recite-note { margin:0 0 6px; color:var(--ink-3); font:13px/1.8 var(--sans); }
+.tk-recite-opts { display:grid; gap:8px; margin:0 0 13px; }
+.tk-recite-opt { display:flex; gap:11px; align-items:flex-start; padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); color:var(--ink-2); font:14px/1.7 var(--sans); }
+.tk-recite-opt.is-right { border-color:rgba(76,124,76,.55); background:rgba(76,124,76,.1); color:var(--ink); }
+.tk-recite-tag { flex:none; margin-left:auto; padding:2px 8px; border-radius:999px; background:#4c7c4c; color:#fff; font:11.5px/1.6 var(--sans); }
+.tk-recite-sec { margin-top:14px; padding:13px 16px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); }
+.tk-recite-sec > b { color:var(--gold-deep); font:600 14px/1.6 var(--sans); }
+.tk-recite-bullets { margin-top:6px; }
+.tk-recite-bullet { position:relative; padding-left:14px; color:var(--ink-2); font:13px/1.85 var(--sans); }
+.tk-recite-bullet:before { content:'·'; position:absolute; left:2px; color:var(--gold-deep); font-weight:700; }
+.tk-recite-sub { margin:11px 0 4px; color:var(--muted); font:12px/1.6 var(--sans); }
+.tk-recite-points { margin:0; padding-left:20px; color:var(--ink-2); font:13px/1.85 var(--sans); }
+.tk-recite-tip { color:var(--ink-3); font:12.5px/1.8 var(--sans); }
 .tk-recite-hint { margin:12px 0 0; color:var(--muted); font:12px/1.7 var(--sans); }
 .tk-fb { margin-top:15px; padding:13px 16px; border-radius:10px; font:13px/1.9 var(--sans); }
 .tk-fb.ok { background:rgba(76,124,76,.1); border-left:3px solid #4c7c4c; color:var(--ink-2); }
@@ -100,7 +111,7 @@
             <p class="page-desc">面向河南师范大学水产学院：生物化学、细胞生物学、水产动物营养与饲料学、鱼类增养殖学四门课；名词解释、单项选择、判断、填空、简答、问答六种题型，可按题型筛选、背题速记并生成复习重点，模拟测验按 90 分标准卷自动组卷；登录账号后进度与错题本云端同步。</p>
         </header>
 
-        <p class="tk-head-note">题库按课程与章节整理，题型含名词解释、单项选择、判断、填空、简答与问答（已移除多选题）。可按题型筛选并一键生成复习重点；新增背题模式，题目与答案同屏速记；模拟测验按「名词解释 5×3 分、单选 15×1 分、判断 10×1 分、填空 20 空×0.5 分、简答 6×5 分、问答 1×10 分」共 90 分自动组卷。生物化学依据水产学院《生物化学》全套授课课件与复习重点整理；细胞生物学依据丁明孝等《细胞生物学》第 5 版课件 12 章重构；水产动物营养与饲料学按营养需求、原料、配方与投喂整理；鱼类增养殖学依据水产学院李永婧老师《鱼苗鱼种培育》《成鱼养殖》授课课件及公开复习资料整理（含八字精养法、清塘、轮捕轮放、混养等）。登录后进度与错题本云端同步，未登录时保存在本机浏览器。另附 <a href="shiyan.html">实验考前冲刺</a>：水产动物营养与饲料学实验七项测定的原理、步骤、公式与注意事项，含速记提要、问答题库与随机抽考。</p>
+        <p class="tk-head-note">题库按课程与章节整理，题型含名词解释、单项选择、判断、填空、简答与问答（已移除多选题）。可按题型筛选并一键生成复习重点；新增背题模式，题目与答案同屏速记，选择题选项打乱、正确答案不再固定在某个字母，解析按句拆分并附应试提示；模拟测验按「名词解释 5×3 分、单选 15×1 分、判断 10×1 分、填空 20 空×0.5 分、简答 6×5 分、问答 1×10 分」共 90 分自动组卷。生物化学依据水产学院《生物化学》全套授课课件与复习重点整理；细胞生物学依据丁明孝等《细胞生物学》第 5 版课件 12 章重构；水产动物营养与饲料学按营养需求、原料、配方与投喂整理；鱼类增养殖学依据水产学院李永婧老师《鱼苗鱼种培育》《成鱼养殖》授课课件及公开复习资料整理（含八字精养法、清塘、轮捕轮放、混养等）。登录后进度与错题本云端同步，未登录时保存在本机浏览器。另附 <a href="shiyan.html">实验考前冲刺</a>：水产动物营养与饲料学实验七项测定的原理、步骤、公式与注意事项，含速记提要、问答题库与随机抽考。</p>
 
         <div class="tk-tabs" id="tk-tabs" role="tablist"></div>
 
@@ -133,7 +144,7 @@
 
         <div class="tk-result" id="tk-outline" hidden></div>
 
-        <p class="tk-foot">键盘也能做：数字键选项，回车提交／下一题，左右方向键翻题；填空与文字题按 Ctrl+Enter 提交；背题模式下按空格键标记背熟。题目依据课程课件与公开复习资料整理，用于期末自查，具体以授课教师和教材为准。</p>
+        <p class="tk-foot">键盘也能做：数字键选项，回车提交／下一题，左右方向键翻题；填空与文字题按 Ctrl+Enter 提交；背题模式下选项打乱、按空格键标记背熟。题目依据课程课件与公开复习资料整理，用于期末自查，具体以授课教师和教材为准。</p>
 
     </main>
 
@@ -588,7 +599,70 @@
         var nxt = el('tk-next'); if (nxt) { nxt.addEventListener('click', function () { go(S.i + 1); }); }
         var fin = el('tk-finish'); if (fin) { fin.addEventListener('click', finishTest); }
     }
-    /* 背题模式：题目与答案同屏，逐题过一遍；可标记背熟并保存进度 */
+    /* 背题模式：题目与答案同屏，选项打乱，解析分层展开 */
+    var recitePerms = {};   /* q.id -> 排列（新位置 -> 原下标），同一题本次会话内保持一致 */
+    function recitePerm(q) {
+        if (recitePerms[q.id]) { return recitePerms[q.id]; }
+        var n = (q.o || []).length, p = [], i, j, t;
+        for (i = 0; i < n; i++) { p.push(i); }
+        for (i = n - 1; i > 0; i--) {
+            j = Math.floor(Math.random() * (i + 1));
+            t = p[i]; p[i] = p[j]; p[j] = t;
+        }
+        if (n > 1 && p.every(function (v, k) { return v === k; })) { p.push(p.shift()); }
+        recitePerms[q.id] = p;
+        return p;
+    }
+    function letter(i) { return String.fromCharCode(65 + i); }
+    function reciteChoiceHtml(q) {
+        var perm = recitePerm(q), answer = answerOf(q), pos = [];
+        perm.forEach(function (orig, i) { if (answer.indexOf(orig) >= 0) { pos.push(i); } });
+        var html = '<div class="tk-recite-opts">';
+        perm.forEach(function (orig, i) {
+            var right = pos.indexOf(i) >= 0;
+            html += '<div class="tk-recite-opt' + (right ? ' is-right' : '') + '">' +
+                '<span class="tk-key">' + letter(i) + '</span>' +
+                '<span class="tk-opt-text">' + esc((q.o || [])[orig]) + '</span>' +
+                (right ? '<span class="tk-recite-tag">正确答案</span>' : '') + '</div>';
+        });
+        html += '</div>';
+        html += '<div class="tk-recite-answer"><b>正确答案：</b>' +
+            pos.map(letter).join('') + '　' +
+            esc(pos.map(function (i) { return (q.o || [])[perm[i]]; }).join(' / ')) + '</div>';
+        return html;
+    }
+    function reciteFillHtml(q) {
+        var parts = (q.a || []).map(function (acc, i) {
+            var opts = Array.isArray(acc) ? acc : [acc];
+            return '第 ' + (i + 1) + ' 空：' + esc(opts.join(' / '));
+        });
+        return '<div class="tk-recite-answer"><b>正确答案：</b>' + parts.join('　') + '</div>';
+    }
+    function bullets(text) {
+        return String(text || '').replace(/([。！？；;])/g, '$1\n').split('\n')
+            .map(function (s) { return s.trim(); }).filter(function (s) { return !!s; });
+    }
+    function explainHtml(q) {
+        var verbose = (q.t === 'n' || q.t === 'q' || q.t === 'e');
+        var html = '<div class="tk-recite-sec"><b>' +
+            (verbose ? '参考答案 · 完整表述' : '解析 · 为什么') + '</b>';
+        var arr = bullets(q.e);
+        if (!arr.length) { arr = ['依据课程课件与复习材料记忆本题结论。']; }
+        html += '<div class="tk-recite-bullets">' + arr.map(function (s) {
+            return '<div class="tk-recite-bullet">' + esc(s) + '</div>';
+        }).join('') + '</div>';
+        var tips = {
+            s: '先抓题干关键词，再逐项排除；干扰项常用相近概念、易混数值或因果倒置偷换。',
+            j: '留意「一定、都、只有、主要」等绝对化表述，结论以教材与课件原文为准。',
+            f: '按空给分，同一空的常见同义写法也可得分；注意专有名词的字形与单位。',
+            n: '按「定义 + 关键特征 / 作用」作答，把上方要点词写进答案，比死记整句更稳。',
+            q: '分条作答，先给结论再补一句解释；阅卷按要点给分，宁可多写一条关键词。',
+            e: '先答核心结论，再展开机制、意义与应用，分点写满，避免只写一句空话。'
+        };
+        html += '<div class="tk-recite-sub">应试提示</div><div class="tk-recite-tip">' +
+            esc(tips[q.t] || '') + '</div></div>';
+        return html;
+    }
     function renderReciteCard() {
         if (!S.pool.length) {
             el('tk-card').innerHTML = '<div class="tk-empty">' +
@@ -602,20 +676,31 @@
             '<span class="tk-badge alt">' + esc(q.ch) + '</span>' +
             '<span class="tk-badge alt">背题速记</span></div>';
         html += '<div class="tk-q">' + esc(q.q) + '</div>';
-        html += '<div class="tk-recite-answer"><b>答案：</b>' + esc(answerText(q)) + '</div>';
-        if ((q.t === 's' || q.t === 'j' || q.t === 'f') && q.e) {
-            html += '<div class="tk-recite-note"><b>解析：</b>' + esc(q.e) + '</div>';
+        if (q.t === 's' || q.t === 'j') {
+            html += reciteChoiceHtml(q);
+        } else if (q.t === 'f') {
+            html += reciteFillHtml(q);
+        } else {
+            var points = (q.k || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+            html += '<div class="tk-recite-answer"><b>答题要点：</b>' +
+                (points ? '<ol class="tk-recite-points">' + points + '</ol>' : '见下方参考答案') + '</div>';
         }
+        html += explainHtml(q);
         html += '<div class="tk-actions">';
         if (S.i > 0) { html += '<button class="tk-btn" id="tk-prev" type="button">上一题</button>'; }
         html += '<button class="tk-btn" id="tk-recite-toggle" type="button">' +
             (recited ? '✓ 已背熟' : '标记背熟') + '</button>';
+        if (q.t === 's' || q.t === 'j') {
+            html += '<button class="tk-btn" id="tk-recite-resuffle" type="button">重排选项</button>';
+        }
         if (S.i < S.pool.length - 1) { html += '<button class="tk-btn tk-btn-main" id="tk-next" type="button">下一题</button>'; }
         html += '</div>';
-        html += '<div class="tk-recite-hint">题目与答案同屏，适合考前过一遍；点「标记背熟」或按空格键记录进度，进度会随账号云端同步。</div>';
+        html += '<div class="tk-recite-hint">选择题的选项已打乱，正确答案不再固定在某个字母；可用「重排选项」再洗一次，避免只背字母位置。点「标记背熟」或按空格键记录进度，进度会随账号云端同步。</div>';
         el('tk-card').innerHTML = html;
         var tg = el('tk-recite-toggle');
         if (tg) { tg.addEventListener('click', function () { toggleRecited(q.id); }); }
+        var rs = el('tk-recite-resuffle');
+        if (rs) { rs.addEventListener('click', function () { delete recitePerms[q.id]; renderCard(); }); }
         var prv = el('tk-prev'); if (prv) { prv.addEventListener('click', function () { go(S.i - 1); }); }
         var nxt = el('tk-next'); if (nxt) { nxt.addEventListener('click', function () { go(S.i + 1); }); }
     }
