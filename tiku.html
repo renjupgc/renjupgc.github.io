@@ -98,6 +98,8 @@
 .tk-outline-tip { margin-top:2px; color:var(--muted); font:12px/1.7 var(--sans); }
 .tk-type-tip { color:var(--muted); font:11.5px/1.6 var(--sans); }
 @media (max-width:560px){ .tk-card { padding:15px; } .tk-q { font-size:15.5px; } }
+
+[data-login-gate][hidden] { display: none !important; }
 </style>
 </head>
 
@@ -109,6 +111,7 @@
 
     <main>
 
+        <div id="tk-gate" data-login-gate hidden>
         <header class="page-head">
             <p class="eyebrow">学堂 · 课业</p>
             <h1 class="page-title">期末复习题库</h1>
@@ -149,6 +152,8 @@
         <div class="tk-result" id="tk-outline" hidden></div>
 
         <p class="tk-foot">键盘也能做：数字键选项，回车提交／下一题，左右方向键翻题；填空与文字题按 Ctrl+Enter 提交；背题模式下选项打乱、按空格键标记背熟。题目依据课程课件与公开复习资料整理，用于期末自查，具体以授课教师和教材为准。</p>
+
+        </div>
 
     </main>
 
@@ -1057,6 +1062,45 @@
     renderTypeOptions(); loadStore(); buildPool(); rerender(); initCloud();
 })();
 
+</script>
+
+<script>
+/* 登录门禁：未登录时整块内容不显示，也不显示任何占位提示；登录后即时出现。 */
+(function () {
+    'use strict';
+    function sync() {
+        var acc = window.ZBX_ACCOUNT;
+        var ok = false;
+        if (acc && typeof acc.ready === 'function' && acc.ready()) {
+            ok = typeof acc.canSync === 'function'
+                ? acc.canSync()
+                : !!(acc.user && acc.user());
+        }
+        var nodes = document.querySelectorAll('[data-login-gate]');
+        for (var i = 0; i < nodes.length; i++) {
+            if (ok) { nodes[i].removeAttribute('hidden'); }
+            else { nodes[i].setAttribute('hidden', ''); }
+        }
+    }
+    window.ZBX_LOGIN_GATE_SYNC = sync;
+    if (!window.__zbxLoginGateBound) {
+        window.__zbxLoginGateBound = true;
+        document.addEventListener('zbx:account', sync);
+        document.addEventListener('zbx:navigate', sync);
+    }
+    sync();
+    if (window.ZBX_ACCOUNT_READY && typeof window.ZBX_ACCOUNT_READY.then === 'function') {
+        window.ZBX_ACCOUNT_READY.then(sync, sync);
+    }
+    var tries = 0;
+    (function wait() {
+        if (window.ZBX_ACCOUNT && typeof window.ZBX_ACCOUNT.ready === 'function' && window.ZBX_ACCOUNT.ready()) {
+            sync(); return;
+        }
+        if (tries++ > 150) { return; }
+        window.setTimeout(wait, 100);
+    })();
+})();
 </script>
 
 </body>
