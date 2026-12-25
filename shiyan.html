@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>实验考前冲刺 - 连珠杂箱</title>
-<meta name="description" content="水产动物营养与饲料学实验考前冲刺：水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定的实验原理、操作步骤、计算公式与注意事项，附速记提要、问答题库与随机抽考模拟，可直接打印。">
+<meta name="description" content="实验复习题库：水产动物营养与饲料学实验七项测定（水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸）的原理、步骤、公式与注意事项；细胞生物学实验的有丝分裂、减数分裂各时期特点及显微照片识图训练，附速记提要、问答题库与随机抽考模拟，可直接打印。">
 <!-- zbx:seo -->
 <link rel="canonical" href="https://renjupgc.github.io/shiyan.html">
 <meta property="og:site_name" content="连珠杂箱">
 <meta property="og:type" content="website">
 <meta property="og:title" content="实验考前冲刺">
-<meta property="og:description" content="水产动物营养与饲料学实验考前冲刺：水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定的实验原理、操作步骤、计算公式与注意事项，附速记提要、问答题库与随机抽考模拟，可直接打印。">
+<meta property="og:description" content="实验复习题库：水产动物营养与饲料学实验七项测定与细胞生物学实验（有丝分裂、减数分裂各时期特点与显微照片识图），附速记提要、问答题库与随机抽考模拟。">
 <meta property="og:url" content="https://renjupgc.github.io/shiyan.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="实验考前冲刺">
-<meta name="twitter:description" content="水产动物营养与饲料学实验考前冲刺：水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定的实验原理、操作步骤、计算公式与注意事项，附速记提要、问答题库与随机抽考模拟，可直接打印。">
+<meta name="twitter:description" content="实验复习题库：水产动物营养与饲料学实验七项测定与细胞生物学实验（有丝分裂、减数分裂各时期特点与显微照片识图），附速记提要、问答题库与随机抽考模拟。">
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
@@ -91,12 +91,44 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
 .lb-blank { border-bottom:1px solid var(--line); display:inline-block; min-width:130px; }
 .hidden-answer .lb-ans { filter:blur(6px); user-select:none; cursor:pointer; transition:.2s; }
 .hidden-answer .lb-ans:hover { filter:none; }
-@media (max-width:560px){ .lb-card { padding:15px; } .lb-formula { font-size:17px; } }
+.lb-courses { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:6px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); }
+.cl-course { padding:9px 18px; border:1px solid transparent; border-radius:999px; background:transparent; color:var(--ink-3); font:600 13.5px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
+.cl-course:hover { color:var(--gold-deep); }
+.cl-course.is-on { background:var(--ink); border-color:var(--ink); color:#fff; }
+.cl-panel { display:none; animation:lbFade .22s ease; }
+.cl-panel.is-on { display:block; }
+.cl-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin:14px 0 18px; }
+.cl-phase { padding:14px 16px; border:1px solid var(--line); border-left:3px solid var(--gold-deep); border-radius:10px; background:var(--surface-2); }
+.cl-phase.cl-p0 { border-left-color:var(--muted); }
+.cl-phase.cl-p1 { border-left-color:var(--gold); }
+.cl-phase.cl-p2 { border-left-color:var(--loss); }
+.cl-phase.cl-p3 { border-left-color:var(--gold-deep); }
+.cl-phase.cl-p4 { border-left-color:var(--win); }
+.cl-phase-h { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; font:600 15px/1.6 var(--serif); color:var(--ink); }
+.cl-phase-h span { padding:2px 9px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font:11.5px/1.5 var(--sans); color:var(--ink-3); }
+.cl-phase p { margin:5px 0; font:13px/1.85 var(--sans); color:var(--ink-2); }
+.cl-phase .cl-see { padding:7px 10px; border-radius:6px; background:var(--gold-tint); font-size:12.5px; }
+.cl-quiz { padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); margin:12px 0; }
+.cl-quiz-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font:600 14.5px/1.6 var(--serif); color:var(--gold-deep); }
+.cl-quiz-head span { font:12px/1.6 var(--sans); color:var(--muted); }
+.cl-figure { margin:12px 0; padding:8px; border:1px solid var(--line); border-radius:10px; background:#fff; text-align:center; }
+.cl-figure img { display:block; max-width:100%; max-height:440px; margin:0 auto; border-radius:6px; }
+.cl-figure figcaption { margin-top:8px; font:12px/1.7 var(--sans); color:var(--ink-3); }
+.cl-quiz-q { margin:10px 0 12px; font:13.5px/1.9 var(--sans); color:var(--ink); }
+.cl-opts { display:flex; flex-wrap:wrap; gap:8px; }
+.cl-opt { padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-2); font:12.5px/1.6 var(--sans); cursor:pointer; transition:all .15s ease; }
+.cl-opt:hover { border-color:var(--gold); }
+.cl-opt.is-right { background:var(--win); border-color:var(--win); color:#fff; }
+.cl-opt.is-wrong { background:var(--loss); border-color:var(--loss); color:#fff; }
+.cl-explain { margin-top:12px; padding:11px 14px; border-left:3px solid var(--gold-deep); background:var(--gold-tint); border-radius:6px; color:var(--ink-2); font:13px/1.9 var(--sans); }
+@media (max-width:560px){ .lb-card { padding:15px; } .lb-formula { font-size:17px; } .cl-quiz, .cl-phase { padding:12px; } }
 @media print {
-  .lb-bar, .lb-tabs { display:none !important; }
-  .lb-panel { display:block !important; page-break-before:always; }
+  .lb-bar, .lb-tabs, .lb-courses, .cl-bar, .cl-tabs { display:none !important; }
+  .lb-panel, .cl-panel { display:block !important; page-break-before:always; }
+  #lb-cell-root[hidden], #lb-feed-root[hidden] { display:block !important; }
   .lb-card { break-inside:avoid; box-shadow:none; }
   details.lb-qa .ans { display:block !important; }
+  .cl-explain[hidden] { display:block !important; }
   .hidden-answer .lb-ans { filter:none !important; }
   body { font-size:12px; }
 }
@@ -114,13 +146,18 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
     <main>
 
         <div id="lb-gate" data-login-gate hidden>
+        <div class="lb-courses" id="lb-courses" role="tablist" aria-label="实验课程切换">
+            <button class="cl-course is-on" data-course="feed" type="button">水产动物营养与饲料学实验</button>
+            <button class="cl-course" data-course="cell" type="button">细胞生物学实验</button>
+        </div>
+        <div id="lb-feed-root">
         <header class="page-head">
             <p class="eyebrow">学堂 · 课业 · 期末</p>
             <h1 class="page-title">实验考前冲刺</h1>
-            <p class="page-desc">水产动物营养与饲料学实验考前复习：从七项水分与营养成分测定中随机抽两项，默写实验原理、操作步骤、计算公式与注意事项。这里按实验逐项整理完整详解，再配速记提要、问答题库与随机抽考模拟，可打印背诵。</p>
+            <p class="page-desc">实验复习题库：水产动物营养与饲料学实验按七项测定逐项详解并随机抽考；细胞生物学实验整理有丝分裂、减数分裂各时期特点与显微照片识图训练，均附速记提要、问答题库与随机抽考模拟，可打印背诵。</p>
         </header>
 
-        <p class="lb-note">考试安排：本周五第 3–4 节，207 实验室。考试形式：从水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定中随机抽取两项，在实验报告纸上默写①实验原理、②实验操作步骤、③计算公式、④实验注意事项。七项详解依据课程实验课件整理，氨基酸部分按课程实验五「氨基酸组成测定」课件改写。</p>
+        <p class="lb-note">考试安排：本周五第 3–4 节，207 实验室。考试形式：从水分、粗蛋白、粗脂肪、粗灰分、钙、总磷、氨基酸七项测定中随机抽取两项，在实验报告纸上默写①实验原理、②实验操作步骤、③计算公式、④实验注意事项。七项详解依据课程实验课件整理，氨基酸部分按课程实验五「氨基酸组成测定」课件改写。细胞生物学实验部分依据 ima「细胞生物学实验」知识库整理，重点练习分裂各时期默写与显微照片识图。</p>
 
         <div class="lb-tabs" id="lb-tabs" role="tablist"></div>
 
@@ -164,6 +201,26 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
             <button class="lb-btn" id="lb-draw2" type="button">重新抽题</button>
             <div id="lb-exam-area"></div>
         </section>
+        </div>
+
+        <div id="lb-cell-root" hidden>
+        <header class="page-head">
+            <p class="eyebrow">学堂 · 课业 · 细胞生物学实验</p>
+            <h1 class="page-title">细胞生物学实验 · 分裂与识图</h1>
+            <p class="page-desc">围绕“写出细胞分裂/减数分裂的几个时期及特点”和“看显微照片判断是哪个时期”两类考题整理：有丝分裂与减数分裂逐期特点、课堂实拍照片识图训练、特征速查表与问答题库，支持背诵模式、随机抽考与打印。</p>
+        </header>
+
+        <p class="lb-note">依据 ima「细胞生物学实验」知识库整理：实验目的为了解无丝分裂、有丝分裂与减数分裂过程，掌握各时期染色体和细胞变化特点，掌握临时压片取材与制片技术；作业要求绘出洋葱/大蒜根尖细胞有丝分裂各时期细胞，并绘图示小麦花粉母细胞减数分裂各时期（至少 5 个时期）且简述典型特征。考试常给出准备的显微照片问“这是哪个时期的细胞”，答题时先写时期，再列 2–3 条图像依据。</p>
+
+        <div class="lb-tabs cl-tabs" id="cl-tabs" role="tablist"></div>
+
+        <div class="lb-bar cl-bar" id="cl-bar">
+            <button class="lb-btn" id="cl-hide" type="button">背诵模式（遮住答案）</button>
+            <button class="lb-btn" id="cl-print" type="button">打印 / 存为 PDF</button>
+        </div>
+
+        <div id="cl-panels"></div>
+        </div>
 
         </div>
 
@@ -463,6 +520,7 @@ document.getElementById('lb-hide').onclick=function(){
 
 show(EXPS[0].id);
 </script>
+<script src="assets/shiyan-cell.js?v=1"></script>
 <script>
 /* 登录门禁：未登录时整块内容不显示，也不显示任何占位提示；登录后即时出现。 */
 (function () {
