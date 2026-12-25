@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=1.4.25">
+<link rel="stylesheet" href="assets/style.css?v=1.4.23">
 <style>
 .lb-note { margin:12px 0 20px; padding:12px 16px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.85 var(--sans); }
 .lb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
@@ -91,6 +91,14 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
 .lb-blank { border-bottom:1px solid var(--line); display:inline-block; min-width:130px; }
 .hidden-answer .lb-ans { filter:blur(6px); user-select:none; cursor:pointer; transition:.2s; }
 .hidden-answer .lb-ans:hover { filter:none; }
+.acc-gate { max-width:520px; margin:56px auto 80px; padding:36px 30px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:0 8px 30px rgba(0,0,0,.05); text-align:center; }
+.acc-gate[hidden] { display:none !important; }
+.acc-gate .eyebrow { margin:0 0 10px; }
+.acc-gate h1 { margin:0 0 12px; font:600 26px/1.5 var(--serif); color:var(--ink); letter-spacing:.06em; }
+.acc-gate p { margin:0 0 20px; font:14px/1.9 var(--sans); color:var(--ink-2); }
+.acc-gate .acc-btn { padding:10px 26px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; font:600 14px/1.5 var(--sans); cursor:pointer; }
+.acc-gate .acc-btn:hover { opacity:.88; }
+.acc-gate .acc-btn[hidden] { display:none !important; }
 .lb-courses { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:6px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); }
 .cl-course { padding:9px 18px; border:1px solid transparent; border-radius:999px; background:transparent; color:var(--ink-3); font:600 13.5px/1.5 var(--sans); cursor:pointer; transition:all .16s ease; }
 .cl-course:hover { color:var(--gold-deep); }
@@ -145,6 +153,14 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
 
     <main>
 
+        <section id="lb-access" class="acc-gate" role="alert">
+            <p class="eyebrow">学堂 · 实验考前冲刺</p>
+            <h1 id="lb-access-title">请登录</h1>
+            <p id="lb-access-msg">本页仅对指定用户开放，请先登录后再查看。</p>
+            <button class="acc-btn" id="lb-access-btn" type="button">立即登录</button>
+        </section>
+
+        <div id="lb-protected" hidden>
         <div id="lb-gate" data-login-gate hidden>
         <div class="lb-courses" id="lb-courses" role="tablist" aria-label="实验课程切换">
             <button class="cl-course is-on" data-course="feed" type="button">水产动物营养与饲料学实验</button>
@@ -223,12 +239,13 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
         </div>
 
         </div>
+        </div>
 
     </main>
 
 </div>
 
-<script src="assets/layout.js?v=1.4.25"></script>
+<script src="assets/layout.js?v=1.4.23"></script>
 <script>
 const EXPS = [
   {
@@ -520,7 +537,7 @@ document.getElementById('lb-hide').onclick=function(){
 
 show(EXPS[0].id);
 </script>
-<script src="assets/shiyan-cell.js?v=1.4.25"></script>
+<script src="assets/shiyan-cell.js?v=1"></script>
 <script>
 /* 登录门禁：未登录时整块内容不显示，也不显示任何占位提示；登录后即时出现。 */
 (function () {
@@ -555,6 +572,79 @@ show(EXPS[0].id);
             sync(); return;
         }
         if (tries++ > 150) { return; }
+        window.setTimeout(wait, 100);
+    })();
+})();
+</script>
+<script>
+/* 页面白名单：仅 renjupgc、zx、wsh、zzj 可查看；未登录提示请登录，其余用户提示无权限。 */
+(function () {
+    'use strict';
+    var ALLOW = ['renjupgc', 'zx', 'wsh', 'zzj'];
+    var gate = document.getElementById('lb-access');
+    var title = document.getElementById('lb-access-title');
+    var msg = document.getElementById('lb-access-msg');
+    var btn = document.getElementById('lb-access-btn');
+    var protectedBox = document.getElementById('lb-protected');
+    if (!gate || !protectedBox) { return; }
+    setState('loading');
+
+    function setState(state, name) {
+        if (state === 'ok') {
+            gate.hidden = true;
+            protectedBox.hidden = false;
+            if (typeof window.ZBX_LOGIN_GATE_SYNC === 'function') { window.ZBX_LOGIN_GATE_SYNC(); }
+            return;
+        }
+        protectedBox.hidden = true;
+        gate.hidden = false;
+        if (state === 'loading') {
+            title.textContent = '正在验证登录状态…';
+            msg.textContent = '请稍候，正在确认账号权限。';
+            btn.hidden = true;
+        } else if (state === 'guest') {
+            title.textContent = '请登录';
+            msg.textContent = '本页仅对指定用户开放，请先登录后再查看。';
+            btn.textContent = '立即登录';
+            btn.hidden = false;
+        } else {
+            title.textContent = '没有权限查看';
+            msg.textContent = '当前登录账号「' + (name || '未知用户') + '」无权查看本页内容。';
+            btn.textContent = '切换账号';
+            btn.hidden = false;
+        }
+    }
+
+    function check() {
+        var acc = window.ZBX_ACCOUNT;
+        if (!acc || typeof acc.ready !== 'function') { setState('loading'); return; }
+        if (!acc.ready()) { setState('loading'); return; }
+        var user = typeof acc.user === 'function' ? String(acc.user() || '').trim() : '';
+        var hasSession = typeof acc.canSync === 'function' ? acc.canSync() : !!user;
+        if (!user || !hasSession) { setState('guest'); return; }
+        if (ALLOW.indexOf(user.toLowerCase()) >= 0) { setState('ok'); }
+        else { setState('denied', user); }
+    }
+
+    btn.onclick = function () {
+        if (window.ZBX_ACCOUNT && typeof window.ZBX_ACCOUNT.openPanel === 'function') {
+            window.ZBX_ACCOUNT.openPanel('login');
+        }
+    };
+    document.addEventListener('zbx:account', check);
+    document.addEventListener('zbx:navigate', check);
+    if (window.ZBX_ACCOUNT_READY && typeof window.ZBX_ACCOUNT_READY.then === 'function') {
+        window.ZBX_ACCOUNT_READY.then(check, function () { setState('guest'); });
+    }
+    var tries = 0;
+    (function wait() {
+        if (window.ZBX_ACCOUNT && typeof window.ZBX_ACCOUNT.ready === 'function' && window.ZBX_ACCOUNT.ready()) {
+            check(); return;
+        }
+        if (tries++ > 100) {
+            setState('guest');
+            return;
+        }
         window.setTimeout(wait, 100);
     })();
 })();
