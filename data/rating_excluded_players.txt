@@ -1,1 +1,4 @@
-IyDkuI3orqHlhaXnrYnnuqfliIbnmoTmo4vmiYvvvJrlhbbmiYDmnInlr7nlsYDlnYfkuI3lj4LkuI4gV0hSIOiuoeeulwojIOS4gOihjOS4gOS4quWnk+WQje+8jCMg5byA5aS05Li65rOo6YeK77yb5LiOIGRhdGEvcmF0aW5nX2V4Y2x1ZGVkLnR4dO+8iOaMiei1m+S6i+aOkumZpO+8ieW5tueUqOS7peS/neivgQojIGJ1aWxkX3pheXUucHnjgIFyZWNvbXB1dGVfcmF0aW5ncy5weeOAgWJ1aWxkX3JhdGluZ19oaXN0b3J5LnB5IOWPo+W+hOS4gOiHtOOAggrotbXkuKUK
+# 不计入等级分的棋手：其所有对局均不参与 WHR 计算
+# 一行一个姓名，# 开头为注释；与 data/rating_excluded.txt（按赛事排除）并用以保证
+# build_zayu.py、recompute_ratings.py、build_rating_history.py 口径一致。
+赵严
