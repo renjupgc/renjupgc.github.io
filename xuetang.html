@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学堂 - 连珠杂箱</title>
-<meta name="description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设桥牌便捷工具箱与河南师范大学期末题库（含习思想概论、水产动物营养与饲料学、智慧渔业等六门课程）及实验考前冲刺（含细胞生物学实验分裂时期与显微照片识图），把学习做成可点的工具。">
+<meta name="description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设课业自习室（河南师范大学期末复习题库与考点讲义，含智慧渔业、鱼类增养殖学等六门课程）及实验考前复习，先读讲义再自测。">
 <!-- zbx:seo -->
 <link rel="canonical" href="https://renjupgc.github.io/xuetang.html">
 <meta property="og:site_name" content="连珠杂箱">
 <meta property="og:type" content="website">
 <meta property="og:title" content="学堂">
-<meta property="og:description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设桥牌便捷工具箱与河南师范大学期末题库（含习思想概论、水产动物营养与饲料学、智慧渔业等六门课程）及实验考前冲刺（含细胞生物学实验分裂时期与显微照片识图），把学习做成可点的工具。">
+<meta property="og:description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设课业自习室（河南师范大学期末复习题库与考点讲义，含智慧渔业、鱼类增养殖学等六门课程）及实验考前复习，先读讲义再自测。">
 <meta property="og:url" content="https://renjupgc.github.io/xuetang.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="学堂">
-<meta name="twitter:description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设桥牌便捷工具箱与河南师范大学期末题库（含习思想概论、水产动物营养与饲料学、智慧渔业等六门课程）及实验考前冲刺（含细胞生物学实验分裂时期与显微照片识图），把学习做成可点的工具。">
+<meta name="twitter:description" content="连珠杂箱学堂：从规则、术语、开局到棋形与英语阅读的知识学习入口，另设课业自习室（河南师范大学期末复习题库与考点讲义，含智慧渔业、鱼类增养殖学等六门课程）及实验考前复习，先读讲义再自测。">
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=1.4.31">
+<link rel="stylesheet" href="assets/style.css?v=1.4.32">
 <style>
 .xt-lead { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 26px; }
 .xt-lead span { padding:7px 13px; border:1px solid var(--line); border-radius:999px;
@@ -28,11 +28,122 @@
 .xt-note { margin-top:26px; padding:14px 18px; border-left:3px solid var(--gold);
   background:var(--gold-tint); color:var(--ink-2); font:14px/1.8 var(--sans); }
 
+
+/* ---------- 自习模式：期末复习采用试卷与讲义的克制视觉 ---------- */
+body[data-study="exam"] {
+    --paper: #faf9f6;
+    --paper-deep: #f2f1ec;
+    --surface: #ffffff;
+    --surface-2: #f6f7f8;
+    --ink: #1b232a;
+    --ink-2: #2c353d;
+    --ink-3: #47525c;
+    --muted: #66717a;
+    --line: #d8dde1;
+    --line-soft: #e8ebed;
+    --gold: #36556b;
+    --gold-deep: #244154;
+    --gold-tint: #eef3f6;
+    --radius: 4px;
+    --radius-lg: 6px;
+}
+html[data-theme="dark"] body[data-study="exam"] {
+    --paper: #14181b;
+    --paper-deep: #1b2024;
+    --surface: #1b2024;
+    --surface-2: #22282d;
+    --ink: #e8edf0;
+    --ink-2: #cfd7dc;
+    --ink-3: #aab5bd;
+    --muted: #8b98a1;
+    --line: #323b42;
+    --line-soft: #272f35;
+    --gold: #8cb2cc;
+    --gold-deep: #a8c9de;
+    --gold-tint: #1d2a33;
+}
+body[data-study="exam"] .eyebrow { color: var(--gold-deep); font-weight: 600; letter-spacing: .18em; }
+body[data-study="exam"] .eyebrow::before { display: none; }
+body[data-study="exam"] .page-head { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 22px; }
+body[data-study="exam"] .page-title { letter-spacing: .1em; }
+body[data-study="exam"] .page-desc { color: var(--ink-3); line-height: 1.9; }
+body[data-study="exam"] .tool-list a,
+body[data-study="exam"] .tk-card,
+body[data-study="exam"] .tk-stat,
+body[data-study="exam"] .tk-result,
+body[data-study="exam"] .lb-card,
+body[data-study="exam"] .lb-sec { border-radius: 4px; background: var(--surface); box-shadow: none; }
+body[data-study="exam"] .tool-list a { transition: border-color .15s ease; }
+body[data-study="exam"] .tool-list a:hover { transform: none; box-shadow: none; border-color: var(--gold-deep); }
+body[data-study="exam"] .tool-list b::after { display: none; }
+body[data-study="exam"] .tool-list span { color: var(--ink-3); line-height: 1.85; }
+body[data-study="exam"] .tk-tab, body[data-study="exam"] .tk-mini,
+body[data-study="exam"] .tk-btn, body[data-study="exam"] .tk-jump,
+body[data-study="exam"] .lb-btn, body[data-study="exam"] .cl-course {
+    border-radius: 4px; font-weight: 500; letter-spacing: .02em;
+}
+body[data-study="exam"] .tk-tab.is-on,
+body[data-study="exam"] .tk-btn-main,
+body[data-study="exam"] .lb-btn-main { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+body[data-study="exam"] .tk-tab.is-on:hover,
+body[data-study="exam"] .tk-btn-main:hover,
+body[data-study="exam"] .lb-btn-main:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+body[data-study="exam"] .tk-mini.is-on { background: var(--gold-tint); border-color: var(--gold-deep); color: var(--gold-deep); }
+body[data-study="exam"] .tk-track { height: 3px; border-radius: 0; }
+body[data-study="exam"] .tk-track i { background: var(--gold-deep); border-radius: 0; }
+body[data-study="exam"] .tk-head-note,
+body[data-study="exam"] .lb-note { border-left: 3px solid var(--gold-deep); background: var(--surface-2); color: var(--ink-3); }
+body[data-study="exam"] .tk-outline-chapter,
+body[data-study="exam"] .tk-outline-h { color: var(--gold-deep); border-left-color: var(--gold-deep); }
+body[data-study="exam"] .tk-opt.is-picked { background: var(--gold-tint); }
+body[data-study="exam"] .tk-key, body[data-study="exam"] .tk-badge { border-radius: 3px; }
+body[data-study="exam"] .tk-badge { background: var(--gold-tint); color: var(--gold-deep); }
+body[data-study="exam"] .tk-study-banner {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
+    padding: 11px 16px; margin: 0 0 18px;
+    border: 1px solid var(--line); border-left: 3px solid var(--ink);
+    background: var(--surface-2); color: var(--ink-3);
+    font: 13px/1.8 var(--sans);
+}
+body[data-study="exam"] .tk-study-banner b {
+    color: var(--ink); font: 600 13.5px/1.8 var(--serif); letter-spacing: .08em;
+}
+body[data-study="exam"] .tk-guide { margin-top: 20px; }
+body[data-study="exam"] .tk-guide h3 {
+    margin: 0 0 10px; font: 600 18px/1.6 var(--serif);
+    color: var(--ink); letter-spacing: .06em;
+}
+body[data-study="exam"] .tk-guide-lead {
+    margin: 0 0 16px; color: var(--ink-3); font: 13px/1.9 var(--sans);
+}
+body[data-study="exam"] .tk-guide-sec {
+    padding: 12px 0; border-top: 1px solid var(--line-soft);
+}
+body[data-study="exam"] .tk-guide-sec > b {
+    display: block; margin-bottom: 6px; color: var(--gold-deep);
+    font: 600 14px/1.6 var(--serif);
+}
+body[data-study="exam"] .tk-guide-sec ul,
+body[data-study="exam"] .tk-guide-sec ol {
+    margin: 0; padding-left: 20px; color: var(--ink-2); font: 13px/1.9 var(--sans);
+}
+body[data-study="exam"] .tk-guide-sec li { margin: 4px 0; }
+body[data-study="exam"] .tk-guide-key {
+    margin-top: 8px; padding: 8px 12px; background: var(--surface-2);
+    border-left: 2px solid var(--gold-deep); color: var(--ink-3);
+    font: 12.5px/1.85 var(--sans);
+}
+body[data-study="exam"] .tk-guide-key b { color: var(--ink); }
+@media print {
+    body[data-study="exam"] .tk-bar, body[data-study="exam"] .tk-actions,
+    body[data-study="exam"] .tk-tabs, body[data-study="exam"] .site-head { display: none !important; }
+}
+
 [data-login-gate][hidden] { display: none !important; }
 </style>
 </head>
 
-<body data-nav="学堂">
+<body data-nav="学堂" data-study="exam">
 
 <div class="container">
 
@@ -43,10 +154,10 @@
         <header class="page-head">
             <p class="eyebrow">学堂</p>
             <h1 class="page-title">连珠学堂</h1>
-从一块棋盘开始，把规则、术语、开局、棋形与表达一并学明白。学堂还收了桥牌便捷工具、河南师范大学期末题库（含习思想概论、水产动物营养与饲料学、智慧渔业等六门课）与实验考前冲刺；赛果与名册仍在「杂豫」。
+从一块棋盘开始，把规则、术语、开局、棋形与表达一并学明白。学堂另设课业自习室，收有河南师范大学期末复习题库、考点讲义与实验考前复习；赛果与名册仍在「杂豫」。
             <div class="xt-lead">
                 <span>先懂规则，再看胜负</span>
-                <span>点着学，不必背谱</span>
+                <span>循序而进，先把道理弄明白</span>
                 <span>术语与英语一起过</span>
             </div>
         </header>
@@ -136,30 +247,30 @@
         </section>
 
         <section id="xt-keoye" data-login-gate hidden>
-            <h2>课业温习</h2>
+            <h2>课业自习室</h2>
             <ul class="tool-list">
                 <li>
                     <a href="tiku.html">
-                        <b>水产学院期末题库</b>
-习思想概论、生物化学、细胞生物学、水产动物营养与饲料学、鱼类增养殖学、智慧渔业六门课的交互题库：顺序、随机、背题速记、测验与错题重做；背题时选项打乱、全项展示并标出正确答案，解析逐句拆开附应试提示，空格键标记背熟，提交即显示答案与解析。
+                        <b>期末复习题库 · 考点讲义</b>
+                        <span>习思想概论、生物化学、细胞生物学、水产动物营养与饲料学、鱼类增养殖学、智慧渔业六门课。先读考点讲义与章节精要（含智慧渔业智慧网箱型养殖、鱼类增养殖学成鱼养殖与工业化养鱼/RAS），再按章节自测、默写与错题归因；模拟测验按 90 分标准卷组卷。</span>
                     </a>
                 </li>
                 <li>
                     <a href="shiyan.html">
-                        <b>实验考前冲刺</b>
-                        <span>水产动物营养与饲料学实验七项测定（原理、步骤、公式与注意事项）＋细胞生物学实验（有丝分裂与减数分裂各时期特点、显微照片识图训练、问答默写与随机抽考），可打印。</span>
+                        <b>实验考前复习</b>
+                        <span>水产动物营养与饲料学实验七项测定（原理、步骤、公式与注意事项）＋细胞生物学实验（有丝分裂与减数分裂各时期特点、显微照片识图与问答默写），附速记提要、四步答题模板与抽考模拟，可打印背诵。</span>
                     </a>
                 </li>
             </ul>
         </section>
 
-学堂先按连珠的次序排好规则、术语、棋形与开局，再往外打开一扇窗：桥牌工具用来打牌复盘，期末题库与实验冲刺用来温习习思想概论、生物化学、细胞生物学（含细胞生物学实验的分裂时期与识图）、水产动物营养与饲料学、鱼类增养殖学和智慧渔业。棋谱、成绩与人物档案照旧放在「杂豫」，随时可查。
+学堂先按连珠的次序排好规则、术语、棋形与开局；课业部分独立为安静的自习室：先读考点讲义建立知识框架，再用题库与实验复习逐项自测、订正。涵盖习思想概论、生物化学、细胞生物学（含实验分裂时期与识图）、水产动物营养与饲料学、鱼类增养殖学（成鱼养殖与工业化养鱼/RAS）和智慧渔业（含智慧网箱型养殖）。棋谱、成绩与人物档案照旧放在「杂豫」，随时可查。
 
     </main>
 
 </div>
 
-<script src="assets/layout.js?v=1.4.31"></script>
+<script src="assets/layout.js?v=1.4.32"></script>
 <script>
 /* 登录门禁：未登录时整块内容不显示，也不显示任何占位提示；登录后即时出现。 */
 (function () {
