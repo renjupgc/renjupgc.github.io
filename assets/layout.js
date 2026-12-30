@@ -935,7 +935,9 @@
     function lectureOn() {
         try { return window.sessionStorage.getItem('zbx_lecture_mode') === '1'; } catch (e) { return false; }
     }
-    if (lectureOn()) {
+    /* 课业自习页保持安静，不自动播放、不显示音乐盒 */
+    var STUDY_PAGE = /\/(?:tiku|shiyan|xuetang)\.html(?:[?#]|$)/.test(location.pathname + location.search);
+    if (lectureOn() || STUDY_PAGE) {
         box.style.display = 'none';
         stopped = true;
     }
@@ -951,7 +953,7 @@
             try { pause(); } catch (e) { /* 忽略 */ }
             box.style.display = 'none';
         },
-        show: function () { box.style.display = ''; }
+        show: function () { if (!STUDY_PAGE) { box.style.display = ''; } }
     };
 })();
 
@@ -1123,6 +1125,9 @@
                 document.title = doc.title;
                 document.body.setAttribute('data-nav', doc.body.getAttribute('data-nav') || '');
                 document.body.setAttribute('data-base', doc.body.getAttribute('data-base') || '');
+                var study = doc.body.getAttribute('data-study');
+                if (study) { document.body.setAttribute('data-study', study); }
+                else { document.body.removeAttribute('data-study'); }
                 if (window.ZBX && window.ZBX.renderHeader) {
                     window.ZBX.renderHeader();
                 }
@@ -1559,6 +1564,13 @@
         var onLecture = !!document.getElementById('lec-ws-board');
         var f = page();
         var inZaji = location.pathname.indexOf('/zaji/') !== -1;
+        /* 期末复习属于自习场景：不叠加青少年皮肤、彩带庆祝或号角音效 */
+        var studyPage = document.body.getAttribute('data-study') === 'exam' ||
+            /\/(?:tiku|shiyan|xuetang)\.html(?:[?#]|$)/.test(location.pathname);
+        if (studyPage) {
+            applyYouth(false);
+            lastSig = '';
+        }
         /* 讲课模式标记在整个杂技目录内都保留，方便从课堂直接逛各练习模块 */
         if (onLecture) { setFlag(true); }
         else if (!TOOLS[f] && !inZaji) { setFlag(false); }
@@ -1575,9 +1587,9 @@
         })();
 
         /* 讲课模式下给杂技各模块上青少年皮肤；讲课页自身另有皮肤，离开讲课模式还原 */
-        applyYouth(flagOn() && !onLecture);
+        applyYouth(!studyPage && flagOn() && !onLecture);
 
-        if (!flagOn() || !TOOLS[f]) { lastSig = ''; return; }
+        if (studyPage || !flagOn() || !TOOLS[f]) { lastSig = ''; return; }
         var sig = successSig();
         if (sig && sig !== lastSig) {
             lastSig = sig;
