@@ -9156,3 +9156,5 @@ table.rif-games td.c-rank {
 @media (prefers-reduced-motion: reduce) {
     #zbx-ambient { display: none; }
 }
+/* 期末复习自习页保持安静：不显示棋盘落子氛围层 */
+body[data-study="exam"] #zbx-ambient { display: none !important; }
