@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://renjupgc.github.io/assets/img/og-cover.png">
 <!-- /zbx:seo -->
 <meta name="theme-color" content="#f6f2e9">
-<link rel="stylesheet" href="assets/style.css?v=1.4.31">
+<link rel="stylesheet" href="assets/style.css?v=1.4.32">
 <style>
 .lb-note { margin:12px 0 20px; padding:12px 16px; border-left:3px solid var(--gold); background:var(--gold-tint); color:var(--ink-2); font:13px/1.85 var(--sans); }
 .lb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
@@ -141,11 +141,122 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
   body { font-size:12px; }
 }
 
+
+/* ---------- 自习模式：期末复习采用试卷与讲义的克制视觉 ---------- */
+body[data-study="exam"] {
+    --paper: #faf9f6;
+    --paper-deep: #f2f1ec;
+    --surface: #ffffff;
+    --surface-2: #f6f7f8;
+    --ink: #1b232a;
+    --ink-2: #2c353d;
+    --ink-3: #47525c;
+    --muted: #66717a;
+    --line: #d8dde1;
+    --line-soft: #e8ebed;
+    --gold: #36556b;
+    --gold-deep: #244154;
+    --gold-tint: #eef3f6;
+    --radius: 4px;
+    --radius-lg: 6px;
+}
+html[data-theme="dark"] body[data-study="exam"] {
+    --paper: #14181b;
+    --paper-deep: #1b2024;
+    --surface: #1b2024;
+    --surface-2: #22282d;
+    --ink: #e8edf0;
+    --ink-2: #cfd7dc;
+    --ink-3: #aab5bd;
+    --muted: #8b98a1;
+    --line: #323b42;
+    --line-soft: #272f35;
+    --gold: #8cb2cc;
+    --gold-deep: #a8c9de;
+    --gold-tint: #1d2a33;
+}
+body[data-study="exam"] .eyebrow { color: var(--gold-deep); font-weight: 600; letter-spacing: .18em; }
+body[data-study="exam"] .eyebrow::before { display: none; }
+body[data-study="exam"] .page-head { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 22px; }
+body[data-study="exam"] .page-title { letter-spacing: .1em; }
+body[data-study="exam"] .page-desc { color: var(--ink-3); line-height: 1.9; }
+body[data-study="exam"] .tool-list a,
+body[data-study="exam"] .tk-card,
+body[data-study="exam"] .tk-stat,
+body[data-study="exam"] .tk-result,
+body[data-study="exam"] .lb-card,
+body[data-study="exam"] .lb-sec { border-radius: 4px; background: var(--surface); box-shadow: none; }
+body[data-study="exam"] .tool-list a { transition: border-color .15s ease; }
+body[data-study="exam"] .tool-list a:hover { transform: none; box-shadow: none; border-color: var(--gold-deep); }
+body[data-study="exam"] .tool-list b::after { display: none; }
+body[data-study="exam"] .tool-list span { color: var(--ink-3); line-height: 1.85; }
+body[data-study="exam"] .tk-tab, body[data-study="exam"] .tk-mini,
+body[data-study="exam"] .tk-btn, body[data-study="exam"] .tk-jump,
+body[data-study="exam"] .lb-btn, body[data-study="exam"] .cl-course {
+    border-radius: 4px; font-weight: 500; letter-spacing: .02em;
+}
+body[data-study="exam"] .tk-tab.is-on,
+body[data-study="exam"] .tk-btn-main,
+body[data-study="exam"] .lb-btn-main { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+body[data-study="exam"] .tk-tab.is-on:hover,
+body[data-study="exam"] .tk-btn-main:hover,
+body[data-study="exam"] .lb-btn-main:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+body[data-study="exam"] .tk-mini.is-on { background: var(--gold-tint); border-color: var(--gold-deep); color: var(--gold-deep); }
+body[data-study="exam"] .tk-track { height: 3px; border-radius: 0; }
+body[data-study="exam"] .tk-track i { background: var(--gold-deep); border-radius: 0; }
+body[data-study="exam"] .tk-head-note,
+body[data-study="exam"] .lb-note { border-left: 3px solid var(--gold-deep); background: var(--surface-2); color: var(--ink-3); }
+body[data-study="exam"] .tk-outline-chapter,
+body[data-study="exam"] .tk-outline-h { color: var(--gold-deep); border-left-color: var(--gold-deep); }
+body[data-study="exam"] .tk-opt.is-picked { background: var(--gold-tint); }
+body[data-study="exam"] .tk-key, body[data-study="exam"] .tk-badge { border-radius: 3px; }
+body[data-study="exam"] .tk-badge { background: var(--gold-tint); color: var(--gold-deep); }
+body[data-study="exam"] .tk-study-banner {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
+    padding: 11px 16px; margin: 0 0 18px;
+    border: 1px solid var(--line); border-left: 3px solid var(--ink);
+    background: var(--surface-2); color: var(--ink-3);
+    font: 13px/1.8 var(--sans);
+}
+body[data-study="exam"] .tk-study-banner b {
+    color: var(--ink); font: 600 13.5px/1.8 var(--serif); letter-spacing: .08em;
+}
+body[data-study="exam"] .tk-guide { margin-top: 20px; }
+body[data-study="exam"] .tk-guide h3 {
+    margin: 0 0 10px; font: 600 18px/1.6 var(--serif);
+    color: var(--ink); letter-spacing: .06em;
+}
+body[data-study="exam"] .tk-guide-lead {
+    margin: 0 0 16px; color: var(--ink-3); font: 13px/1.9 var(--sans);
+}
+body[data-study="exam"] .tk-guide-sec {
+    padding: 12px 0; border-top: 1px solid var(--line-soft);
+}
+body[data-study="exam"] .tk-guide-sec > b {
+    display: block; margin-bottom: 6px; color: var(--gold-deep);
+    font: 600 14px/1.6 var(--serif);
+}
+body[data-study="exam"] .tk-guide-sec ul,
+body[data-study="exam"] .tk-guide-sec ol {
+    margin: 0; padding-left: 20px; color: var(--ink-2); font: 13px/1.9 var(--sans);
+}
+body[data-study="exam"] .tk-guide-sec li { margin: 4px 0; }
+body[data-study="exam"] .tk-guide-key {
+    margin-top: 8px; padding: 8px 12px; background: var(--surface-2);
+    border-left: 2px solid var(--gold-deep); color: var(--ink-3);
+    font: 12.5px/1.85 var(--sans);
+}
+body[data-study="exam"] .tk-guide-key b { color: var(--ink); }
+@media print {
+    body[data-study="exam"] .tk-bar, body[data-study="exam"] .tk-actions,
+    body[data-study="exam"] .tk-tabs, body[data-study="exam"] .site-head { display: none !important; }
+}
+
 [data-login-gate][hidden] { display: none !important; }
 </style>
 </head>
 
-<body data-nav="学堂">
+<body data-nav="学堂" data-study="exam">
 
 <div class="container">
 
@@ -245,7 +356,7 @@ details.lb-qa .ans { padding:12px 16px 14px 38px; border-top:1px dashed var(--li
 
 </div>
 
-<script src="assets/layout.js?v=1.4.31"></script>
+<script src="assets/layout.js?v=1.4.32"></script>
 <script>
 const EXPS = [
   {
