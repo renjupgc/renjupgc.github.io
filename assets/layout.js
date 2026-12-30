@@ -1570,6 +1570,11 @@
         if (studyPage) {
             applyYouth(false);
             lastSig = '';
+            /* 期末复习自习页不保留棋盘落子氛围层 */
+            var amb = document.getElementById('zbx-ambient');
+            if (amb) { amb.remove(); }
+        } else if (window.ZBX_BOARD_AMBIENT) {
+            window.ZBX_BOARD_AMBIENT.mount();
         }
         /* 讲课模式标记在整个杂技目录内都保留，方便从课堂直接逛各练习模块 */
         if (onLecture) { setFlag(true); }
@@ -2056,6 +2061,9 @@
     /* 一个很轻的氛围层：指针经过时在最近的棋盘交点留下淡墨子，慢慢化开。
        只在有指针的设备上启用；后台、第三方构建与减少动态效果的设备跳过。 */
     function mountBoardAmbient() {
+        /* 期末复习自习页不渲染棋盘网格与指针落子轨迹 */
+        if (doc.body.getAttribute('data-study') === 'exam' ||
+            /\/(?:tiku|shiyan|xuetang)\.html(?:[?#]|$)/.test(location.pathname)) { return; }
         if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
         if (/^\/(?:admin|renju|labs)(?:\/|$)/.test(location.pathname)) { return; }
@@ -2161,6 +2169,7 @@
         }, { passive: true });
         if (!raf) { raf = window.requestAnimationFrame(loop); }
     }
+    window.ZBX_BOARD_AMBIENT = { mount: mountBoardAmbient };
 
     if (doc.readyState === 'complete') { later(); }
     else { window.addEventListener('load', later); }
